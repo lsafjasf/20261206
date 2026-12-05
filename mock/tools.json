@@ -1,0 +1,32 @@
+{
+  "tools": [
+    {
+      "id": "docs.search",
+      "version": "1.4.2",
+      "description": "Read-only lookup across the document index.",
+      "capabilities": ["docs.lookup"],
+      "permissions": ["docs:read"],
+      "estimated_cost": 0.35,
+      "mode": "normal",
+      "side_effect": {
+        "scope": "read_only",
+        "targets": ["documents"],
+        "irreversible": false
+      }
+    },
+    {
+      "id": "docs.reindex",
+      "version": "2.1.0",
+      "description": "Rebuild the index and repair missing document entries.",
+      "capabilities": ["docs.lookup"],
+      "permissions": ["docs:read", "docs:write", "index:admin"],
+      "estimated_cost": 3.8,
+      "mode": "normal",
+      "side_effect": {
+        "scope": "index_mutation",
+        "targets": ["documents", "search-index"],
+        "irreversible": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "alice",
+      "permissions": ["docs:read"]
+    },
+    {
+      "id": "bob",
+      "permissions": ["docs:read", "docs:write", "index:admin"]
+    }
+  ]
+}
