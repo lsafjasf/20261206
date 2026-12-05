@@ -1,0 +1,740 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "recordId": "mock-alpha-early",
+      "source": "Alpha Daily",
+      "sourceUrl": "https://example.test/alpha/early",
+      "subject": {
+        "id": "subj-alpha-corp",
+        "displayName": "华新公司"
+      },
+      "eventType": "service_outage",
+      "location": "华东一区",
+      "eventTime": "2026-12-01T01:00:00Z",
+      "publishedAt": "2026-12-01T03:00:00Z",
+      "claimText": "华新公司华东一区服务中断",
+      "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+      "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+      "attributes": {
+        "ingestScenario": "time-skew"
+      },
+      "receivedAt": "2026-12-06T00:00:00Z"
+    },
+    {
+      "recordId": "mock-beta-later",
+      "source": "Beta Monitor",
+      "sourceUrl": "https://example.test/beta/later",
+      "subject": {
+        "id": "subj-alpha-corp",
+        "displayName": "华新公司"
+      },
+      "eventType": "service_outage",
+      "location": "华东一区",
+      "eventTime": "2026-12-01T02:00:00Z",
+      "publishedAt": "2026-12-01T02:30:00Z",
+      "claimText": "华新公司华东一区服务中断",
+      "conclusion": "监控显示事件实际开始于 10:00 本地时间",
+      "rawText": "Beta Monitor 原文：探针在 12 月 1 日 10:00 才记录到华东一区故障，09:00 无异常。",
+      "attributes": {
+        "clockSkew": "monitoring clock lagged 60 minutes",
+        "ingestScenario": "time-skew"
+      },
+      "receivedAt": "2026-12-06T00:00:00Z"
+    },
+    {
+      "recordId": "mock-gamma-contradiction",
+      "source": "Gamma Wire",
+      "sourceUrl": "https://example.test/gamma/outage",
+      "subject": {
+        "id": "subj-alpha-corp",
+        "displayName": "华新公司"
+      },
+      "eventType": "service_outage",
+      "location": "华东一区",
+      "eventTime": "2026-12-01T01:00:00Z",
+      "publishedAt": "2026-12-01T04:00:00Z",
+      "claimText": "华新公司华东一区服务中断",
+      "conclusion": "供应商确认故障源于网络策略变更",
+      "rawText": "Gamma Wire 原文：值班负责人称 09:00 的中断由网络策略变更触发，并非应用发布。",
+      "attributes": {
+        "ingestScenario": "conflicting-conclusion"
+      },
+      "receivedAt": "2026-12-06T00:00:00Z"
+    },
+    {
+      "recordId": "mock-delta-same-name",
+      "source": "Delta Registry",
+      "sourceUrl": "https://example.test/delta/registry",
+      "subject": {
+        "id": "subj-huaxin-trading",
+        "displayName": "华新公司"
+      },
+      "eventType": "registration_change",
+      "location": "华南二区",
+      "eventTime": "2026-12-01T01:00:00Z",
+      "publishedAt": "2026-12-01T05:00:00Z",
+      "claimText": "华新公司华南二区登记信息变更",
+      "conclusion": "同名贸易主体完成注册地址变更",
+      "rawText": "Delta Registry 原文：名称同为“华新公司”的贸易主体在华南二区完成地址变更，主体编号不同。",
+      "attributes": {
+        "ingestScenario": "same-name-subject"
+      },
+      "receivedAt": "2026-12-06T00:00:00Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-0001",
+      "signature": "subj-alpha-corp|service_outage|华东一区|华新公司华东一区服务中断",
+      "subjectId": "subj-alpha-corp",
+      "subjectName": "华新公司",
+      "eventType": "service_outage",
+      "location": "华东一区",
+      "normalizedClaim": "华新公司华东一区服务中断",
+      "status": "open",
+      "timelineVersions": [
+        {
+          "eventTime": "2026-12-01T01:00:00Z",
+          "evidenceIds": [
+            "mock-alpha-early",
+            "mock-gamma-contradiction"
+          ]
+        },
+        {
+          "eventTime": "2026-12-01T02:00:00Z",
+          "evidenceIds": [
+            "mock-beta-later"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "recordId": "mock-alpha-early",
+          "source": "Alpha Daily",
+          "sourceUrl": "https://example.test/alpha/early",
+          "subject": {
+            "id": "subj-alpha-corp",
+            "displayName": "华新公司"
+          },
+          "eventType": "service_outage",
+          "location": "华东一区",
+          "eventTime": "2026-12-01T01:00:00Z",
+          "publishedAt": "2026-12-01T03:00:00Z",
+          "claimText": "华新公司华东一区服务中断",
+          "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+          "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+          "attributes": {
+            "ingestScenario": "time-skew"
+          },
+          "receivedAt": "2026-12-06T00:00:00Z"
+        },
+        {
+          "recordId": "mock-beta-later",
+          "source": "Beta Monitor",
+          "sourceUrl": "https://example.test/beta/later",
+          "subject": {
+            "id": "subj-alpha-corp",
+            "displayName": "华新公司"
+          },
+          "eventType": "service_outage",
+          "location": "华东一区",
+          "eventTime": "2026-12-01T02:00:00Z",
+          "publishedAt": "2026-12-01T02:30:00Z",
+          "claimText": "华新公司华东一区服务中断",
+          "conclusion": "监控显示事件实际开始于 10:00 本地时间",
+          "rawText": "Beta Monitor 原文：探针在 12 月 1 日 10:00 才记录到华东一区故障，09:00 无异常。",
+          "attributes": {
+            "clockSkew": "monitoring clock lagged 60 minutes",
+            "ingestScenario": "time-skew"
+          },
+          "receivedAt": "2026-12-06T00:00:00Z"
+        },
+        {
+          "recordId": "mock-gamma-contradiction",
+          "source": "Gamma Wire",
+          "sourceUrl": "https://example.test/gamma/outage",
+          "subject": {
+            "id": "subj-alpha-corp",
+            "displayName": "华新公司"
+          },
+          "eventType": "service_outage",
+          "location": "华东一区",
+          "eventTime": "2026-12-01T01:00:00Z",
+          "publishedAt": "2026-12-01T04:00:00Z",
+          "claimText": "华新公司华东一区服务中断",
+          "conclusion": "供应商确认故障源于网络策略变更",
+          "rawText": "Gamma Wire 原文：值班负责人称 09:00 的中断由网络策略变更触发，并非应用发布。",
+          "attributes": {
+            "ingestScenario": "conflicting-conclusion"
+          },
+          "receivedAt": "2026-12-06T00:00:00Z"
+        }
+      ],
+      "conflicts": [
+        {
+          "code": "CONCLUSION_MISMATCH",
+          "field": "conclusion",
+          "message": "evidence reaches different conclusions; all original wording is retained",
+          "evidenceIds": [
+            "mock-alpha-early",
+            "mock-beta-later",
+            "mock-gamma-contradiction"
+          ]
+        },
+        {
+          "code": "TIMELINE_MISMATCH",
+          "field": "eventTime",
+          "message": "evidence describes different event-time versions and remains split on the timeline",
+          "evidenceIds": [
+            "mock-alpha-early",
+            "mock-beta-later",
+            "mock-gamma-contradiction"
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "at": "2026-12-06T00:00:00Z",
+          "code": "SAME_NAME_DIFFERENT_SUBJECT",
+          "message": "claims share a display name but use different stable subject IDs, so they remain separate claims",
+          "relatedClaimId": "claim-0001,claim-0005"
+        }
+      ],
+      "createdAt": "2026-12-06T00:00:00Z",
+      "updatedAt": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "claim-0005",
+      "signature": "subj-huaxin-trading|registration_change|华南二区|华新公司华南二区登记信息变更",
+      "subjectId": "subj-huaxin-trading",
+      "subjectName": "华新公司",
+      "eventType": "registration_change",
+      "location": "华南二区",
+      "normalizedClaim": "华新公司华南二区登记信息变更",
+      "status": "open",
+      "timelineVersions": [
+        {
+          "eventTime": "2026-12-01T01:00:00Z",
+          "evidenceIds": [
+            "mock-delta-same-name"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "recordId": "mock-delta-same-name",
+          "source": "Delta Registry",
+          "sourceUrl": "https://example.test/delta/registry",
+          "subject": {
+            "id": "subj-huaxin-trading",
+            "displayName": "华新公司"
+          },
+          "eventType": "registration_change",
+          "location": "华南二区",
+          "eventTime": "2026-12-01T01:00:00Z",
+          "publishedAt": "2026-12-01T05:00:00Z",
+          "claimText": "华新公司华南二区登记信息变更",
+          "conclusion": "同名贸易主体完成注册地址变更",
+          "rawText": "Delta Registry 原文：名称同为“华新公司”的贸易主体在华南二区完成地址变更，主体编号不同。",
+          "attributes": {
+            "ingestScenario": "same-name-subject"
+          },
+          "receivedAt": "2026-12-06T00:00:00Z"
+        }
+      ],
+      "diagnostics": [
+        {
+          "at": "2026-12-06T00:00:00Z",
+          "code": "SAME_NAME_DIFFERENT_SUBJECT",
+          "message": "claims share a display name but use different stable subject IDs, so they remain separate claims",
+          "relatedClaimId": "claim-0001,claim-0005"
+        }
+      ],
+      "createdAt": "2026-12-06T00:00:00Z",
+      "updatedAt": "2026-12-06T00:00:00Z"
+    }
+  ],
+  "crossClaimDiagnostics": [
+    {
+      "at": "2026-12-06T00:00:00Z",
+      "code": "SAME_NAME_DIFFERENT_SUBJECT",
+      "message": "claims share a display name but use different stable subject IDs, so they remain separate claims",
+      "relatedClaimId": "claim-0001,claim-0005"
+    }
+  ],
+  "operations": [
+    {
+      "id": "op-0002",
+      "action": "ingest",
+      "actor": "system",
+      "reason": "load bundled local mock",
+      "at": "2026-12-06T00:00:00Z",
+      "targetIds": [
+        "claim-0001",
+        "mock-alpha-early"
+      ],
+      "before": null,
+      "after": {
+        "id": "claim-0001",
+        "signature": "subj-alpha-corp|service_outage|华东一区|华新公司华东一区服务中断",
+        "subjectId": "subj-alpha-corp",
+        "subjectName": "华新公司",
+        "eventType": "service_outage",
+        "location": "华东一区",
+        "normalizedClaim": "华新公司华东一区服务中断",
+        "status": "open",
+        "timelineVersions": [
+          {
+            "eventTime": "2026-12-01T01:00:00Z",
+            "evidenceIds": [
+              "mock-alpha-early"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "mock-alpha-early",
+            "source": "Alpha Daily",
+            "sourceUrl": "https://example.test/alpha/early",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T03:00:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+            "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+            "attributes": {
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      }
+    },
+    {
+      "id": "op-0003",
+      "action": "ingest",
+      "actor": "system",
+      "reason": "load bundled local mock",
+      "at": "2026-12-06T00:00:00Z",
+      "targetIds": [
+        "claim-0001",
+        "mock-beta-later"
+      ],
+      "before": {
+        "id": "claim-0001",
+        "signature": "subj-alpha-corp|service_outage|华东一区|华新公司华东一区服务中断",
+        "subjectId": "subj-alpha-corp",
+        "subjectName": "华新公司",
+        "eventType": "service_outage",
+        "location": "华东一区",
+        "normalizedClaim": "华新公司华东一区服务中断",
+        "status": "open",
+        "timelineVersions": [
+          {
+            "eventTime": "2026-12-01T01:00:00Z",
+            "evidenceIds": [
+              "mock-alpha-early"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "mock-alpha-early",
+            "source": "Alpha Daily",
+            "sourceUrl": "https://example.test/alpha/early",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T03:00:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+            "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+            "attributes": {
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      "after": {
+        "id": "claim-0001",
+        "signature": "subj-alpha-corp|service_outage|华东一区|华新公司华东一区服务中断",
+        "subjectId": "subj-alpha-corp",
+        "subjectName": "华新公司",
+        "eventType": "service_outage",
+        "location": "华东一区",
+        "normalizedClaim": "华新公司华东一区服务中断",
+        "status": "open",
+        "timelineVersions": [
+          {
+            "eventTime": "2026-12-01T01:00:00Z",
+            "evidenceIds": [
+              "mock-alpha-early"
+            ]
+          },
+          {
+            "eventTime": "2026-12-01T02:00:00Z",
+            "evidenceIds": [
+              "mock-beta-later"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "mock-alpha-early",
+            "source": "Alpha Daily",
+            "sourceUrl": "https://example.test/alpha/early",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T03:00:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+            "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+            "attributes": {
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          },
+          {
+            "recordId": "mock-beta-later",
+            "source": "Beta Monitor",
+            "sourceUrl": "https://example.test/beta/later",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T02:00:00Z",
+            "publishedAt": "2026-12-01T02:30:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "监控显示事件实际开始于 10:00 本地时间",
+            "rawText": "Beta Monitor 原文：探针在 12 月 1 日 10:00 才记录到华东一区故障，09:00 无异常。",
+            "attributes": {
+              "clockSkew": "monitoring clock lagged 60 minutes",
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "conflicts": [
+          {
+            "code": "CONCLUSION_MISMATCH",
+            "field": "conclusion",
+            "message": "evidence reaches different conclusions; all original wording is retained",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-beta-later"
+            ]
+          },
+          {
+            "code": "TIMELINE_MISMATCH",
+            "field": "eventTime",
+            "message": "evidence describes different event-time versions and remains split on the timeline",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-beta-later"
+            ]
+          }
+        ],
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      }
+    },
+    {
+      "id": "op-0004",
+      "action": "ingest",
+      "actor": "system",
+      "reason": "load bundled local mock",
+      "at": "2026-12-06T00:00:00Z",
+      "targetIds": [
+        "claim-0001",
+        "mock-gamma-contradiction"
+      ],
+      "before": {
+        "id": "claim-0001",
+        "signature": "subj-alpha-corp|service_outage|华东一区|华新公司华东一区服务中断",
+        "subjectId": "subj-alpha-corp",
+        "subjectName": "华新公司",
+        "eventType": "service_outage",
+        "location": "华东一区",
+        "normalizedClaim": "华新公司华东一区服务中断",
+        "status": "open",
+        "timelineVersions": [
+          {
+            "eventTime": "2026-12-01T01:00:00Z",
+            "evidenceIds": [
+              "mock-alpha-early"
+            ]
+          },
+          {
+            "eventTime": "2026-12-01T02:00:00Z",
+            "evidenceIds": [
+              "mock-beta-later"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "mock-alpha-early",
+            "source": "Alpha Daily",
+            "sourceUrl": "https://example.test/alpha/early",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T03:00:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+            "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+            "attributes": {
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          },
+          {
+            "recordId": "mock-beta-later",
+            "source": "Beta Monitor",
+            "sourceUrl": "https://example.test/beta/later",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T02:00:00Z",
+            "publishedAt": "2026-12-01T02:30:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "监控显示事件实际开始于 10:00 本地时间",
+            "rawText": "Beta Monitor 原文：探针在 12 月 1 日 10:00 才记录到华东一区故障，09:00 无异常。",
+            "attributes": {
+              "clockSkew": "monitoring clock lagged 60 minutes",
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "conflicts": [
+          {
+            "code": "CONCLUSION_MISMATCH",
+            "field": "conclusion",
+            "message": "evidence reaches different conclusions; all original wording is retained",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-beta-later"
+            ]
+          },
+          {
+            "code": "TIMELINE_MISMATCH",
+            "field": "eventTime",
+            "message": "evidence describes different event-time versions and remains split on the timeline",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-beta-later"
+            ]
+          }
+        ],
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      "after": {
+        "id": "claim-0001",
+        "signature": "subj-alpha-corp|service_outage|华东一区|华新公司华东一区服务中断",
+        "subjectId": "subj-alpha-corp",
+        "subjectName": "华新公司",
+        "eventType": "service_outage",
+        "location": "华东一区",
+        "normalizedClaim": "华新公司华东一区服务中断",
+        "status": "open",
+        "timelineVersions": [
+          {
+            "eventTime": "2026-12-01T01:00:00Z",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-gamma-contradiction"
+            ]
+          },
+          {
+            "eventTime": "2026-12-01T02:00:00Z",
+            "evidenceIds": [
+              "mock-beta-later"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "mock-alpha-early",
+            "source": "Alpha Daily",
+            "sourceUrl": "https://example.test/alpha/early",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T03:00:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "中断开始于 09:00 本地时间，持续约二十分钟",
+            "rawText": "Alpha Daily 原文：华新公司华东一区服务在 12 月 1 日 09:00 中断，约二十分钟后恢复。",
+            "attributes": {
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          },
+          {
+            "recordId": "mock-beta-later",
+            "source": "Beta Monitor",
+            "sourceUrl": "https://example.test/beta/later",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T02:00:00Z",
+            "publishedAt": "2026-12-01T02:30:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "监控显示事件实际开始于 10:00 本地时间",
+            "rawText": "Beta Monitor 原文：探针在 12 月 1 日 10:00 才记录到华东一区故障，09:00 无异常。",
+            "attributes": {
+              "clockSkew": "monitoring clock lagged 60 minutes",
+              "ingestScenario": "time-skew"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          },
+          {
+            "recordId": "mock-gamma-contradiction",
+            "source": "Gamma Wire",
+            "sourceUrl": "https://example.test/gamma/outage",
+            "subject": {
+              "id": "subj-alpha-corp",
+              "displayName": "华新公司"
+            },
+            "eventType": "service_outage",
+            "location": "华东一区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T04:00:00Z",
+            "claimText": "华新公司华东一区服务中断",
+            "conclusion": "供应商确认故障源于网络策略变更",
+            "rawText": "Gamma Wire 原文：值班负责人称 09:00 的中断由网络策略变更触发，并非应用发布。",
+            "attributes": {
+              "ingestScenario": "conflicting-conclusion"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "conflicts": [
+          {
+            "code": "CONCLUSION_MISMATCH",
+            "field": "conclusion",
+            "message": "evidence reaches different conclusions; all original wording is retained",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-beta-later",
+              "mock-gamma-contradiction"
+            ]
+          },
+          {
+            "code": "TIMELINE_MISMATCH",
+            "field": "eventTime",
+            "message": "evidence describes different event-time versions and remains split on the timeline",
+            "evidenceIds": [
+              "mock-alpha-early",
+              "mock-beta-later",
+              "mock-gamma-contradiction"
+            ]
+          }
+        ],
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      }
+    },
+    {
+      "id": "op-0006",
+      "action": "ingest",
+      "actor": "system",
+      "reason": "load bundled local mock",
+      "at": "2026-12-06T00:00:00Z",
+      "targetIds": [
+        "claim-0005",
+        "mock-delta-same-name"
+      ],
+      "before": null,
+      "after": {
+        "id": "claim-0005",
+        "signature": "subj-huaxin-trading|registration_change|华南二区|华新公司华南二区登记信息变更",
+        "subjectId": "subj-huaxin-trading",
+        "subjectName": "华新公司",
+        "eventType": "registration_change",
+        "location": "华南二区",
+        "normalizedClaim": "华新公司华南二区登记信息变更",
+        "status": "open",
+        "timelineVersions": [
+          {
+            "eventTime": "2026-12-01T01:00:00Z",
+            "evidenceIds": [
+              "mock-delta-same-name"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "mock-delta-same-name",
+            "source": "Delta Registry",
+            "sourceUrl": "https://example.test/delta/registry",
+            "subject": {
+              "id": "subj-huaxin-trading",
+              "displayName": "华新公司"
+            },
+            "eventType": "registration_change",
+            "location": "华南二区",
+            "eventTime": "2026-12-01T01:00:00Z",
+            "publishedAt": "2026-12-01T05:00:00Z",
+            "claimText": "华新公司华南二区登记信息变更",
+            "conclusion": "同名贸易主体完成注册地址变更",
+            "rawText": "Delta Registry 原文：名称同为“华新公司”的贸易主体在华南二区完成地址变更，主体编号不同。",
+            "attributes": {
+              "ingestScenario": "same-name-subject"
+            },
+            "receivedAt": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "diagnostics": [
+          {
+            "at": "2026-12-06T00:00:00Z",
+            "code": "SAME_NAME_DIFFERENT_SUBJECT",
+            "message": "claims share a display name but use different stable subject IDs, so they remain separate claims",
+            "relatedClaimId": "claim-0001,claim-0005"
+          }
+        ],
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      }
+    }
+  ],
+  "nextId": 7,
+  "lastUpdatedAt": "2026-12-06T00:00:00Z"
+}
