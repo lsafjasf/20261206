@@ -1,0 +1,10 @@
+# Runtime JSON batch snapshots
+snapshots/
+
+# Local binaries
+riskguard
+*.test
+
+# Editor/OS noise
+.DS_Store
+*.swp
