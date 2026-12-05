@@ -1,0 +1,42 @@
+{
+  "id": "batch-example-0001",
+  "documentId": "doc-1",
+  "fromVersion": "doc-1-v1",
+  "toVersion": "doc-1-v2",
+  "handler": "carol",
+  "createdAt": "2026-12-05T16:00:00Z",
+  "items": [
+    {
+      "annotationId": "ann-1",
+      "status": "relocated",
+      "from": {"versionId": "doc-1-v1", "page": 1, "paragraphId": "v1-p2", "paragraphNumber": "2"},
+      "to": {"versionId": "doc-1-v2", "page": 1, "paragraphId": "v2-p3", "paragraphNumber": "3"},
+      "conflict": false,
+      "conflictNote": "同页文本哈希唯一命中",
+      "originalText": "请明确里程碑的具体日期与验收人。"
+    },
+    {
+      "annotationId": "ann-5",
+      "status": "pending_confirmation",
+      "from": {"versionId": "doc-1-v1", "page": 2, "paragraphId": "v1-p6", "paragraphNumber": "6"},
+      "candidates": [
+        {
+          "versionId": "doc-1-v2",
+          "page": 2,
+          "paragraphId": "v2-p7",
+          "paragraphNumber": "7",
+          "text": "本协议自双方签字盖章之日起生效。",
+          "similarity": 1,
+          "exact": true,
+          "reason": "哈希命中但与其他批注冲突"
+        }
+      ],
+      "conflict": true,
+      "conflictNote": "多条批注重定位到同一目标段落，需人工裁决",
+      "originalText": "生效条款建议增加电子签方式。"
+    }
+  ],
+  "conflictIds": ["ann-5"],
+  "pendingIds": ["ann-5"],
+  "relocatedIds": ["ann-1"]
+}

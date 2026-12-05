@@ -1,0 +1,36 @@
+{
+  "versionId": "doc-1-v3",
+  "documentId": "doc-1",
+  "kind": "scanned",
+  "access": "coordinators-only",
+  "note": "扫描版样本：所有文本来自 OCR，文本哈希与数字版不一致，仅允许模糊匹配并须人工确认",
+  "ocrErrors": [
+    {"v1ParagraphId": "v1-p1", "field": "义务->义力"},
+    {"v1ParagraphId": "v1-p2", "field": "计息->计患"},
+    {"v1ParagraphId": "v1-p4", "field": "三年->三丰"}
+  ],
+  "pages": [
+    {
+      "number": 1,
+      "paragraphs": [
+        {"paragraphId": "v3-p1", "number": "1", "scanned": true, "v1ParagraphId": "v1-p1", "text": "合同各方应本着诚信原则履行本协议项下的全部义力。"},
+        {"paragraphId": "v3-p2", "number": "2", "scanned": true, "v1ParagraphId": "v2-p2", "text": "不可抗力事件导致的延迟不构成违约，但应及时通知对方。"},
+        {"paragraphId": "v3-p3", "number": "3", "scanned": true, "v1ParagraphId": "v1-p2", "text": "付款条件以附件三所列里程碑为准，逾期付款按日计患。"}
+      ]
+    },
+    {
+      "number": 2,
+      "paragraphs": [
+        {"paragraphId": "v3-p4", "number": "4", "scanned": true, "v1ParagraphId": "v1-p4", "text": "保密义务在协议终止后继续有效，期限为三丰。"},
+        {"paragraphId": "v3-p5", "number": "5", "scanned": true, "v1ParagraphId": "v1-p5", "text": "争议解决优先采用友好协商，协商不成提交上海仲裁。"},
+        {"paragraphId": "v3-p6", "number": "6", "scanned": true, "v1ParagraphId": "v1-p6", "text": "本协议自双方签字盖章之日起生效。"}
+      ]
+    }
+  ],
+  "verificationChecklist": [
+    "确认当前用户为协调人（扫描版对评论人不可见）",
+    "核对 versionId 与文档版本序列一致",
+    "模糊候选相似度仅作参考，确认前需对照扫描图像",
+    "无法确认的批注保留原文并维持 pending_confirmation"
+  ]
+}

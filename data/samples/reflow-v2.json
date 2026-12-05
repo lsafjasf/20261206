@@ -1,0 +1,36 @@
+{
+  "versionId": "doc-1-v2",
+  "documentId": "doc-1",
+  "kind": "reflow",
+  "note": "重排版样本：插入不可抗力条款后，后续段落编号整体后移",
+  "pages": [
+    {
+      "number": 1,
+      "paragraphs": [
+        {"paragraphId": "v2-p1", "number": "1", "text": "合同各方应本着诚信原则履行本协议项下的全部义务。"},
+        {"paragraphId": "v2-p2", "number": "2", "text": "不可抗力事件导致的延迟不构成违约，但应及时通知对方。", "newInVersion": true},
+        {"paragraphId": "v2-p3", "number": "3", "originNumberInV1": "2", "text": "付款条件以附件三所列里程碑为准，逾期付款按日计息。"},
+        {"paragraphId": "v2-p4", "number": "4", "originNumberInV1": "3", "text": "知识产权归开发方所有，委托方获得非独占使用许可。"}
+      ]
+    },
+    {
+      "number": 2,
+      "paragraphs": [
+        {"paragraphId": "v2-p5", "number": "5", "originNumberInV1": "4", "text": "保密义务在协议终止后继续有效，期限为三年。"},
+        {"paragraphId": "v2-p6", "number": "6", "originNumberInV1": "5", "edited": true, "text": "争议解决优先采用友好协商，协商不成提交上海仲裁。"},
+        {"paragraphId": "v2-p7", "number": "7", "originNumberInV1": "6", "text": "本协议自双方签字盖章之日起生效。"},
+        {"paragraphId": "v2-p8", "number": "8", "originNumberInV1": "7", "duplicateOf": "v2-p9", "text": "附录A定义验收标准与性能指标。"},
+        {"paragraphId": "v2-p9", "number": "9", "originNumberInV1": "7", "duplicateOf": "v2-p8", "text": "附录A定义验收标准与性能指标。"}
+      ]
+    },
+    {
+      "number": 3,
+      "paragraphs": [
+        {"paragraphId": "v2-p10", "number": "10", "originNumberInV1": "8", "text": "任何修改须以书面形式作出并由双方授权代表签署。"}
+      ]
+    }
+  ],
+  "removedFromV1": [
+    {"paragraphId": "v1-p9", "number": "9", "text": "旧版数据格式应在迁移完成后销毁。"}
+  ]
+}
