@@ -1,0 +1,6 @@
+/attachsvc
+/attachmentd
+/*.out
+/tmp/
+/.tmp/
+*.test

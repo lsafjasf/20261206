@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-05T20:06:41.153945443Z",
+  "items": [
+    {
+      "id": "task-run-001",
+      "version": "task-v2026.12.06-0011",
+      "uploader": "agent-feedback-4-0011",
+      "status": "completed",
+      "source": {
+        "kind": "api",
+        "name": "demo-runner",
+        "version": "v1",
+        "received_at": "2026-12-05T20:06:40.913878227Z",
+        "finished_at": "0001-01-01T00:00:00Z"
+      },
+      "refs": [
+        {
+          "attachment_id": "att_49d70a4e29091747442de779",
+          "copy_id": "cpy-000002",
+          "acquired_at": "2026-12-05T20:06:41.141795003Z"
+        }
+      ],
+      "created_at": "2026-12-05T20:06:40.913878921Z",
+      "updated_at": "2026-12-05T20:06:41.149152146Z",
+      "completed_at": "2026-12-05T20:06:41.149152146Z",
+      "evidence": [
+        {
+          "kind": "task_created",
+          "at": "2026-12-05T20:06:40.913878921Z",
+          "run_id": "uid4-0011-baseline",
+          "detail": {
+            "task_id": "task-run-001",
+            "task_version": "task-v2026.12.06-0011"
+          }
+        },
+        {
+          "kind": "task_reference_attached",
+          "at": "2026-12-05T20:06:41.141795003Z",
+          "run_id": "uid4-0011-baseline",
+          "detail": {
+            "attachment_id": "att_49d70a4e29091747442de779",
+            "copy_id": "cpy-000002",
+            "task_id": "task-run-001"
+          }
+        },
+        {
+          "kind": "task_status_changed",
+          "at": "2026-12-05T20:06:41.149152146Z",
+          "run_id": "uid4-0011-baseline",
+          "detail": {
+            "reason": "demo scenario verified",
+            "status": "completed",
+            "task_id": "task-run-001"
+          }
+        }
+      ]
+    }
+  ]
+}

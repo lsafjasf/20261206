@@ -1,0 +1,765 @@
+{
+  "ok": true,
+  "data_dir": "data",
+  "run_id": "uid4-0011-baseline",
+  "attachment_id": "att_49d70a4e29091747442de779",
+  "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+  "copy_ids": [
+    "cpy-000001",
+    "cpy-000002",
+    "cpy-000003"
+  ],
+  "reconciled_copies": [
+    "cpy-000001"
+  ],
+  "deleted_copy_id": "cpy-000003",
+  "read_via_canonical_after_delete": true,
+  "cleanup_while_running": {
+    "id": "cln-000002",
+    "run_id": "uid4-0011-baseline-pin",
+    "dry_run": false,
+    "started_at": "2026-12-05T20:06:41.146233792Z",
+    "finished_at": "2026-12-05T20:06:41.148165841Z",
+    "items": [
+      {
+        "copy_id": "cpy-000001",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "skipped",
+        "reason": "running_task_protected：任务 [task-run-001] 仍在运行，附件保持可用",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_12410f7c9925d260",
+          "received_at": "2026-12-05T20:06:40.915273316Z",
+          "finished_at": "2026-12-05T20:06:41.135339482Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 1,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43"
+        },
+        "blob_ref_after": 2,
+        "blob_deleted": false,
+        "protected_by": [
+          "task-run-001"
+        ]
+      },
+      {
+        "copy_id": "cpy-000002",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "retained",
+        "reason": "canonical_source：稳定标识下保留的来源副本，其他引用仍指向同一逻辑附件",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_3b06f2d47747d265",
+          "received_at": "2026-12-05T20:06:40.976750421Z",
+          "finished_at": "2026-12-05T20:06:40.997038507Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 2,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+        },
+        "blob_ref_after": 2,
+        "blob_deleted": false
+      }
+    ],
+    "removed_copies": 0,
+    "retained_copies": 1,
+    "skipped_copies": 1,
+    "removed_bytes": 0,
+    "blob_bytes_freed": 0,
+    "evidence": [
+      {
+        "kind": "cleanup_start",
+        "at": "2026-12-05T20:06:41.146233792Z",
+        "run_id": "uid4-0011-baseline-pin",
+        "detail": {
+          "attachment_id": "",
+          "dry_run": false
+        }
+      },
+      {
+        "kind": "cleanup_finish",
+        "at": "2026-12-05T20:06:41.148165841Z",
+        "run_id": "uid4-0011-baseline-pin",
+        "detail": {
+          "dry_run": false,
+          "removed": 0,
+          "retained": 1,
+          "skipped": 1
+        }
+      }
+    ]
+  },
+  "cleanup_after_complete": {
+    "id": "cln-000003",
+    "run_id": "uid4-0011-baseline-gc",
+    "dry_run": false,
+    "started_at": "2026-12-05T20:06:41.149928893Z",
+    "finished_at": "2026-12-05T20:06:41.152418809Z",
+    "items": [
+      {
+        "copy_id": "cpy-000001",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "removed",
+        "reason": "duplicate_copy：同一稳定附件的冗余重试副本，删除不影响规范来源与其他引用",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_12410f7c9925d260",
+          "received_at": "2026-12-05T20:06:40.915273316Z",
+          "finished_at": "2026-12-05T20:06:41.135339482Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 1,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43"
+        },
+        "blob_ref_after": 1,
+        "blob_deleted": false,
+        "removed_at": "2026-12-05T20:06:41.151443629Z"
+      },
+      {
+        "copy_id": "cpy-000002",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "retained",
+        "reason": "canonical_source：稳定标识下保留的来源副本，其他引用仍指向同一逻辑附件",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_3b06f2d47747d265",
+          "received_at": "2026-12-05T20:06:40.976750421Z",
+          "finished_at": "2026-12-05T20:06:40.997038507Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 2,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+        },
+        "blob_ref_after": 1,
+        "blob_deleted": false
+      }
+    ],
+    "removed_copies": 1,
+    "retained_copies": 1,
+    "skipped_copies": 0,
+    "removed_bytes": 228,
+    "blob_bytes_freed": 0,
+    "evidence": [
+      {
+        "kind": "cleanup_start",
+        "at": "2026-12-05T20:06:41.149928893Z",
+        "run_id": "uid4-0011-baseline-gc",
+        "detail": {
+          "attachment_id": "",
+          "dry_run": false
+        }
+      },
+      {
+        "kind": "cleanup_finish",
+        "at": "2026-12-05T20:06:41.152418809Z",
+        "run_id": "uid4-0011-baseline-gc",
+        "detail": {
+          "dry_run": false,
+          "removed": 1,
+          "retained": 1,
+          "skipped": 0
+        }
+      }
+    ]
+  },
+  "final_callback": {
+    "id": "cb-000004",
+    "kind": "duplicate_report",
+    "run_id": "uid4-0011-baseline",
+    "attachment_id": "att_49d70a4e29091747442de779",
+    "upload_id": "cpy-000001",
+    "stable_id": "att_49d70a4e29091747442de779",
+    "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011",
+    "task_id": "task-run-001",
+    "task_version": "task-v2026.12.06-0011",
+    "uploader": "agent-feedback-4-0011",
+    "status": "duplicate",
+    "duplicates": [
+      {
+        "id": "cpy-000001",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "stable_id": "att_49d70a4e29091747442de779",
+        "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "filename": "agent-report.json",
+        "media_type": "application/json",
+        "task_id": "task-run-001",
+        "task_version": "task-v2026.12.06-0011",
+        "uploader": "agent-feedback-4-0011",
+        "attempt": 1,
+        "attempt_id": "a1",
+        "task_status_at_upload": "running",
+        "status": "ready",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_12410f7c9925d260",
+          "received_at": "2026-12-05T20:06:40.915273316Z",
+          "finished_at": "2026-12-05T20:06:41.135339482Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 1,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43"
+        },
+        "receipt": {
+          "receipt_id": "rcp_708ffc58d8040f43",
+          "request_id": "cpy-000001",
+          "object_key": "mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43",
+          "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+          "task_id": "task-run-001",
+          "task_version": "task-v2026.12.06-0011",
+          "task_status": "processing",
+          "source": {
+            "kind": "local-mock",
+            "name": "mock-upload-gateway",
+            "version": "mock-v1.0",
+            "request_id": "mock_12410f7c9925d260",
+            "received_at": "2026-12-05T20:06:40.915273316Z",
+            "finished_at": "2026-12-05T20:06:41.135339482Z",
+            "uploader": "agent-feedback-4-0011",
+            "task_version": "task-v2026.12.06-0011",
+            "channel": "agent-retry",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 1,
+            "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43"
+          },
+          "delay_ms": 220,
+          "responded_at": "2026-12-05T20:06:41.135339482Z",
+          "extra": {
+            "mock": "local-delay",
+            "request_id": "cpy-000001"
+          }
+        },
+        "receipt_id": "rcp_708ffc58d8040f43",
+        "object_key": "mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43",
+        "mock_task_status": "processing",
+        "delay_ms": 220,
+        "is_canonical": false,
+        "cleanup_state": "active",
+        "duplicate_of": "cpy-000002",
+        "duplicate_ids": [
+          "cpy-000002"
+        ],
+        "evidence": [
+          {
+            "kind": "upload_start",
+            "at": "2026-12-05T20:06:40.914269159Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 1,
+            "detail": {
+              "attachment_id": "att_49d70a4e29091747442de779",
+              "copy_id": "cpy-000001",
+              "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011"
+            }
+          },
+          {
+            "kind": "client_timeout",
+            "at": "2026-12-05T20:06:40.975637839Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 1,
+            "latency_ms": 60,
+            "detail": {
+              "error": "mock upload: Post \"http://127.0.0.1:39101/mock/v1/uploads\": context deadline exceeded"
+            }
+          },
+          {
+            "kind": "late_receipt",
+            "at": "2026-12-05T20:06:41.137503952Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 1,
+            "detail": {
+              "receipt_id": "rcp_708ffc58d8040f43",
+              "source_uploader": "agent-feedback-4-0011",
+              "task_status": "processing",
+              "task_version": "task-v2026.12.06-0011"
+            }
+          }
+        ],
+        "created_at": "2026-12-05T20:06:40.914269159Z",
+        "updated_at": "2026-12-05T20:06:41.138141761Z"
+      },
+      {
+        "id": "cpy-000002",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "stable_id": "att_49d70a4e29091747442de779",
+        "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "filename": "agent-report.json",
+        "media_type": "application/json",
+        "task_id": "task-run-001",
+        "task_version": "task-v2026.12.06-0011",
+        "uploader": "agent-feedback-4-0011",
+        "attempt": 2,
+        "attempt_id": "a2",
+        "task_status_at_upload": "running",
+        "status": "ready",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_3b06f2d47747d265",
+          "received_at": "2026-12-05T20:06:40.976750421Z",
+          "finished_at": "2026-12-05T20:06:40.997038507Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 2,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+        },
+        "receipt": {
+          "receipt_id": "rcp_6c4af73acb4142a4",
+          "request_id": "cpy-000002",
+          "object_key": "mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4",
+          "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+          "task_id": "task-run-001",
+          "task_version": "task-v2026.12.06-0011",
+          "task_status": "processing",
+          "source": {
+            "kind": "local-mock",
+            "name": "mock-upload-gateway",
+            "version": "mock-v1.0",
+            "request_id": "mock_3b06f2d47747d265",
+            "received_at": "2026-12-05T20:06:40.976750421Z",
+            "finished_at": "2026-12-05T20:06:40.997038507Z",
+            "uploader": "agent-feedback-4-0011",
+            "task_version": "task-v2026.12.06-0011",
+            "channel": "agent-retry",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 2,
+            "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+          },
+          "delay_ms": 20,
+          "responded_at": "2026-12-05T20:06:40.997038507Z",
+          "extra": {
+            "mock": "local-delay",
+            "request_id": "cpy-000002"
+          }
+        },
+        "receipt_id": "rcp_6c4af73acb4142a4",
+        "object_key": "mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4",
+        "mock_task_status": "processing",
+        "delay_ms": 20,
+        "is_canonical": true,
+        "cleanup_state": "retained",
+        "duplicate_ids": [
+          "cpy-000001"
+        ],
+        "evidence": [
+          {
+            "kind": "upload_start",
+            "at": "2026-12-05T20:06:40.976263094Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 2,
+            "detail": {
+              "attachment_id": "att_49d70a4e29091747442de779",
+              "copy_id": "cpy-000002",
+              "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011"
+            }
+          },
+          {
+            "kind": "mock_response",
+            "at": "2026-12-05T20:06:40.997231163Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 2,
+            "latency_ms": 20,
+            "detail": {
+              "receipt_id": "rcp_6c4af73acb4142a4",
+              "request_id": "cpy-000002",
+              "task_status": "processing",
+              "task_version": "task-v2026.12.06-0011"
+            }
+          }
+        ],
+        "created_at": "2026-12-05T20:06:40.976263094Z",
+        "updated_at": "2026-12-05T20:06:41.138141761Z"
+      },
+      {
+        "id": "cpy-000003",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "stable_id": "att_49d70a4e29091747442de779",
+        "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "filename": "agent-report.json",
+        "media_type": "application/json",
+        "task_id": "task-run-001",
+        "task_version": "task-v2026.12.06-0011",
+        "uploader": "agent-feedback-4-0011",
+        "attempt": 3,
+        "attempt_id": "a3",
+        "task_status_at_upload": "running",
+        "status": "ready",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_10d676ffefcd3cbe",
+          "received_at": "2026-12-05T20:06:40.999081878Z",
+          "finished_at": "2026-12-05T20:06:41.019336025Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 3,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_5bf6f88cef99b809"
+        },
+        "receipt": {
+          "receipt_id": "rcp_5bf6f88cef99b809",
+          "request_id": "cpy-000003",
+          "object_key": "mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_5bf6f88cef99b809",
+          "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+          "task_id": "task-run-001",
+          "task_version": "task-v2026.12.06-0011",
+          "task_status": "processing",
+          "source": {
+            "kind": "local-mock",
+            "name": "mock-upload-gateway",
+            "version": "mock-v1.0",
+            "request_id": "mock_10d676ffefcd3cbe",
+            "received_at": "2026-12-05T20:06:40.999081878Z",
+            "finished_at": "2026-12-05T20:06:41.019336025Z",
+            "uploader": "agent-feedback-4-0011",
+            "task_version": "task-v2026.12.06-0011",
+            "channel": "agent-retry",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 3,
+            "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_5bf6f88cef99b809"
+          },
+          "delay_ms": 20,
+          "responded_at": "2026-12-05T20:06:41.019336025Z",
+          "extra": {
+            "mock": "local-delay",
+            "request_id": "cpy-000003"
+          }
+        },
+        "receipt_id": "rcp_5bf6f88cef99b809",
+        "object_key": "mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_5bf6f88cef99b809",
+        "mock_task_status": "processing",
+        "delay_ms": 20,
+        "is_canonical": false,
+        "cleanup_state": "active",
+        "duplicate_of": "cpy-000002",
+        "duplicate_ids": [
+          "cpy-000002"
+        ],
+        "evidence": [
+          {
+            "kind": "upload_start",
+            "at": "2026-12-05T20:06:40.998624574Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 3,
+            "detail": {
+              "attachment_id": "att_49d70a4e29091747442de779",
+              "copy_id": "cpy-000003",
+              "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011"
+            }
+          },
+          {
+            "kind": "mock_response",
+            "at": "2026-12-05T20:06:41.019544133Z",
+            "run_id": "uid4-0011-baseline",
+            "attempt": 3,
+            "latency_ms": 20,
+            "detail": {
+              "receipt_id": "rcp_5bf6f88cef99b809",
+              "request_id": "cpy-000003",
+              "task_status": "processing",
+              "task_version": "task-v2026.12.06-0011"
+            }
+          }
+        ],
+        "created_at": "2026-12-05T20:06:40.998624574Z",
+        "updated_at": "2026-12-05T20:06:41.138141761Z"
+      }
+    ],
+    "retained_copy_id": "cpy-000002",
+    "retained_source": {
+      "copy_id": "cpy-000002",
+      "source": {
+        "kind": "local-mock",
+        "name": "mock-upload-gateway",
+        "version": "mock-v1.0",
+        "request_id": "mock_3b06f2d47747d265",
+        "received_at": "2026-12-05T20:06:40.976750421Z",
+        "finished_at": "2026-12-05T20:06:40.997038507Z",
+        "uploader": "agent-feedback-4-0011",
+        "task_version": "task-v2026.12.06-0011",
+        "channel": "agent-retry",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 2,
+        "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+      },
+      "reason": "同一(内容哈希,任务版本,上传者)稳定标识下最早确认成功、回执证据完整的来源副本"
+    },
+    "summary": "延迟回执对账后生成的最终重复项与保留来源报告",
+    "evidence": [
+      {
+        "kind": "upload_start",
+        "at": "2026-12-05T20:06:40.914269159Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 1,
+        "detail": {
+          "attachment_id": "att_49d70a4e29091747442de779",
+          "copy_id": "cpy-000001",
+          "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011"
+        }
+      },
+      {
+        "kind": "client_timeout",
+        "at": "2026-12-05T20:06:40.975637839Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 1,
+        "latency_ms": 60,
+        "detail": {
+          "error": "mock upload: Post \"http://127.0.0.1:39101/mock/v1/uploads\": context deadline exceeded"
+        }
+      },
+      {
+        "kind": "upload_start",
+        "at": "2026-12-05T20:06:40.976263094Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 2,
+        "detail": {
+          "attachment_id": "att_49d70a4e29091747442de779",
+          "copy_id": "cpy-000002",
+          "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011"
+        }
+      },
+      {
+        "kind": "mock_response",
+        "at": "2026-12-05T20:06:40.997231163Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 2,
+        "latency_ms": 20,
+        "detail": {
+          "receipt_id": "rcp_6c4af73acb4142a4",
+          "request_id": "cpy-000002",
+          "task_status": "processing",
+          "task_version": "task-v2026.12.06-0011"
+        }
+      },
+      {
+        "kind": "upload_start",
+        "at": "2026-12-05T20:06:40.998624574Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 3,
+        "detail": {
+          "attachment_id": "att_49d70a4e29091747442de779",
+          "copy_id": "cpy-000003",
+          "stable_key": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196|task-v2026.12.06-0011|agent-feedback-4-0011"
+        }
+      },
+      {
+        "kind": "mock_response",
+        "at": "2026-12-05T20:06:41.019544133Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 3,
+        "latency_ms": 20,
+        "detail": {
+          "receipt_id": "rcp_5bf6f88cef99b809",
+          "request_id": "cpy-000003",
+          "task_status": "processing",
+          "task_version": "task-v2026.12.06-0011"
+        }
+      },
+      {
+        "kind": "late_receipt",
+        "at": "2026-12-05T20:06:41.137503952Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 1,
+        "detail": {
+          "receipt_id": "rcp_708ffc58d8040f43",
+          "source_uploader": "agent-feedback-4-0011",
+          "task_status": "processing",
+          "task_version": "task-v2026.12.06-0011"
+        }
+      },
+      {
+        "kind": "duplicate_report",
+        "at": "2026-12-05T20:06:41.141021102Z",
+        "run_id": "uid4-0011-baseline",
+        "detail": {
+          "active_copies": "3",
+          "attachment_id": "att_49d70a4e29091747442de779",
+          "canonical_copy": "cpy-000002",
+          "copy_total": "3",
+          "trigger_copy": "cpy-000001"
+        }
+      }
+    ],
+    "created_at": "2026-12-05T20:06:41.141021102Z"
+  },
+  "mock_request_count": 3,
+  "identity_checks": [
+    {
+      "case": "same tuple retries converge",
+      "id_one": "att_49d70a4e29091747442de779",
+      "id_two": "att_49d70a4e29091747442de779",
+      "same": true
+    },
+    {
+      "case": "different content hash",
+      "id_one": "att_49d70a4e29091747442de779",
+      "id_two": "att_27d959a9423d8ad296539fa2",
+      "same": false
+    },
+    {
+      "case": "different task version",
+      "id_one": "att_49d70a4e29091747442de779",
+      "id_two": "att_ec4704b6611dbae3a83a0c01",
+      "same": false
+    },
+    {
+      "case": "different uploader",
+      "id_one": "att_49d70a4e29091747442de779",
+      "id_two": "att_209f35d0d707c5214fd7465c",
+      "same": false
+    }
+  ],
+  "files": {
+    "blobs": "data/blobs",
+    "callbacks": "data/callbacks.json",
+    "cleanup": "data/cleanups.json",
+    "report": "data/demo-report.json",
+    "state": "data/state.json",
+    "tasks": "data/tasks.json",
+    "uploads": "data/uploads.json"
+  },
+  "checks": [
+    {
+      "name": "attempt1_client_timeout",
+      "pass": true,
+      "detail": "首次尝试在 60ms 后超时：mock upload: Post \"http://127.0.0.1:39101/mock/v1/uploads\": context deadline exceeded；副本 cpy-000001 已登记"
+    },
+    {
+      "name": "stable_id_converges_on_retry",
+      "pass": true,
+      "detail": "三次尝试稳定附件 ID 均为 att_49d70a4e29091747442de779"
+    },
+    {
+      "name": "three_copy_records",
+      "pass": true,
+      "detail": "重试产生副本：[cpy-000001 cpy-000002 cpy-000003]"
+    },
+    {
+      "name": "receipt_preserves_version_status_source",
+      "pass": true,
+      "detail": "回执保留 version=task-v2026.12.06-0011 status=processing uploader=agent-feedback-4-0011"
+    },
+    {
+      "name": "mock_late_response_arrived",
+      "pass": true,
+      "detail": "mock 延迟 220ms 后回传回执 rcp_708ffc58d8040f43，版本=task-v2026.12.06-0011 状态=processing"
+    },
+    {
+      "name": "late_receipt_reconciled",
+      "pass": true,
+      "detail": "超时副本 cpy-000001 已凭延迟回执补全版本/状态/来源"
+    },
+    {
+      "name": "callback_shows_duplicates_and_source",
+      "pass": true,
+      "detail": "回传记录列出 3 份重复项，保留来源 cpy-000002"
+    },
+    {
+      "name": "delete_one_copy_keeps_others",
+      "pass": true,
+      "detail": "删除 cpy-000003 后仍可经规范副本 cpy-000002 与副本 cpy-000001 读取同一内容（哈希 sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196）"
+    },
+    {
+      "name": "cleanup_protects_running_task",
+      "pass": true,
+      "detail": "运行任务 task-run-001 期间：cpy-000001=skipped（保护 [task-run-001]），cpy-000002=retained"
+    },
+    {
+      "name": "cleanup_removes_redundant_after_task_done",
+      "pass": true,
+      "detail": "任务完成后 cpy-000001=removed，cpy-000002=retained；规范副本内容仍可读（ref=1）"
+    },
+    {
+      "name": "identity:same tuple retries converge",
+      "pass": true,
+      "detail": "same tuple retries converge =\u003e att_49d70a4e29091747442de779 vs att_49d70a4e29091747442de779"
+    },
+    {
+      "name": "identity:different content hash",
+      "pass": true,
+      "detail": "different content hash =\u003e att_49d70a4e29091747442de779 vs att_27d959a9423d8ad296539fa2"
+    },
+    {
+      "name": "identity:different task version",
+      "pass": true,
+      "detail": "different task version =\u003e att_49d70a4e29091747442de779 vs att_ec4704b6611dbae3a83a0c01"
+    },
+    {
+      "name": "identity:different uploader",
+      "pass": true,
+      "detail": "different uploader =\u003e att_49d70a4e29091747442de779 vs att_209f35d0d707c5214fd7465c"
+    },
+    {
+      "name": "json_artifact:state",
+      "pass": true,
+      "detail": "data/state.json"
+    },
+    {
+      "name": "json_artifact:uploads",
+      "pass": true,
+      "detail": "data/uploads.json"
+    },
+    {
+      "name": "json_artifact:callbacks",
+      "pass": true,
+      "detail": "data/callbacks.json"
+    },
+    {
+      "name": "json_artifact:cleanup",
+      "pass": true,
+      "detail": "data/cleanups.json"
+    },
+    {
+      "name": "json_artifact:tasks",
+      "pass": true,
+      "detail": "data/tasks.json"
+    },
+    {
+      "name": "json_artifact:report",
+      "pass": true,
+      "detail": "data/demo-report.json"
+    },
+    {
+      "name": "json_artifact:blobs",
+      "pass": true,
+      "detail": "data/blobs"
+    }
+  ]
+}

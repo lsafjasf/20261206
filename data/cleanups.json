@@ -1,0 +1,239 @@
+[
+  {
+    "id": "cln-000001",
+    "run_id": "uid4-0011-baseline",
+    "dry_run": false,
+    "started_at": "2026-12-05T20:06:41.142306373Z",
+    "finished_at": "2026-12-05T20:06:41.145166747Z",
+    "items": [
+      {
+        "copy_id": "cpy-000003",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "removed",
+        "reason": "manual delete: demo: 删除一个重试副本，验证引用安全；仅移除该副本引用，内容 blob 与其他副本不受影响",
+        "source": {
+          "kind": "api",
+          "name": "delete-copy",
+          "version": "v1",
+          "request_id": "cln-000001",
+          "received_at": "2026-12-05T20:06:41.142306373Z",
+          "finished_at": "2026-12-05T20:06:41.145166747Z"
+        },
+        "blob_ref_after": 2,
+        "blob_deleted": false,
+        "removed_at": "2026-12-05T20:06:41.145166747Z"
+      }
+    ],
+    "removed_copies": 1,
+    "retained_copies": 0,
+    "skipped_copies": 0,
+    "removed_bytes": 228,
+    "blob_bytes_freed": 0,
+    "evidence": [
+      {
+        "kind": "cleanup_start",
+        "at": "2026-12-05T20:06:41.142306373Z",
+        "run_id": "uid4-0011-baseline",
+        "detail": {
+          "copy_id": "cpy-000003",
+          "mode": "manual_delete"
+        }
+      },
+      {
+        "kind": "cleanup_remove",
+        "at": "2026-12-05T20:06:41.145166747Z",
+        "run_id": "uid4-0011-baseline",
+        "attempt": 3,
+        "detail": {
+          "blob_deleted": false,
+          "blob_ref_after": 2,
+          "copy_id": "cpy-000003"
+        }
+      },
+      {
+        "kind": "cleanup_finish",
+        "at": "2026-12-05T20:06:41.145166747Z",
+        "run_id": "uid4-0011-baseline",
+        "detail": {
+          "removed": 1,
+          "retained": 0,
+          "skipped": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "cln-000002",
+    "run_id": "uid4-0011-baseline-pin",
+    "dry_run": false,
+    "started_at": "2026-12-05T20:06:41.146233792Z",
+    "finished_at": "2026-12-05T20:06:41.148165841Z",
+    "items": [
+      {
+        "copy_id": "cpy-000001",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "skipped",
+        "reason": "running_task_protected：任务 [task-run-001] 仍在运行，附件保持可用",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_12410f7c9925d260",
+          "received_at": "2026-12-05T20:06:40.915273316Z",
+          "finished_at": "2026-12-05T20:06:41.135339482Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 1,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43"
+        },
+        "blob_ref_after": 2,
+        "blob_deleted": false,
+        "protected_by": [
+          "task-run-001"
+        ]
+      },
+      {
+        "copy_id": "cpy-000002",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "retained",
+        "reason": "canonical_source：稳定标识下保留的来源副本，其他引用仍指向同一逻辑附件",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_3b06f2d47747d265",
+          "received_at": "2026-12-05T20:06:40.976750421Z",
+          "finished_at": "2026-12-05T20:06:40.997038507Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 2,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+        },
+        "blob_ref_after": 2,
+        "blob_deleted": false
+      }
+    ],
+    "removed_copies": 0,
+    "retained_copies": 1,
+    "skipped_copies": 1,
+    "removed_bytes": 0,
+    "blob_bytes_freed": 0,
+    "evidence": [
+      {
+        "kind": "cleanup_start",
+        "at": "2026-12-05T20:06:41.146233792Z",
+        "run_id": "uid4-0011-baseline-pin",
+        "detail": {
+          "attachment_id": "",
+          "dry_run": false
+        }
+      },
+      {
+        "kind": "cleanup_finish",
+        "at": "2026-12-05T20:06:41.148165841Z",
+        "run_id": "uid4-0011-baseline-pin",
+        "detail": {
+          "dry_run": false,
+          "removed": 0,
+          "retained": 1,
+          "skipped": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "cln-000003",
+    "run_id": "uid4-0011-baseline-gc",
+    "dry_run": false,
+    "started_at": "2026-12-05T20:06:41.149928893Z",
+    "finished_at": "2026-12-05T20:06:41.152418809Z",
+    "items": [
+      {
+        "copy_id": "cpy-000001",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "removed",
+        "reason": "duplicate_copy：同一稳定附件的冗余重试副本，删除不影响规范来源与其他引用",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_12410f7c9925d260",
+          "received_at": "2026-12-05T20:06:40.915273316Z",
+          "finished_at": "2026-12-05T20:06:41.135339482Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 1,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_708ffc58d8040f43"
+        },
+        "blob_ref_after": 1,
+        "blob_deleted": false,
+        "removed_at": "2026-12-05T20:06:41.151443629Z"
+      },
+      {
+        "copy_id": "cpy-000002",
+        "attachment_id": "att_49d70a4e29091747442de779",
+        "content_hash": "sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196",
+        "size": 228,
+        "action": "retained",
+        "reason": "canonical_source：稳定标识下保留的来源副本，其他引用仍指向同一逻辑附件",
+        "source": {
+          "kind": "local-mock",
+          "name": "mock-upload-gateway",
+          "version": "mock-v1.0",
+          "request_id": "mock_3b06f2d47747d265",
+          "received_at": "2026-12-05T20:06:40.976750421Z",
+          "finished_at": "2026-12-05T20:06:40.997038507Z",
+          "uploader": "agent-feedback-4-0011",
+          "task_version": "task-v2026.12.06-0011",
+          "channel": "agent-retry",
+          "run_id": "uid4-0011-baseline",
+          "attempt": 2,
+          "origin_ref": "mock://mock/task-v2026.12.06-0011/sha256:e7a43b2c9ec0e0a4c8c49d535d53291729056b0d1050f7b91c8ec8e3838fe196/rcp_6c4af73acb4142a4"
+        },
+        "blob_ref_after": 1,
+        "blob_deleted": false
+      }
+    ],
+    "removed_copies": 1,
+    "retained_copies": 1,
+    "skipped_copies": 0,
+    "removed_bytes": 228,
+    "blob_bytes_freed": 0,
+    "evidence": [
+      {
+        "kind": "cleanup_start",
+        "at": "2026-12-05T20:06:41.149928893Z",
+        "run_id": "uid4-0011-baseline-gc",
+        "detail": {
+          "attachment_id": "",
+          "dry_run": false
+        }
+      },
+      {
+        "kind": "cleanup_finish",
+        "at": "2026-12-05T20:06:41.152418809Z",
+        "run_id": "uid4-0011-baseline-gc",
+        "detail": {
+          "dry_run": false,
+          "removed": 1,
+          "retained": 1,
+          "skipped": 0
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "agent": "feedback-agent",
+  "scenario": "retry-duplicate-attachment",
+  "task_version": "task-v2026.12.06-0011",
+  "uploader": "agent-feedback-4-0011",
+  "report": "agent generated attachment payload with stable identity"
+}
