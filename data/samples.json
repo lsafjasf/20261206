@@ -1,0 +1,6 @@
+{
+  "s1": {"id": "s1", "category": "math"},
+  "s2": {"id": "s2", "category": "math"},
+  "s3": {"id": "s3", "category": "code"},
+  "s4": {"id": "s4", "category": "reasoning"}
+}

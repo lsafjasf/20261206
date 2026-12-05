@@ -1,0 +1,8 @@
+[
+  {"model": "alpha", "sample_id": "s1", "eval_version": "v1", "refusal_policy": "zero", "score": 0.92, "recorded_at": "2026-12-01T00:00:00Z"},
+  {"model": "alpha", "sample_id": "s2", "eval_version": "v1", "refusal_policy": "zero", "score": 0.88, "recorded_at": "2026-12-01T00:00:00Z"},
+  {"model": "alpha", "sample_id": "s3", "eval_version": "v1", "refusal_policy": "zero", "score": 0.75, "recorded_at": "2026-12-01T00:00:00Z"},
+  {"model": "beta", "sample_id": "s1", "eval_version": "v1", "refusal_policy": "zero", "score": 0.61, "recorded_at": "2026-12-01T00:00:00Z"},
+  {"model": "beta", "sample_id": "s2", "eval_version": "v1", "refusal_policy": "zero", "score": 0.58, "recorded_at": "2026-12-01T00:00:00Z"},
+  {"model": "beta", "sample_id": "s4", "eval_version": "v1", "refusal_policy": "zero", "score": 0.66, "recorded_at": "2026-12-01T00:00:00Z"}
+]
