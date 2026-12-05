@@ -1,0 +1,42 @@
+[
+  {
+    "id": "wl-101",
+    "reviewerId": "r-101",
+    "source": "local-mock/workloads.json",
+    "processingStatus": "applied",
+    "state": "active",
+    "capacity": 4,
+    "activeTasks": 1,
+    "observedAt": "2026-12-05T16:35:00Z"
+  },
+  {
+    "id": "wl-102",
+    "reviewerId": "r-102",
+    "source": "local-mock/workloads.json",
+    "processingStatus": "applied",
+    "state": "active",
+    "capacity": 3,
+    "activeTasks": 0,
+    "observedAt": "2026-12-05T16:35:00Z"
+  },
+  {
+    "id": "wl-103",
+    "reviewerId": "r-103",
+    "source": "local-mock/workloads.json",
+    "processingStatus": "applied",
+    "state": "active",
+    "capacity": 2,
+    "activeTasks": 1,
+    "observedAt": "2026-12-05T16:35:00Z"
+  },
+  {
+    "id": "wl-104",
+    "reviewerId": "r-104",
+    "source": "local-mock/workloads.json",
+    "processingStatus": "applied",
+    "state": "on_leave",
+    "capacity": 4,
+    "activeTasks": 0,
+    "observedAt": "2026-12-05T16:35:00Z"
+  }
+]

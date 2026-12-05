@@ -1,0 +1,49 @@
+[
+  {
+    "id": "t-1001",
+    "title": "跨境支付复核",
+    "requiredSpecialties": ["支付", "风控"],
+    "risk": "high",
+    "state": "pending",
+    "version": 1,
+    "createdAt": "2026-12-05T16:10:00Z"
+  },
+  {
+    "id": "t-1002",
+    "title": "高风险账户冻结复核",
+    "requiredSpecialties": ["风控"],
+    "risk": "critical",
+    "state": "pending",
+    "version": 1,
+    "createdAt": "2026-12-05T16:15:00Z"
+  },
+  {
+    "id": "t-1003",
+    "title": "反洗钱告警复核",
+    "requiredSpecialties": ["反洗钱"],
+    "risk": "medium",
+    "state": "pending",
+    "version": 1,
+    "createdAt": "2026-12-05T16:20:00Z"
+  },
+  {
+    "id": "t-1004",
+    "title": "支付退款复核",
+    "requiredSpecialties": ["支付"],
+    "risk": "low",
+    "state": "in_review",
+    "assigneeId": "r-101",
+    "version": 2,
+    "createdAt": "2026-12-05T16:25:00Z"
+  },
+  {
+    "id": "t-1005",
+    "title": "合规材料复核",
+    "requiredSpecialties": ["合规"],
+    "risk": "low",
+    "state": "in_review",
+    "assigneeId": "r-103",
+    "version": 2,
+    "createdAt": "2026-12-05T16:30:00Z"
+  }
+]

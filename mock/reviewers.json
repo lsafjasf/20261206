@@ -1,0 +1,38 @@
+[
+  {
+    "id": "r-101",
+    "name": "陈晨",
+    "specialties": ["支付", "风控"],
+    "capacity": 4,
+    "maxRisk": "critical",
+    "state": "active",
+    "updatedAt": "2026-12-05T16:00:00Z"
+  },
+  {
+    "id": "r-102",
+    "name": "李敏",
+    "specialties": ["支付", "反洗钱"],
+    "capacity": 3,
+    "maxRisk": "high",
+    "state": "active",
+    "updatedAt": "2026-12-05T16:00:00Z"
+  },
+  {
+    "id": "r-103",
+    "name": "王磊",
+    "specialties": ["风控", "合规"],
+    "capacity": 2,
+    "maxRisk": "medium",
+    "state": "active",
+    "updatedAt": "2026-12-05T16:00:00Z"
+  },
+  {
+    "id": "r-104",
+    "name": "赵静",
+    "specialties": ["支付"],
+    "capacity": 4,
+    "maxRisk": "critical",
+    "state": "on_leave",
+    "updatedAt": "2026-12-05T16:00:00Z"
+  }
+]
