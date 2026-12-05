@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-06T00:00:00Z",
+  "window_hours": 24,
+  "source": "local_mock:mock/access.json",
+  "model_version": "model-v2",
+  "records": [
+    {
+      "query": "go_generics_error",
+      "request_count": 4800,
+      "avg_latency_ms": 850,
+      "cacheable_ratio": 0.95,
+      "source": "search-api"
+    },
+    {
+      "query": "postgres_deadlock",
+      "request_count": 2100,
+      "avg_latency_ms": 1200,
+      "cacheable_ratio": 0.85,
+      "source": "support-bot"
+    },
+    {
+      "query": "grpc_timeout",
+      "request_count": 900,
+      "avg_latency_ms": 250,
+      "cacheable_ratio": 0.8,
+      "source": "search-api"
+    },
+    {
+      "query": "docker_network",
+      "request_count": 650,
+      "avg_latency_ms": 180,
+      "cacheable_ratio": 0.75,
+      "source": "docs"
+    },
+    {
+      "query": "race_detector",
+      "request_count": 150,
+      "avg_latency_ms": 900,
+      "cacheable_ratio": 0.7,
+      "source": "support-bot"
+    },
+    {
+      "query": "regexp_named_group",
+      "request_count": 80,
+      "avg_latency_ms": 60,
+      "cacheable_ratio": 0.8,
+      "source": "docs"
+    },
+    {
+      "query": "tls_cert_rotation",
+      "request_count": 45,
+      "avg_latency_ms": 400,
+      "cacheable_ratio": 0.6,
+      "source": "search-api"
+    },
+    {
+      "query": "json_streaming",
+      "request_count": 400,
+      "avg_latency_ms": 25,
+      "cacheable_ratio": 0.9,
+      "source": "docs"
+    }
+  ]
+}
