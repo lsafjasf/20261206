@@ -1,0 +1,141 @@
+[
+  {
+    "id": "active-v2",
+    "label": "Active schema v2",
+    "description": "Canonical v2 fields with a fresh lease and matching checkpoint.",
+    "tool_version": "2.0",
+    "checkpoint_version": 1,
+    "base_checkpoint": 1,
+    "lease_expiry_seconds": 900,
+    "origin_agent_id": "root-agent",
+    "parameters": {
+      "output": "nested subagent completed the review",
+      "trace_id": "trace-active-001",
+      "confidence": 0.91
+    },
+    "candidate": {
+      "summary": "review complete",
+      "findings": ["no critical issues"],
+      "state": "candidate"
+    },
+    "plan": {
+      "summary": "previous plan",
+      "steps": ["inspect", "report"],
+      "state": "superseded"
+    }
+  },
+  {
+    "id": "compatible-v1",
+    "label": "Compatible schema v1",
+    "description": "Legacy v1 names are mapped explicitly instead of being discarded.",
+    "tool_version": "1.0",
+    "checkpoint_version": 2,
+    "base_checkpoint": 2,
+    "lease_expiry_seconds": 900,
+    "origin_agent_id": "root-agent",
+    "parameters": {
+      "result": "mapped from the v1 result field",
+      "trace": "trace-compatible-002",
+      "score": 0.84
+    },
+    "candidate": {
+      "summary": "legacy result accepted",
+      "schema_seen": "1.0"
+    },
+    "plan": {
+      "summary": "legacy handoff plan",
+      "steps": ["map", "validate"]
+    }
+  },
+  {
+    "id": "retired-v09",
+    "label": "Retired schema v0.9",
+    "description": "A retired schema is rejected before it can replace a checkpoint.",
+    "tool_version": "0.9",
+    "checkpoint_version": 4,
+    "base_checkpoint": 4,
+    "lease_expiry_seconds": 900,
+    "origin_agent_id": "root-agent",
+    "parameters": {
+      "payload": "old protocol payload",
+      "trace": "trace-retired-003"
+    },
+    "candidate": {
+      "summary": "retired candidate must not be committed",
+      "schema_seen": "0.9"
+    },
+    "plan": {
+      "summary": "old plan retained for comparison",
+      "steps": ["legacy-work"]
+    }
+  },
+  {
+    "id": "unmappable-field",
+    "label": "Unmappable parameter",
+    "description": "An unknown field forces fallback to the original agent; it is never dropped silently.",
+    "tool_version": "2.0",
+    "checkpoint_version": 1,
+    "base_checkpoint": 1,
+    "lease_expiry_seconds": 900,
+    "origin_agent_id": "root-agent",
+    "parameters": {
+      "output": "candidate with an extra field",
+      "trace_id": "trace-unmappable-004",
+      "priority_hint": "do-not-drop-me"
+    },
+    "candidate": {
+      "summary": "unmapped parameter needs the original agent",
+      "state": "candidate"
+    },
+    "plan": {
+      "summary": "old plan remains unchanged",
+      "steps": ["inspect", "fallback"]
+    }
+  },
+  {
+    "id": "stale-checkpoint",
+    "label": "Stale checkpoint",
+    "description": "A result based on checkpoint 2 cannot overwrite checkpoint 3.",
+    "tool_version": "2.0",
+    "checkpoint_version": 3,
+    "base_checkpoint": 2,
+    "lease_expiry_seconds": 900,
+    "origin_agent_id": "root-agent",
+    "parameters": {
+      "output": "stale candidate",
+      "trace_id": "trace-stale-005",
+      "confidence": 0.72
+    },
+    "candidate": {
+      "summary": "stale result",
+      "state": "candidate"
+    },
+    "plan": {
+      "summary": "plan from an earlier checkpoint",
+      "steps": ["submit-old-result"]
+    }
+  },
+  {
+    "id": "expired-lease",
+    "label": "Expired lease",
+    "description": "Ownership and schema match, but the lease has already expired.",
+    "tool_version": "2.0",
+    "checkpoint_version": 4,
+    "base_checkpoint": 4,
+    "lease_expiry_seconds": -120,
+    "origin_agent_id": "root-agent",
+    "parameters": {
+      "output": "late candidate",
+      "trace_id": "trace-expired-006",
+      "confidence": 0.66
+    },
+    "candidate": {
+      "summary": "late result",
+      "state": "candidate"
+    },
+    "plan": {
+      "summary": "old plan waits for a new lease",
+      "steps": ["renew"]
+    }
+  }
+]

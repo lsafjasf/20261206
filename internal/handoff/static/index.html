@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>子代理交接检查台</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #18213a;
+      --line: #2a3554;
+      --text: #edf2ff;
+      --muted: #9aa8c7;
+      --good: #57d38c;
+      --good-bg: #123425;
+      --bad: #ff7b86;
+      --bad-bg: #3b171e;
+      --warn: #f5bd62;
+      --accent: #7aa8ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% -10%, #1b2b58 0, transparent 34rem),
+        radial-gradient(circle at 95% 0, #2c1736 0, transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell { width: min(1440px, 94vw); margin: 0 auto; padding: 28px 0 56px; }
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 38px); letter-spacing: -0.03em; }
+    .lede { max-width: 760px; margin: 8px 0 0; color: var(--muted); }
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      white-space: nowrap;
+      background: rgba(19, 26, 46, 0.75);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 12px var(--good); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(19, 26, 46, 0.88);
+      backdrop-filter: blur(14px);
+    }
+    .toolbar label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    input, select, button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel-2);
+      color: var(--text);
+      font: inherit;
+    }
+    input, select { padding: 8px 10px; }
+    input { width: 230px; }
+    select { max-width: 360px; }
+    button { padding: 8px 14px; cursor: pointer; font-weight: 650; }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button.primary { background: #315da8; border-color: #4d7dd3; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+    .spacer { flex: 1; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .stat strong { display: block; font-size: 22px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .notice { display: none; margin-bottom: 16px; padding: 10px 14px; border-radius: 10px; }
+    .notice.show { display: block; }
+    .notice.error { color: var(--bad); border: 1px solid #71303a; background: var(--bad-bg); }
+    .notice.info { color: var(--accent); border: 1px solid #304a7f; background: #12213d; }
+    #handoffs { display: grid; gap: 18px; }
+    .empty { padding: 52px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(19, 26, 46, 0.94);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(122, 168, 255, 0.08), transparent 52%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge.ok { color: var(--good); background: var(--good-bg); }
+    .badge.reject { color: var(--bad); background: var(--bad-bg); }
+    .card-head h2 { margin: 0; font-size: 17px; }
+    .meta { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+    .checkpoint {
+      margin-left: auto;
+      color: var(--warn);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .reasons { display: grid; grid-template-columns: 1fr 1fr; }
+    .reason-column { min-width: 0; padding: 16px 18px 18px; }
+    .reason-column + .reason-column { border-left: 1px solid var(--line); }
+    .reason-column h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.04em; }
+    .reason-column.compat h3 { color: var(--good); }
+    .reason-column.reject h3 { color: var(--bad); }
+    .reason-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .reason {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+    }
+    .reason .code { display: block; font: 700 11px var(--mono); color: var(--muted); }
+    .reason .message { display: block; margin-top: 2px; }
+    .reason .field { color: var(--accent); font-family: var(--mono); font-size: 11px; }
+    .reason.none { color: var(--muted); border-style: dashed; }
+    .fallback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--warn);
+      background: #322714;
+      border: 1px solid #5a4521;
+      font-size: 12px;
+    }
+    .payloads { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .payload { min-width: 0; padding: 14px 18px 18px; }
+    .payload + .payload { border-left: 1px solid var(--line); }
+    .payload h3 { margin: 0 0 8px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    pre {
+      overflow: auto;
+      max-height: 260px;
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #090e1c;
+      border: 1px solid #202a45;
+      color: #c6d5f8;
+      font: 12px/1.55 var(--mono);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      font-family: var(--mono);
+    }
+    @media (max-width: 760px) {
+      header { flex-direction: column; }
+      .stats { grid-template-columns: 1fr; }
+      .reasons, .payloads { grid-template-columns: 1fr; }
+      .reason-column + .reason-column, .payload + .payload {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .toolbar > * { flex: 1 1 auto; }
+      input, select { width: 100%; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>子代理交接检查台</h1>
+        <p class="lede">主任务接收结果前，核对工具版本、参数结构与租约。兼容项与拒绝原因并列展示，原始候选结果和旧计划保持不变。</p>
+      </div>
+      <div class="live"><span class="dot"></span><span>Go 1.24 stdlib · JSON checkpoint</span></div>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与本地协议样本">
+      <label for="taskFilter">Task ID</label>
+      <input id="taskFilter" placeholder="全部任务" autocomplete="off">
+      <label for="sampleSelect">本地 mock</label>
+      <select id="sampleSelect"><option value="">加载协议样本…</option></select>
+      <button id="runSample" type="button">运行样本</button>
+      <button id="refresh" class="primary" type="button">刷新交接记录</button>
+      <span class="spacer"></span>
+      <span id="clock" class="meta"></span>
+    </section>
+
+    <section class="stats" aria-label="汇总">
+      <div class="stat"><strong id="statTotal">0</strong><span>展示记录</span></div>
+      <div class="stat"><strong id="statAccepted">0</strong><span>兼容并提交</span></div>
+      <div class="stat"><strong id="statFallback">0</strong><span>拒绝并退回原代理</span></div>
+    </section>
+
+    <div id="notice" class="notice" role="status"></div>
+    <section id="handoffs" aria-live="polite"></section>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const handoffRoot = byId("handoffs");
+    const notice = byId("notice");
+    let samples = [];
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function pretty(value) {
+      if (value === undefined || value === null) return "—";
+      try {
+        return JSON.stringify(value, null, 2);
+      } catch {
+        return String(value);
+      }
+    }
+
+    function showNotice(message, kind = "info") {
+      notice.className = `notice show ${kind}`;
+      notice.textContent = message;
+    }
+
+    function clearNotice() {
+      notice.className = "notice";
+      notice.textContent = "";
+    }
+
+    async function readJSON(response) {
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(body.error || `HTTP ${response.status}`);
+      }
+      return body;
+    }
+
+    function reasonsHTML(items, kind) {
+      if (!items || items.length === 0) {
+        return `<li class="reason none">${kind === "compat" ? "没有兼容备注" : "没有拒绝原因"}</li>`;
+      }
+      return items.map((item) => `
+        <li class="reason">
+          <span class="code">${escapeHTML(item.code)}</span>
+          ${item.field ? `<span class="field">${escapeHTML(item.field)}</span>` : ""}
+          <span class="message">${escapeHTML(item.message)}</span>
+        </li>
+      `).join("");
+    }
+
+    function payloadHTML(handoff) {
+      const mapped = handoff.mapped_parameters && Object.keys(handoff.mapped_parameters).length
+        ? `<h3>映射后参数</h3><pre>${escapeHTML(pretty(handoff.mapped_parameters))}</pre>`
+        : "";
+      return `
+        <div class="payload">
+          <h3>原始参数（不丢参）</h3>
+          <pre>${escapeHTML(pretty(handoff.parameters))}</pre>
+          ${mapped}
+        </div>
+        <div class="payload">
+          <h3>候选结果</h3>
+          <pre>${escapeHTML(pretty(handoff.candidate))}</pre>
+          <h3 style="margin-top:12px">旧计划（原值）</h3>
+          <pre>${escapeHTML(pretty(handoff.plan))}</pre>
+        </div>
+      `;
+    }
+
+    function cardHTML(handoff) {
+      const accepted = handoff.status === "accepted";
+      const fallback = handoff.fallback_agent_id
+        ? `<div class="fallback">已退回原代理 <strong>${escapeHTML(handoff.fallback_agent_id)}</strong>（${escapeHTML(handoff.fallback_reason || "未映射")}）</div>`
+        : "";
+      return `
+        <article class="card">
+          <div class="card-head">
+            <span class="badge ${accepted ? "ok" : "reject"}">${accepted ? "兼容 · 已提交" : "拒绝 · 已退回"}</span>
+            <h2>${escapeHTML(handoff.id)}</h2>
+            <span class="meta">${escapeHTML(handoff.task_id)} / ${escapeHTML(handoff.subagent_id)}</span>
+            <span class="checkpoint">checkpoint ${handoff.checkpoint_before} → ${handoff.checkpoint_after}</span>
+          </div>
+          <div class="reasons">
+            <div class="reason-column compat">
+              <h3>兼容性检查</h3>
+              <ul class="reason-list">${reasonsHTML(handoff.compatibility, "compat")}</ul>
+              ${fallback}
+            </div>
+            <div class="reason-column reject">
+              <h3>拒绝原因</h3>
+              <ul class="reason-list">${reasonsHTML(handoff.rejection_reasons, "reject")}</ul>
+            </div>
+          </div>
+          <div class="payloads">${payloadHTML(handoff)}</div>
+          <div class="card-foot">
+            <span>tool ${escapeHTML(handoff.tool?.name)}@${escapeHTML(handoff.tool?.version)}</span>
+            <span>lease ${escapeHTML(handoff.lease_id)}</span>
+            <span>${escapeHTML(new Date(handoff.created_at).toLocaleString())}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function render(items) {
+      byId("statTotal").textContent = String(items.length);
+      byId("statAccepted").textContent = String(items.filter((item) => item.status === "accepted").length);
+      byId("statFallback").textContent = String(items.filter((item) => item.status === "fallback").length);
+      if (items.length === 0) {
+        handoffRoot.innerHTML = `<div class="empty">还没有交接记录。选择本地 mock 协议样本并运行，即可查看兼容与拒绝原因的并列结果。</div>`;
+        return;
+      }
+      handoffRoot.innerHTML = items.map(cardHTML).join("");
+    }
+
+    async function loadHandoffs() {
+      clearNotice();
+      const taskID = byId("taskFilter").value.trim();
+      const query = new URLSearchParams({ limit: "100" });
+      if (taskID) query.set("task_id", taskID);
+      try {
+        const body = await readJSON(await fetch(`/api/v1/handoffs?${query}`));
+        render(body.items || []);
+      } catch (error) {
+        showNotice(`读取交接接口失败：${error.message}`, "error");
+        render([]);
+      }
+    }
+
+    async function loadSamples() {
+      try {
+        const body = await readJSON(await fetch("/api/v1/mock/samples"));
+        samples = body.items || [];
+        byId("sampleSelect").innerHTML = `<option value="">加载协议样本…</option>` +
+          samples.map((sample) => `<option value="${escapeHTML(sample.id)}">${escapeHTML(sample.label)} · v${escapeHTML(sample.tool_version)}</option>`).join("");
+      } catch (error) {
+        showNotice(`读取本地 mock 样本失败：${error.message}`, "error");
+      }
+    }
+
+    async function runSample() {
+      const sampleID = byId("sampleSelect").value;
+      if (!sampleID) {
+        showNotice("请先选择一个本地 mock 协议样本。", "error");
+        return;
+      }
+      const sample = samples.find((item) => item.id === sampleID);
+      const button = byId("runSample");
+      button.disabled = true;
+      clearNotice();
+      try {
+        const result = await readJSON(await fetch(`/api/v1/mock/samples/${encodeURIComponent(sampleID)}/run`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}"
+        }));
+        const state = result.handoff.status === "accepted" ? "已提交" : `已退回 ${result.handoff.fallback_agent_id}`;
+        showNotice(`${sample?.label || sampleID}：${state}；检查点 ${result.handoff.checkpoint_before} → ${result.handoff.checkpoint_after}`, result.handoff.status === "accepted" ? "info" : "error");
+        byId("taskFilter").value = result.handoff.task_id;
+        await loadHandoffsKeepNotice();
+      } catch (error) {
+        showNotice(`运行样本失败：${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function loadHandoffsKeepNotice() {
+      const taskID = byId("taskFilter").value.trim();
+      const query = new URLSearchParams({ limit: "100" });
+      if (taskID) query.set("task_id", taskID);
+      const body = await readJSON(await fetch(`/api/v1/handoffs?${query}`));
+      render(body.items || []);
+    }
+
+    function updateClock() {
+      byId("clock").textContent = new Date().toLocaleString();
+    }
+
+    byId("refresh").addEventListener("click", loadHandoffs);
+    byId("taskFilter").addEventListener("change", loadHandoffs);
+    byId("runSample").addEventListener("click", runSample);
+    updateClock();
+    setInterval(updateClock, 30000);
+    loadSamples();
+    loadHandoffs();
+  </script>
+</body>
+</html>
