@@ -1,0 +1,4 @@
+data/
+/plansvc
+*.tmp
+/plansvc-uid*
