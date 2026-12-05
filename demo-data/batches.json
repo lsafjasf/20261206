@@ -1,0 +1,37 @@
+[
+  {
+    "id": "batch-cache-followup",
+    "task_id": "task-mock-demo",
+    "accepted": 1,
+    "competing": 0,
+    "rejected": 0,
+    "diff_ids": [],
+    "receipt_ids": [
+      "rcpt-1796554800000000000-20"
+    ],
+    "created_at": "2026-12-06T11:00:00Z",
+    "version": 3
+  },
+  {
+    "id": "batch-mock-first-round",
+    "task_id": "task-mock-demo",
+    "accepted": 4,
+    "competing": 3,
+    "rejected": 0,
+    "diff_ids": [
+      "diff-1796553000000000000-10",
+      "diff-1796553000000000000-12"
+    ],
+    "receipt_ids": [
+      "rcpt-1796553000000000000-6",
+      "rcpt-1796553000000000000-7",
+      "rcpt-1796553000000000000-8",
+      "rcpt-1796553000000000000-9",
+      "rcpt-1796553000000000000-11",
+      "rcpt-1796553000000000000-13",
+      "rcpt-1796553000000000000-14"
+    ],
+    "created_at": "2026-12-06T10:30:00Z",
+    "version": 2
+  }
+]

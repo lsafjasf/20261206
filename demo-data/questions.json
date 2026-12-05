@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q-1796551200000000000-1",
+    "task_id": "task-mock-demo",
+    "plan_id": "plan-task-mock-demo-v1",
+    "key": "db.choice",
+    "text": "主数据库选择哪一种？",
+    "tags": [
+      "db"
+    ],
+    "status": "answered",
+    "answer": {
+      "value": "PostgreSQL",
+      "caller": "human-oncall",
+      "segment_id": "diff-resolution:diff-1796553000000000000-10",
+      "receipt_id": "rcpt-1796554500000000000-18",
+      "created_at": "2026-12-06T10:55:00Z",
+      "version": 3
+    },
+    "evidence_ids": [
+      "ev-1796553900000000000-15"
+    ],
+    "reopened": 0,
+    "version": 1,
+    "deadline": "2026-12-06T11:00:00Z",
+    "created_at": "2026-12-06T10:00:00Z",
+    "updated_at": "2026-12-06T10:55:00Z"
+  },
+  {
+    "id": "q-1796551200000000000-2",
+    "task_id": "task-mock-demo",
+    "plan_id": "plan-task-mock-demo-v1",
+    "key": "cache.choice",
+    "text": "缓存组件选择哪一种？",
+    "tags": [
+      "cache"
+    ],
+    "status": "answered",
+    "answer": {
+      "value": "Redis 7",
+      "caller": "human-ops",
+      "segment_id": "human-cache-redis7",
+      "receipt_id": "rcpt-1796554800000000000-20",
+      "created_at": "2026-12-06T11:00:00Z",
+      "version": 3
+    },
+    "history": [
+      {
+        "value": "Redis",
+        "caller": "mock-alpha",
+        "segment_id": "mock-cache-alpha",
+        "receipt_id": "rcpt-1796553000000000000-6",
+        "created_at": "2026-12-06T10:30:00Z",
+        "version": 2
+      }
+    ],
+    "evidence_ids": [
+      "ev-1796553900000000000-16"
+    ],
+    "reopened": 1,
+    "version": 3,
+    "deadline": "2026-12-06T11:45:00Z",
+    "created_at": "2026-12-06T10:00:00Z",
+    "updated_at": "2026-12-06T11:00:00Z"
+  },
+  {
+    "id": "q-1796551200000000000-3",
+    "task_id": "task-mock-demo",
+    "plan_id": "plan-task-mock-demo-v2",
+    "key": "deploy.region",
+    "text": "部署区域选择哪里？",
+    "tags": [
+      "region"
+    ],
+    "status": "answered",
+    "answer": {
+      "value": "cn-east",
+      "caller": "human-ops",
+      "segment_id": "diff-resolution:diff-1796553000000000000-12",
+      "receipt_id": "rcpt-1796554500000000000-19",
+      "created_at": "2026-12-06T10:55:00Z",
+      "version": 3
+    },
+    "evidence_ids": [
+      "ev-1796553900000000000-17"
+    ],
+    "reopened": 0,
+    "version": 2,
+    "deadline": "2026-12-06T11:00:00Z",
+    "created_at": "2026-12-06T10:00:00Z",
+    "updated_at": "2026-12-06T10:55:00Z"
+  },
+  {
+    "id": "q-1796551200000000000-4",
+    "task_id": "task-mock-demo",
+    "plan_id": "plan-task-mock-demo-v2",
+    "key": "log.level",
+    "text": "日志级别如何设置？",
+    "tags": [
+      "ops"
+    ],
+    "status": "skipped",
+    "skip_reason": "日志级别遵循运维统一基线，不需要本次任务确认",
+    "reopened": 0,
+    "version": 2,
+    "deadline": "2026-12-06T11:00:00Z",
+    "created_at": "2026-12-06T10:00:00Z",
+    "updated_at": "2026-12-06T10:30:00Z"
+  },
+  {
+    "id": "q-1796551200000000000-5",
+    "task_id": "task-mock-demo",
+    "plan_id": "plan-task-mock-demo-v2",
+    "key": "auth.method",
+    "text": "管理后台认证方式？",
+    "tags": [
+      "auth"
+    ],
+    "status": "answered",
+    "answer": {
+      "value": "oidc",
+      "caller": "mock-admin",
+      "segment_id": "mock-auth-admin",
+      "receipt_id": "rcpt-1796553000000000000-7",
+      "created_at": "2026-12-06T10:30:00Z",
+      "version": 2
+    },
+    "reopened": 0,
+    "version": 2,
+    "deadline": "2026-12-06T11:00:00Z",
+    "created_at": "2026-12-06T10:00:00Z",
+    "updated_at": "2026-12-06T10:30:00Z"
+  }
+]

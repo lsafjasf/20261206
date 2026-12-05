@@ -1,0 +1,110 @@
+[
+  {
+    "id": "diff-1796553000000000000-10",
+    "task_id": "task-mock-demo",
+    "kind": "vague",
+    "status": "resolved",
+    "question_keys": [
+      "db.choice"
+    ],
+    "fields": [
+      "answer.value"
+    ],
+    "values": [
+      "大概先用 MySQL 吧，PostgreSQL 也不是不行，看团队熟悉度"
+    ],
+    "segment_ids": [
+      "mock-db-alpha"
+    ],
+    "callers": [
+      "mock-alpha"
+    ],
+    "receipt_ids": [
+      "rcpt-1796553000000000000-9"
+    ],
+    "entries": [
+      {
+        "kind": "vague",
+        "question_key": "db.choice",
+        "value": "大概先用 MySQL 吧，PostgreSQL 也不是不行，看团队熟悉度",
+        "caller": "mock-alpha",
+        "segment_id": "mock-db-alpha",
+        "receipt_id": "rcpt-1796553000000000000-9",
+        "created_at": "2026-12-06T10:30:00Z"
+      }
+    ],
+    "resolution": "PostgreSQL",
+    "resolved_by": "human-oncall",
+    "resolution_receipt_id": "rcpt-1796554500000000000-18",
+    "created_at": "2026-12-06T10:30:00Z",
+    "updated_at": "2026-12-06T10:55:00Z",
+    "resolved_at": "2026-12-06T10:55:00Z"
+  },
+  {
+    "id": "diff-1796553000000000000-12",
+    "task_id": "task-mock-demo",
+    "kind": "conflict",
+    "status": "resolved",
+    "question_keys": [
+      "deploy.region"
+    ],
+    "fields": [
+      "answer.value"
+    ],
+    "values": [
+      "ap-southeast",
+      "cn-east",
+      "cn-north"
+    ],
+    "segment_ids": [
+      "mock-region-beta",
+      "mock-region-delta",
+      "mock-region-gamma"
+    ],
+    "callers": [
+      "mock-beta",
+      "mock-delta",
+      "mock-gamma"
+    ],
+    "receipt_ids": [
+      "rcpt-1796553000000000000-11",
+      "rcpt-1796553000000000000-13",
+      "rcpt-1796553000000000000-14"
+    ],
+    "entries": [
+      {
+        "kind": "conflict",
+        "question_key": "deploy.region",
+        "value": "cn-east",
+        "caller": "mock-beta",
+        "segment_id": "mock-region-beta",
+        "receipt_id": "rcpt-1796553000000000000-11",
+        "created_at": "2026-12-06T10:30:00Z"
+      },
+      {
+        "kind": "conflict",
+        "question_key": "deploy.region",
+        "value": "ap-southeast",
+        "caller": "mock-gamma",
+        "segment_id": "mock-region-gamma",
+        "receipt_id": "rcpt-1796553000000000000-13",
+        "created_at": "2026-12-06T10:30:00Z"
+      },
+      {
+        "kind": "conflict",
+        "question_key": "deploy.region",
+        "value": "cn-north",
+        "caller": "mock-delta",
+        "segment_id": "mock-region-delta",
+        "receipt_id": "rcpt-1796553000000000000-14",
+        "created_at": "2026-12-06T10:30:00Z"
+      }
+    ],
+    "resolution": "cn-east",
+    "resolved_by": "human-ops",
+    "resolution_receipt_id": "rcpt-1796554500000000000-19",
+    "created_at": "2026-12-06T10:30:00Z",
+    "updated_at": "2026-12-06T10:55:00Z",
+    "resolved_at": "2026-12-06T10:55:00Z"
+  }
+]

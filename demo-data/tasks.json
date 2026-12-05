@@ -1,0 +1,11 @@
+[
+  {
+    "id": "task-mock-demo",
+    "title": "部署选型确认（本地 mock 场景）",
+    "version": 3,
+    "active_plan_id": "plan-task-mock-demo-v2",
+    "timeout_seconds": 3600,
+    "created_at": "2026-12-06T10:00:00Z",
+    "updated_at": "2026-12-06T11:00:00Z"
+  }
+]
