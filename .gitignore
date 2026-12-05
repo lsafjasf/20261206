@@ -1,0 +1,6 @@
+/data/
+*.tmp
+*.test
+/server
+/dedupcluster
+*.out

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重复簇受理服务 · dedupcluster</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --line:#334155; --txt:#e2e8f0; --mut:#94a3b8;
+          --ok:#34d399; --warn:#fbbf24; --bad:#f87171; --accent:#60a5fa; --violet:#a78bfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         background:var(--bg); color:var(--txt); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--mut); font-size:12px; }
+  #live { margin-left:auto; font-size:12px; color:var(--ok); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ok); margin-right:6px; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  main { padding:20px 24px 60px; max-width:1280px; margin:0 auto; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .k { color:var(--mut); font-size:12px; }
+  .card .v { font-size:26px; font-weight:700; margin-top:2px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:18px; }
+  h2 { font-size:15px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  h2 .tag { font-size:11px; font-weight:400; color:var(--mut); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; white-space:nowrap; }
+  .pill.ok { background:rgba(52,211,153,.15); color:var(--ok); }
+  .pill.warn { background:rgba(251,191,36,.15); color:var(--warn); }
+  .pill.bad { background:rgba(248,113,113,.15); color:var(--bad); }
+  .pill.info { background:rgba(96,165,250,.15); color:var(--accent); }
+  .pill.violet { background:rgba(167,139,250,.18); color:var(--violet); }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; }
+  td.mono { white-space:nowrap; }
+  .muted { color:var(--mut); }
+  .cluster { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; }
+  .cluster .head { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .cluster .cid { font-weight:700; color:var(--accent); }
+  .groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px; }
+  .group { border:1px dashed var(--line); border-radius:8px; padding:8px 10px; }
+  .group .gk { font-weight:600; font-size:12px; }
+  .diff { margin-top:6px; font-size:12px; color:var(--warn); }
+  .bars { display:flex; flex-wrap:wrap; gap:6px; }
+  .bar { background:#0b1220; border:1px solid var(--line); border-radius:6px; padding:2px 8px; font-size:11.5px; }
+  details { margin-top:6px; }
+  summary { cursor:pointer; color:var(--accent); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+  code { background:#0b1220; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>评测集重复簇受理服务</h1>
+  <span class="sub">语义指纹 × 来源关系 · 语言/权限差异保留 · 簇版本与原始映射持久化</span>
+  <span id="live"><span class="dot"></span><span id="updated">加载中…</span></span>
+</header>
+<main>
+  <div class="cards" id="cards"></div>
+  <section>
+    <h2>能力维度覆盖（去重后评测集）<span class="tag">语言 / 权限差异不被去重隐藏</span></h2>
+    <div id="coverage"></div>
+  </section>
+  <section>
+    <h2>重复簇 <span class="tag" id="clusterCount"></span></h2>
+    <div id="clusters"></div>
+  </section>
+  <div class="grid2">
+    <section>
+      <h2>原始映射 <span class="tag">sample → cluster / 处置 / 剔除理由</span></h2>
+      <div style="max-height:520px;overflow:auto"><table id="mappingTable"></table></div>
+    </section>
+    <section>
+      <h2>本地 Mock 近义改写 <span class="tag">差异范围 / 处理状态 / 来源</span></h2>
+      <div style="max-height:520px;overflow:auto"><table id="rewriteTable"></table></div>
+    </section>
+  </div>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pill = (text, cls) => `<span class="pill ${cls}">${esc(text)}</span>`;
+function cards(st) {
+  const items = [
+    ["原始样本", st.samplesTotal], ["重复簇", st.clustersTotal],
+    ["变体组 / 保留", st.variantGroupsTotal], ["剔除重复", st.excludedTotal],
+    ["改写记录", st.rewritesTotal], ["重复率", (st.duplicateRate*100).toFixed(1)+"%"],
+  ];
+  document.getElementById("cards").innerHTML = items.map(([k,v]) =>
+    `<div class="card"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+}
+function coverage(p) {
+  const lang = p.stats.byLang || {}, perm = p.stats.byPerms || {};
+  const bar = (m, map, cls) => Object.entries(map).sort().map(([k,v]) =>
+    `<span class="bar ${cls}"><b>${esc(k)}</b> × ${v}</span>`).join("") || '<span class="muted">—</span>';
+  document.getElementById("coverage").innerHTML =
+    `<div class="muted" style="margin-bottom:6px">语言</div><div class="bars" style="margin-bottom:10px">${bar(null,lang,"info")}</div>` +
+    `<div class="muted" style="margin-bottom:6px">所需权限</div><div class="bars">${bar(null,perm,"violet")}</div>`;
+}
+function clusters(p) {
+  document.getElementById("clusterCount").textContent = `共 ${p.clusters.length} 簇`;
+  document.getElementById("clusters").innerHTML = p.clusters.map(c => {
+    const statusCls = c.status === "finalized" ? "ok" : "warn";
+    const groups = c.groups.map(g => {
+      const role = g.key === c.primaryVariantKey ? "主变体" : "差异变体";
+      const split = g.splitOut ? pill("已拆出 → "+g.splitClusterId, "violet") : "";
+      return `<div class="group">
+        <div class="gk mono">${esc(g.key)}</div>
+        <div class="muted">${pill(role, g.key===c.primaryVariantKey?"info":"violet")} 代表 <code>${esc(g.representativeId)}</code> · ${g.memberIds.length} 成员 ${split}</div>
+        <details><summary>成员 (${g.memberIds.length})</summary><div class="mono muted">${g.memberIds.map(esc).join("<br>")}</div></details>
+      </div>`;
+    }).join("");
+    const diffs = (c.differences||[]).map(d =>
+      `<div class="diff">⚠ ${esc(d.dimension)}: <code>${esc(d.from)}</code> → <code>${esc(d.to)}</code>（${esc(d.sampleA)} ↔ ${esc(d.sampleB)}）</div>`).join("");
+    return `<div class="cluster">
+      <div class="head">
+        <span class="cid mono">${esc(c.id)}</span>
+        ${pill("v"+c.version, "info")} ${pill(c.status, statusCls)}
+        <span class="muted">主代表 <code>${esc(c.representativeId)}</code></span>
+        <span class="muted">更新 ${new Date(c.updatedAt).toLocaleTimeString()}</span>
+      </div>
+      <div class="groups">${groups}</div>${diffs}
+      <details><summary>版本历史 (${c.events.length})</summary>
+        <table>${c.events.map(e => `<tr><td class="mono">v${e.version}</td><td>${esc(e.action)}</td><td>${esc(e.actor||"")}</td><td class="muted">${esc(e.detail)}</td></tr>`).join("")}</table>
+      </details>
+    </div>`;
+  }).join("") || '<p class="muted">暂无簇，先通过 POST /v1/intake/samples 受理样本。</p>';
+}
+function mapping(p) {
+  const rows = p.mappings.map(m => `<tr>
+    <td class="mono">${esc(m.sampleId)}</td><td class="mono">${esc(m.clusterId)}</td>
+    <td class="mono">${esc(m.variantKey)}</td>
+    <td>${pill(m.role, m.disposition==="excluded"?"bad":(m.disposition==="retained_variant"?"violet":"ok"))}</td>
+    <td class="muted">${esc(m.reason||"保留代表")}</td><td class="mono">v${m.clusterVersion}</td></tr>`).join("");
+  document.getElementById("mappingTable").innerHTML =
+    `<thead><tr><th>原始样本</th><th>簇</th><th>变体签名</th><th>角色/处置</th><th>剔除理由</th><th>簇版本</th></tr></thead><tbody>${rows}</tbody>`;
+}
+function rewrites(p) {
+  const rows = p.rewrites.map(r => `<tr>
+    <td class="mono">${esc(r.id)}</td><td>${esc(r.behavior)}</td>
+    <td>${pill(r.status, r.status==="ready"?"ok":"bad")}</td>
+    <td>${(r.diffScope.dimensions||[]).map(d=>pill(d,"warn")).join(" ")||'<span class="muted">—</span>'}
+        <div class="muted mono">sim=${r.diffScope.similarity ?? 0}</div></td>
+    <td class="mono muted">${esc(r.source.kind)}<br>parent=${esc(r.parentSampleId)}<br>${esc(r.source.agentId||"")}</td></tr>`).join("");
+  document.getElementById("rewriteTable").innerHTML =
+    `<thead><tr><th>记录</th><th>行为</th><th>状态</th><th>差异范围</th><th>来源</th></tr></thead><tbody>${rows}</tbody>`;
+}
+async function refresh() {
+  try {
+    const r = await fetch("/v1/status.json");
+    const p = await r.json();
+    cards(p.stats); coverage(p); clusters(p); mapping(p); rewrites(p);
+    document.getElementById("updated").textContent = "已更新 " + new Date().toLocaleTimeString();
+  } catch (e) {
+    document.getElementById("updated").textContent = "连接失败：" + e;
+  }
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>
