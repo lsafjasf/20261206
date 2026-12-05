@@ -1,0 +1,69 @@
+{
+  "callerId": "billing-ui",
+  "runNumber": "RUN-20261206-001",
+  "samples": [
+    {
+      "name": "usd-amount-en",
+      "locale": "en-US",
+      "kind": "currency",
+      "raw": "1500.5",
+      "expectLocalized": "$1,500.50",
+      "expectCurrency": "USD"
+    },
+    {
+      "name": "cny-amount-zh",
+      "locale": "zh-CN",
+      "kind": "currency",
+      "raw": "8888.88",
+      "expectLocalized": "¥8,888.88",
+      "expectCurrency": "CNY"
+    },
+    {
+      "name": "euro-amount-de",
+      "locale": "de-DE",
+      "kind": "currency",
+      "raw": "1234.5",
+      "expectLocalized": "1.234,50 €",
+      "expectCurrency": "EUR"
+    },
+    {
+      "name": "yen-amount-ja-no-fraction",
+      "locale": "ja-JP",
+      "kind": "currency",
+      "raw": "2000",
+      "expectLocalized": "￥2,000",
+      "expectCurrency": "JPY"
+    },
+    {
+      "name": "shanghai-midnight-rollover",
+      "locale": "zh-CN",
+      "kind": "datetime",
+      "raw": "2026-01-15T16:30:00Z",
+      "expectLocalized": "2026年01月16日 00:30:00",
+      "expectZone": "Asia/Shanghai"
+    },
+    {
+      "name": "new-york-standard-time",
+      "locale": "en-US",
+      "kind": "datetime",
+      "raw": "2026-01-15T20:30:00Z",
+      "expectLocalized": "01/15/2026 03:30:00 PM",
+      "expectZone": "America/New_York"
+    },
+    {
+      "name": "berlin-date",
+      "locale": "de-DE",
+      "kind": "date",
+      "raw": "2026-03-08T23:30:00Z",
+      "expectLocalized": "09.03.2026",
+      "expectZone": "Europe/Berlin"
+    },
+    {
+      "name": "de-number-grouping",
+      "locale": "de-DE",
+      "kind": "number",
+      "raw": "1234567.89",
+      "expectLocalized": "1.234.567,89"
+    }
+  ]
+}

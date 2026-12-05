@@ -1,0 +1,113 @@
+{
+  "defaultTag": "en-US",
+  "rules": {
+    "en-US": {
+      "tag": "en-US",
+      "number": {
+        "decimalSeparator": ".",
+        "groupSeparator": ",",
+        "groupSize": 3,
+        "minFractionDigits": 0,
+        "maxFractionDigits": 3,
+        "negativePattern": "-{v}",
+        "percentSymbol": "%",
+        "percentPattern": "{v}%"
+      },
+      "currency": {
+        "code": "USD",
+        "symbol": "$",
+        "pattern": "{s}{v}",
+        "fractionDigits": 2,
+        "groupSeparator": ",",
+        "decimalSeparator": ".",
+        "groupSize": 3
+      },
+      "date": {
+        "datePattern": "01/02/2006",
+        "timePattern": "03:04:05 PM",
+        "zone": "America/New_York"
+      }
+    },
+    "zh-CN": {
+      "tag": "zh-CN",
+      "number": {
+        "decimalSeparator": ".",
+        "groupSeparator": ",",
+        "groupSize": 3,
+        "minFractionDigits": 0,
+        "maxFractionDigits": 2,
+        "negativePattern": "-{v}",
+        "percentSymbol": "%",
+        "percentPattern": "{v}%"
+      },
+      "currency": {
+        "code": "CNY",
+        "symbol": "¥",
+        "pattern": "{s}{v}",
+        "fractionDigits": 2,
+        "groupSeparator": ",",
+        "decimalSeparator": ".",
+        "groupSize": 3
+      },
+      "date": {
+        "datePattern": "2006年01月02日",
+        "timePattern": "15:04:05",
+        "zone": "Asia/Shanghai"
+      }
+    },
+    "de-DE": {
+      "tag": "de-DE",
+      "number": {
+        "decimalSeparator": ",",
+        "groupSeparator": ".",
+        "groupSize": 3,
+        "minFractionDigits": 2,
+        "maxFractionDigits": 2,
+        "negativePattern": "-{v}",
+        "percentSymbol": "%",
+        "percentPattern": "{v} %"
+      },
+      "currency": {
+        "code": "EUR",
+        "symbol": "€",
+        "pattern": "{v} {s}",
+        "fractionDigits": 2,
+        "groupSeparator": ".",
+        "decimalSeparator": ",",
+        "groupSize": 3
+      },
+      "date": {
+        "datePattern": "02.01.2006",
+        "timePattern": "15:04:05",
+        "zone": "Europe/Berlin"
+      }
+    },
+    "ja-JP": {
+      "tag": "ja-JP",
+      "number": {
+        "decimalSeparator": ".",
+        "groupSeparator": ",",
+        "groupSize": 3,
+        "minFractionDigits": 0,
+        "maxFractionDigits": 0,
+        "negativePattern": "-{v}",
+        "percentSymbol": "％",
+        "percentPattern": "{v}{s}"
+      },
+      "currency": {
+        "code": "JPY",
+        "symbol": "￥",
+        "pattern": "{s}{v}",
+        "fractionDigits": 0,
+        "groupSeparator": ",",
+        "decimalSeparator": ".",
+        "groupSize": 3
+      },
+      "date": {
+        "datePattern": "2006/01/02",
+        "timePattern": "15:04:05",
+        "zone": "Asia/Tokyo"
+      }
+    }
+  }
+}
