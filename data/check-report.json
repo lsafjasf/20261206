@@ -1,0 +1,64 @@
+{
+  "dataDir": "data",
+  "mockPath": "mock/vectors.json",
+  "checkedAt": "2026-12-05T20:58:23.921105662Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "artifacts_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "scenario_report_checks_pass",
+      "ok": true,
+      "detail": "report.ok=true checks=16"
+    },
+    {
+      "name": "capacity_comparison_old_vs_new",
+      "ok": true,
+      "detail": "old=120 slots dim8 new=24576 slots dim32 ratio=204.8"
+    },
+    {
+      "name": "mock_dimensions_are_heterogeneous",
+      "ok": true,
+      "detail": "dimensions=[8 16 32 64] vectors=296"
+    },
+    {
+      "name": "shard_states_retain_old_values",
+      "ok": true,
+      "detail": "every shard state embeds immutable v1/8d old values (serving, 18 vectors, capacity 20)"
+    },
+    {
+      "name": "rollback_points_retain_old_values",
+      "ok": true,
+      "detail": "points=6 windowStatus=used"
+    },
+    {
+      "name": "partial_failure_recovered_via_retry",
+      "ok": true,
+      "detail": "reportCounts={BatchesTotal:3 BatchesSucceeded:3 BatchesFailed:0 ShardsTotal:6 ShardsMigrated:6 ShardsFailed:0} batch2Attempts=2"
+    },
+    {
+      "name": "final_routing_is_rolled_back_to_v1",
+      "ok": true,
+      "detail": "finalPhase=rolled_back active=v1"
+    },
+    {
+      "name": "query_results_bound_to_source_snapshot",
+      "ok": true,
+      "detail": "6 bound results, 4 dimension rejections, snapshot sha matches mock"
+    },
+    {
+      "name": "query_latency_stats_present",
+      "ok": true,
+      "detail": "groups=3"
+    },
+    {
+      "name": "batch_checksums_match_mock",
+      "ok": true,
+      "detail": "3 batch checksums recomputed and verified"
+    }
+  ],
+  "failures": []
+}

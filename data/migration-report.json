@@ -1,0 +1,189 @@
+{
+  "uid": "4-0052",
+  "scenario": "vector-index-expansion-migration",
+  "runId": "run-40052",
+  "seed": 40052,
+  "clockMode": "fixed-virtual",
+  "startedAt": "2026-12-06T00:00:00Z",
+  "finishedAt": "2026-12-06T00:02:00.828262Z",
+  "finalPhase": "rolled_back",
+  "finalActiveVersion": "v1",
+  "counts": {
+    "batchesTotal": 3,
+    "batchesSucceeded": 3,
+    "batchesFailed": 0,
+    "shardsTotal": 6,
+    "shardsMigrated": 6,
+    "shardsFailed": 0
+  },
+  "checks": [
+    {
+      "name": "mock_reads_multiple_dimensions",
+      "ok": true,
+      "detail": "dimensions=[8 16 32 64] totalVectors=296"
+    },
+    {
+      "name": "migration_batches_planned",
+      "ok": true,
+      "detail": "batchCount=3 shardCount=6"
+    },
+    {
+      "name": "batch_checksums_reproducible",
+      "ok": true,
+      "detail": "batch SHA-256 payload checksums recomputed from mock match the plan"
+    },
+    {
+      "name": "partial_failure_isolates_one_shard",
+      "ok": true,
+      "detail": "counts={BatchesTotal:3 BatchesSucceeded:2 BatchesFailed:1 ShardsTotal:6 ShardsMigrated:5 ShardsFailed:1} batch2=failed"
+    },
+    {
+      "name": "old_index_keeps_serving_after_partial_failure",
+      "ok": true,
+      "detail": "oldLoadedVectors=108 active=v1 phase=partial_failed"
+    },
+    {
+      "name": "migration_queries_hit_only_v1",
+      "ok": true,
+      "detail": "v1Hits=2 rejectedCrossDim=3"
+    },
+    {
+      "name": "pre_expansion_results_bound_to_old_snapshot",
+      "ok": true,
+      "detail": "all migrating-phase results bind snap-old-d8 with mock file SHA-256 and dim 8"
+    },
+    {
+      "name": "cutover_blocked_until_all_shards_ok",
+      "ok": true,
+      "detail": "migration_not_complete: cutover rejected: 5/6 shards migrated, 1 failed, 1 failed batches"
+    },
+    {
+      "name": "retry_recovers_failed_shard",
+      "ok": true,
+      "detail": "counts={BatchesTotal:3 BatchesSucceeded:3 BatchesFailed:0 ShardsTotal:6 ShardsMigrated:6 ShardsFailed:0} shard2Attempts=2"
+    },
+    {
+      "name": "cutover_switches_single_version",
+      "ok": true,
+      "detail": "active=v2 routes=6 phase=cutover_window"
+    },
+    {
+      "name": "post_cutover_results_bound_to_new_snapshot",
+      "ok": true,
+      "detail": "all cutover-window results bind snap-new-d32 with mock file SHA-256 and dim 32"
+    },
+    {
+      "name": "post_cutover_queries_hit_only_v2",
+      "ok": true,
+      "detail": "dim-8 query after cutover is rejected against active v2 instead of falling back to v1"
+    },
+    {
+      "name": "rollback_restores_old_version",
+      "ok": true,
+      "detail": "active=v1 window=used"
+    },
+    {
+      "name": "rollback_points_retain_old_values",
+      "ok": true,
+      "detail": "all 6 shard states and rollback points still carry immutable v1/8d old values (18 vectors, capacity 20)"
+    },
+    {
+      "name": "duplicate_rollback_is_guarded",
+      "ok": true,
+      "detail": "already_rolled_back: rollback already performed; old index v1 is active"
+    },
+    {
+      "name": "rolled_back_results_rebind_old_snapshot",
+      "ok": true,
+      "detail": "queries after rollback again bind the pre-expansion old snapshot"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-06T00:00:00Z",
+      "kind": "reset",
+      "message": "baseline restored: old index v1 serving all shards"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-06T00:00:00Z",
+      "kind": "plan",
+      "message": "plan: 3 batches x size 2, failShards=[shard-2]"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-06T00:00:00.541371Z",
+      "kind": "run",
+      "message": "first execution: status=failed migrated=5 failed=1"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-06T00:00:00.541371Z",
+      "kind": "cutover_guard",
+      "message": "cutover attempted during partial failure and rejected"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-06T00:00:00.728262Z",
+      "kind": "retry",
+      "message": "retry failed batches: status=succeeded migrated=6 failed=0"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-06T00:00:00.828262Z",
+      "kind": "cutover",
+      "message": "atomic route switch published: active v1 -\u003e v2"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-06T00:02:00.828262Z",
+      "kind": "window",
+      "message": "virtual clock advanced +120s inside the 1800s rollback window"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-06T00:02:00.828262Z",
+      "kind": "rollback",
+      "message": "rollback succeeded inside window; v1 routing restored from retained points"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "index-comparison.json",
+      "bytes": 6115,
+      "sha256": "8609346ca6ced9918ab3212f35db7dc6132b7fd89ff4de0fd60f78a054db4d55"
+    },
+    {
+      "name": "migration-plan.json",
+      "bytes": 4292,
+      "sha256": "73061ba2394b6b2bff2fedc7e9d1486ef076efc96da3a98d18af1fd27661261b"
+    },
+    {
+      "name": "migration-batches.json",
+      "bytes": 6313,
+      "sha256": "568223e71cd9011085c747a8c548a13475716aa249c12f5db1925fda1819c88d"
+    },
+    {
+      "name": "shard-states.json",
+      "bytes": 7440,
+      "sha256": "07253905841b376d2a11c9a386e038e5b0145f3da2505f75153edaf42e92da5b"
+    },
+    {
+      "name": "rollback-points.json",
+      "bytes": 10632,
+      "sha256": "9c45e12e7cdd5955e03807b533ab0fe91b3c5f016412f2665884be1364678d91"
+    },
+    {
+      "name": "query-results.json",
+      "bytes": 21547,
+      "sha256": "68b43c3261d3f0b6dba8ea5b2f0ebefcdcab76ad4c7faaab53b44770ca695e85"
+    },
+    {
+      "name": "query-latency.json",
+      "bytes": 23128,
+      "sha256": "7ce8e1b86189b4844f3681f7c7dd22b32010f3ede62c1be93fb77534fa9b337b"
+    }
+  ],
+  "ok": true
+}

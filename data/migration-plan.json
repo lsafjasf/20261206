@@ -1,0 +1,130 @@
+{
+  "runId": "run-40052",
+  "createdAt": "2026-12-06T00:00:00Z",
+  "seed": 40052,
+  "batchSize": 2,
+  "windowSeconds": 1800,
+  "failShards": [
+    "shard-2"
+  ],
+  "oldSnapshot": {
+    "id": "snap-old-d8",
+    "label": "legacy embedding 8d (old index snapshot)",
+    "role": "old_baseline",
+    "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+    "sourceRef": "local_mock:mock/vectors.json",
+    "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+    "datasetSha256": "ce9d93cd5ac97ab101feaeb790842265217619c817999b7891bc870e99d02c59",
+    "dim": 8,
+    "shardCount": 6,
+    "vectorCount": 108,
+    "generatedAt": "2026-12-06T00:00:00Z"
+  },
+  "newSnapshot": {
+    "id": "snap-new-d32",
+    "label": "expanded embedding 32d (new index snapshot)",
+    "role": "new_expansion",
+    "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+    "sourceRef": "local_mock:mock/vectors.json",
+    "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+    "datasetSha256": "1fecc5a0fc55133b0fcefca4d9f5e51f359ee41ea2089241d77527de5beca091",
+    "dim": 32,
+    "shardCount": 6,
+    "vectorCount": 144,
+    "generatedAt": "2026-12-06T00:00:00Z"
+  },
+  "shardCount": 6,
+  "batchCount": 3,
+  "batches": [
+    {
+      "id": "batch-1",
+      "seq": 1,
+      "runId": "run-40052",
+      "batchSize": 2,
+      "shardIds": [
+        "shard-0",
+        "shard-1"
+      ],
+      "targetVersion": "v2",
+      "sourceSnapshot": {
+        "id": "snap-new-d32",
+        "label": "expanded embedding 32d (new index snapshot)",
+        "role": "new_expansion",
+        "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+        "sourceRef": "local_mock:mock/vectors.json",
+        "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+        "datasetSha256": "1fecc5a0fc55133b0fcefca4d9f5e51f359ee41ea2089241d77527de5beca091",
+        "dim": 32,
+        "shardCount": 6,
+        "vectorCount": 144,
+        "generatedAt": "2026-12-06T00:00:00Z"
+      },
+      "plannedVectors": 48,
+      "checksum": "7c4756547dd22e99f879bcce6bd7e6a6988db40565974abb55a4f1d25d48cab8",
+      "status": "planned",
+      "attempts": 0,
+      "simulatedDurationMs": 0,
+      "results": []
+    },
+    {
+      "id": "batch-2",
+      "seq": 2,
+      "runId": "run-40052",
+      "batchSize": 2,
+      "shardIds": [
+        "shard-2",
+        "shard-3"
+      ],
+      "targetVersion": "v2",
+      "sourceSnapshot": {
+        "id": "snap-new-d32",
+        "label": "expanded embedding 32d (new index snapshot)",
+        "role": "new_expansion",
+        "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+        "sourceRef": "local_mock:mock/vectors.json",
+        "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+        "datasetSha256": "1fecc5a0fc55133b0fcefca4d9f5e51f359ee41ea2089241d77527de5beca091",
+        "dim": 32,
+        "shardCount": 6,
+        "vectorCount": 144,
+        "generatedAt": "2026-12-06T00:00:00Z"
+      },
+      "plannedVectors": 48,
+      "checksum": "828e69bd007bcbe838e4e42606cdcbd3cb89ba4ccaf8f9a34ad9c3034769cc11",
+      "status": "planned",
+      "attempts": 0,
+      "simulatedDurationMs": 0,
+      "results": []
+    },
+    {
+      "id": "batch-3",
+      "seq": 3,
+      "runId": "run-40052",
+      "batchSize": 2,
+      "shardIds": [
+        "shard-4",
+        "shard-5"
+      ],
+      "targetVersion": "v2",
+      "sourceSnapshot": {
+        "id": "snap-new-d32",
+        "label": "expanded embedding 32d (new index snapshot)",
+        "role": "new_expansion",
+        "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+        "sourceRef": "local_mock:mock/vectors.json",
+        "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+        "datasetSha256": "1fecc5a0fc55133b0fcefca4d9f5e51f359ee41ea2089241d77527de5beca091",
+        "dim": 32,
+        "shardCount": 6,
+        "vectorCount": 144,
+        "generatedAt": "2026-12-06T00:00:00Z"
+      },
+      "plannedVectors": 48,
+      "checksum": "2ebb478414fd6cfc4f65e555e1110559fec3cdf6c14a9f0378ca1ffb8e9ac281",
+      "status": "planned",
+      "attempts": 0,
+      "simulatedDurationMs": 0,
+      "results": []
+    }
+  ]
+}

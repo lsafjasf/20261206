@@ -1,0 +1,239 @@
+{
+  "runId": "run-40052",
+  "generatedAt": "2026-12-06T00:02:00.828262Z",
+  "scenario": "baseline",
+  "mockInventory": {
+    "dimensions": [
+      {
+        "dim": 8,
+        "vectorCount": 108,
+        "datasetIds": [
+          "snap-old-d8"
+        ],
+        "shardCount": 6
+      },
+      {
+        "dim": 16,
+        "vectorCount": 32,
+        "datasetIds": [
+          "snap-feed-d16"
+        ],
+        "shardCount": 4
+      },
+      {
+        "dim": 32,
+        "vectorCount": 144,
+        "datasetIds": [
+          "snap-new-d32"
+        ],
+        "shardCount": 6
+      },
+      {
+        "dim": 64,
+        "vectorCount": 12,
+        "datasetIds": [
+          "snap-probe-d64"
+        ],
+        "shardCount": 2
+      }
+    ],
+    "totalVectors": 296,
+    "datasetCount": 4
+  },
+  "old": {
+    "name": "idx-old",
+    "version": "v1",
+    "generation": "legacy-capacity",
+    "dim": 8,
+    "shardCount": 6,
+    "shardCapacity": 20,
+    "totalCapacity": 120,
+    "loadedVectors": 108,
+    "sourceVectorCount": 108,
+    "usedRatio": 0.9,
+    "sourceUsedRatio": 0.9,
+    "headroom": 12,
+    "status": "serving",
+    "sourceSnapshot": {
+      "id": "snap-old-d8",
+      "label": "legacy embedding 8d (old index snapshot)",
+      "role": "old_baseline",
+      "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+      "sourceRef": "local_mock:mock/vectors.json",
+      "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+      "datasetSha256": "ce9d93cd5ac97ab101feaeb790842265217619c817999b7891bc870e99d02c59",
+      "dim": 8,
+      "shardCount": 6,
+      "vectorCount": 108,
+      "generatedAt": "2026-12-06T00:00:00Z"
+    },
+    "shards": [
+      {
+        "shardId": "shard-0",
+        "capacity": 20,
+        "loaded": 18,
+        "sourceVectors": 18,
+        "usedRatio": 0.9,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-1",
+        "capacity": 20,
+        "loaded": 18,
+        "sourceVectors": 18,
+        "usedRatio": 0.9,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-2",
+        "capacity": 20,
+        "loaded": 18,
+        "sourceVectors": 18,
+        "usedRatio": 0.9,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-3",
+        "capacity": 20,
+        "loaded": 18,
+        "sourceVectors": 18,
+        "usedRatio": 0.9,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-4",
+        "capacity": 20,
+        "loaded": 18,
+        "sourceVectors": 18,
+        "usedRatio": 0.9,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-5",
+        "capacity": 20,
+        "loaded": 18,
+        "sourceVectors": 18,
+        "usedRatio": 0.9,
+        "routedVersion": "v1",
+        "state": "restored"
+      }
+    ]
+  },
+  "new": {
+    "name": "idx-new",
+    "version": "v2",
+    "generation": "expanded-capacity",
+    "dim": 32,
+    "shardCount": 6,
+    "shardCapacity": 4096,
+    "totalCapacity": 24576,
+    "loadedVectors": 144,
+    "sourceVectorCount": 144,
+    "usedRatio": 0.0059,
+    "sourceUsedRatio": 0.0059,
+    "headroom": 24432,
+    "status": "ready",
+    "sourceSnapshot": {
+      "id": "snap-new-d32",
+      "label": "expanded embedding 32d (new index snapshot)",
+      "role": "new_expansion",
+      "sourcePath": "/home/hj/userfeedback/uid4-0052/mock/vectors.json",
+      "sourceRef": "local_mock:mock/vectors.json",
+      "fileSha256": "79cb8173555395d0f6c43468e317fb08ab81aab37416fa5b918e8f1183936a8c",
+      "datasetSha256": "1fecc5a0fc55133b0fcefca4d9f5e51f359ee41ea2089241d77527de5beca091",
+      "dim": 32,
+      "shardCount": 6,
+      "vectorCount": 144,
+      "generatedAt": "2026-12-06T00:00:00Z"
+    },
+    "shards": [
+      {
+        "shardId": "shard-0",
+        "capacity": 4096,
+        "loaded": 24,
+        "sourceVectors": 24,
+        "usedRatio": 0.0059,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-1",
+        "capacity": 4096,
+        "loaded": 24,
+        "sourceVectors": 24,
+        "usedRatio": 0.0059,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-2",
+        "capacity": 4096,
+        "loaded": 24,
+        "sourceVectors": 24,
+        "usedRatio": 0.0059,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-3",
+        "capacity": 4096,
+        "loaded": 24,
+        "sourceVectors": 24,
+        "usedRatio": 0.0059,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-4",
+        "capacity": 4096,
+        "loaded": 24,
+        "sourceVectors": 24,
+        "usedRatio": 0.0059,
+        "routedVersion": "v1",
+        "state": "restored"
+      },
+      {
+        "shardId": "shard-5",
+        "capacity": 4096,
+        "loaded": 24,
+        "sourceVectors": 24,
+        "usedRatio": 0.0059,
+        "routedVersion": "v1",
+        "state": "restored"
+      }
+    ]
+  },
+  "capacityDelta": {
+    "capacityRatio": 204.8,
+    "shardCapacityRatio": 204.8,
+    "capacityAdded": 24456,
+    "dimChanged": true,
+    "dimFrom": 8,
+    "dimTo": 32
+  },
+  "routing": {
+    "activeVersion": "v1",
+    "activeIndex": "idx-old",
+    "phase": "rolled_back",
+    "singleVersion": true,
+    "routes": {
+      "shard-0": "v1",
+      "shard-1": "v1",
+      "shard-2": "v1",
+      "shard-3": "v1",
+      "shard-4": "v1",
+      "shard-5": "v1"
+    }
+  },
+  "verdict": "old index idx-old dim=8 at 90% source capacity (108/120 slots); expansion target idx-new dim=32 with 24576 slots (204.8x capacity)",
+  "notes": [
+    "local mock contains 296 vectors across dimensions [{8 108 [snap-old-d8] 6} {16 32 [snap-feed-d16] 4} {32 144 [snap-new-d32] 6} {64 12 [snap-probe-d64] 2}]",
+    "queries are routed to exactly one active index version; the other version is never queried during migration",
+    "migration progress: 6/6 shards migrated, 0 failed"
+  ]
+}
