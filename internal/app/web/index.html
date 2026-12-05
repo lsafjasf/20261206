@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17211d">
+  <title>Paraphrase Guard · 受保护片段改写台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#runs" aria-label="Paraphrase Guard">
+        <span class="brand-mark" aria-hidden="true">
+          <span>P</span><span>G</span>
+        </span>
+        <span class="brand-copy">
+          <strong>Paraphrase Guard</strong>
+          <small>受保护片段改写台</small>
+        </span>
+      </a>
+      <div class="actor-controls">
+        <label class="actor-name">
+          <span>操作者</span>
+          <input id="actorName" value="editor" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="role-switch" role="group" aria-label="当前权限">
+          <button type="button" data-role="admin">Admin</button>
+          <button type="button" data-role="editor" class="active">Editor</button>
+          <button type="button" data-role="viewer">Viewer</button>
+        </div>
+        <span class="permission-badge" id="permissionBadge">4 permissions</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Go 1.24 · standard library · local mock</p>
+          <h1 id="heroTitle">改写可以变，<em>承诺不能变。</em></h1>
+          <p class="hero-lede">
+            成组生成同义改写，逐段锁定实体、数字与承诺。基线只读，失败分支单独追加快照。
+          </p>
+        </div>
+        <div class="hero-facts" aria-label="系统保证">
+          <article>
+            <span class="fact-index">01</span>
+            <strong>Immutable baseline</strong>
+            <p>每次重跑保留原始答案与受保护片段</p>
+          </article>
+          <article>
+            <span class="fact-index">02</span>
+            <strong>Branch-only retry</strong>
+            <p>一次只重跑指定失败分支</p>
+          </article>
+          <article>
+            <span class="fact-index">03</span>
+            <strong>JSON archive</strong>
+            <p>变体、模型与故障定义按权限留档</p>
+          </article>
+        </div>
+      </section>
+
+      <nav class="view-tabs" aria-label="视图">
+        <button type="button" class="tab active" data-view="runs">
+          <span>改写组</span><small id="runCount">0</small>
+        </button>
+        <button type="button" class="tab" data-view="interfaces">
+          <span>接口版本</span><small>v1 / v2</small>
+        </button>
+        <button type="button" class="tab" data-view="archive">
+          <span>JSON 留档</span><small id="archiveCount">—</small>
+        </button>
+      </nav>
+
+      <section class="view active" id="view-runs" aria-label="改写组工作台">
+        <div class="workspace">
+          <aside class="rail">
+            <form class="panel create-panel" id="createForm">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">New group</p>
+                  <h2>建立改写组</h2>
+                </div>
+                <button class="icon-button" type="button" id="demoButton" title="载入示例">↗</button>
+              </div>
+
+              <label class="field">
+                <span>模型答案 <b>必填</b></span>
+                <textarea id="answerInput" rows="5" required placeholder="例如：本团队保证在 30 天内为 Acme 交付 2 个 API 模块。"></textarea>
+              </label>
+              <div class="field-row">
+                <label class="field">
+                  <span>输入变体</span>
+                  <input id="variantsInput" value="正式, 简洁, 自然" spellcheck="false">
+                </label>
+                <label class="field">
+                  <span>模型版本</span>
+                  <select id="modelInput"></select>
+                </label>
+              </div>
+              <label class="field">
+                <span>额外保护词 <em>可选</em></span>
+                <input id="protectedInput" placeholder="品牌名、专有名词，用逗号分隔">
+              </label>
+
+              <div class="field failure-field">
+                <div class="field-label-row">
+                  <span>故障定义 <em>可选</em></span>
+                  <button class="text-button" type="button" id="addFailure">+ 添加</button>
+                </div>
+                <div id="failureRows" class="failure-list"></div>
+                <p class="hint">用于演示部分分支失败；失败分支可单独重跑。</p>
+              </div>
+
+              <div class="permission-note" id="writeNote" hidden>
+                当前角色仅有只读权限，不能创建改写组。
+              </div>
+              <button class="primary-button" type="submit" id="createButton">
+                <span>生成并校验</span><span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <div class="panel run-index">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Recent</p>
+                  <h2>最近改写组</h2>
+                </div>
+                <button class="icon-button" type="button" id="refreshRuns" title="刷新">⟳</button>
+              </div>
+              <div id="runList" class="run-list">
+                <p class="empty-copy">还没有改写组。载入示例或创建第一组。</p>
+              </div>
+            </div>
+          </aside>
+
+          <section class="content" id="runDetail" aria-live="polite">
+            <div class="empty-state panel">
+              <span class="empty-glyph">⌁</span>
+              <p class="eyebrow">Awaiting selection</p>
+              <h2>选择一个改写组</h2>
+              <p>基线、受保护片段、分支结果与历史快照会并列展示在这里。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-interfaces" aria-label="服务接口版本对比">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Service contract</p>
+            <h2>服务接口，并列看差异</h2>
+          </div>
+          <p class="section-note">v2 是当前接口；v1 保留组级重跑语义，基线规则同样不可变。</p>
+        </div>
+        <div id="interfacePanel"></div>
+      </section>
+
+      <section class="view" id="view-archive" aria-label="权限化 JSON 留档">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Permission-scoped audit</p>
+            <h2>输入、模型与失败定义留档</h2>
+          </div>
+          <div class="heading-actions">
+            <span class="archive-path">data/archive.json</span>
+            <button class="secondary-button" type="button" id="downloadArchive">下载 JSON</button>
+          </div>
+        </div>
+        <div id="archivePanel"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Paraphrase Guard · deterministic local mock · append-only snapshots</p>
+      <p><span class="live-dot"></span> <span id="serviceState">connecting</span></p>
+    </footer>
+  </div>
+
+  <dialog class="json-dialog" id="jsonDialog">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">Archive record</p>
+        <h3>留档详情</h3>
+      </div>
+      <button class="icon-button" type="button" id="closeDialog" aria-label="关闭">×</button>
+    </div>
+    <pre id="jsonPreview"></pre>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
