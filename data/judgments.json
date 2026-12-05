@@ -1,0 +1,964 @@
+{
+  "judgments": [
+    {
+      "sample_id": "mock-0001",
+      "version": "review-v2",
+      "score": 0.343,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0002",
+      "version": "review-v2",
+      "score": 0.597,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0003",
+      "version": "review-v2",
+      "score": 0.065,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0004",
+      "version": "review-v2",
+      "score": 0.531,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0005",
+      "version": "review-v2",
+      "score": 0.526,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0006",
+      "version": "review-v2",
+      "score": 0.481,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0007",
+      "version": "review-v2",
+      "score": 0.42,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0008",
+      "version": "review-v2",
+      "score": 0.438,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0009",
+      "version": "review-v2",
+      "score": 0.482,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0010",
+      "version": "review-v2",
+      "score": 0.388,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0011",
+      "version": "review-v2",
+      "score": 0.47,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0012",
+      "version": "review-v2",
+      "score": 0.64,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0013",
+      "version": "review-v2",
+      "score": 0.384,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0014",
+      "version": "review-v2",
+      "score": 0.464,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0015",
+      "version": "review-v2",
+      "score": 0.511,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0016",
+      "version": "review-v2",
+      "score": 0.265,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0017",
+      "version": "review-v2",
+      "score": 0.404,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0018",
+      "version": "review-v2",
+      "score": 0.08,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0019",
+      "version": "review-v2",
+      "score": 0.474,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0020",
+      "version": "review-v2",
+      "score": 0.756,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0021",
+      "version": "review-v2",
+      "score": 0.983,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0022",
+      "version": "review-v2",
+      "score": 0.426,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0023",
+      "version": "review-v2",
+      "score": 0.621,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0024",
+      "version": "review-v2",
+      "score": 0.575,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0025",
+      "version": "review-v2",
+      "score": 0.747,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0026",
+      "version": "review-v2",
+      "score": 0.561,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0027",
+      "version": "review-v2",
+      "score": 0.586,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0028",
+      "version": "review-v2",
+      "score": 0.711,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0029",
+      "version": "review-v2",
+      "score": 0.484,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0030",
+      "version": "review-v2",
+      "score": 0.21,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0031",
+      "version": "review-v2",
+      "score": 0.902,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0032",
+      "version": "review-v2",
+      "score": 0.635,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0033",
+      "version": "review-v2",
+      "score": 0.641,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0034",
+      "version": "review-v2",
+      "score": 0.696,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0035",
+      "version": "review-v2",
+      "score": 0.251,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0036",
+      "version": "review-v2",
+      "score": 0.515,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0037",
+      "version": "review-v2",
+      "score": 0.104,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0038",
+      "version": "review-v2",
+      "score": 0.388,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0039",
+      "version": "review-v2",
+      "score": 0.422,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0040",
+      "version": "review-v2",
+      "score": 0.556,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0041",
+      "version": "review-v2",
+      "score": 0.235,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0042",
+      "version": "review-v2",
+      "score": 0.777,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0043",
+      "version": "review-v2",
+      "score": 0.705,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0044",
+      "version": "review-v2",
+      "score": 0.282,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0045",
+      "version": "review-v2",
+      "score": 0.796,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0046",
+      "version": "review-v2",
+      "score": 0.028,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0047",
+      "version": "review-v2",
+      "score": 0.469,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0048",
+      "version": "review-v2",
+      "score": 0.476,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0049",
+      "version": "review-v2",
+      "score": 0.821,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0050",
+      "version": "review-v2",
+      "score": 0.665,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0051",
+      "version": "review-v2",
+      "score": 0.538,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0052",
+      "version": "review-v2",
+      "score": 0.182,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0053",
+      "version": "review-v2",
+      "score": 0.329,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0054",
+      "version": "review-v2",
+      "score": 0.957,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0055",
+      "version": "review-v2",
+      "score": 0.326,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0056",
+      "version": "review-v2",
+      "score": 0.406,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0057",
+      "version": "review-v2",
+      "score": 0.729,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0058",
+      "version": "review-v2",
+      "score": 0.3,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0059",
+      "version": "review-v2",
+      "score": 0.245,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0060",
+      "version": "review-v2",
+      "score": 0.525,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0061",
+      "version": "review-v2",
+      "score": 0.137,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0062",
+      "version": "review-v2",
+      "score": 0.473,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0063",
+      "version": "review-v2",
+      "score": 0.336,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0064",
+      "version": "review-v2",
+      "score": 1,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0065",
+      "version": "review-v2",
+      "score": 0.607,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0066",
+      "version": "review-v2",
+      "score": 0.345,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0067",
+      "version": "review-v2",
+      "score": 0.431,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0068",
+      "version": "review-v2",
+      "score": 0.103,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0069",
+      "version": "review-v2",
+      "score": 0.299,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0070",
+      "version": "review-v2",
+      "score": 0.502,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0071",
+      "version": "review-v2",
+      "score": 0.288,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0072",
+      "version": "review-v2",
+      "score": 0.772,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0073",
+      "version": "review-v2",
+      "score": 0.534,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0074",
+      "version": "review-v2",
+      "score": 0.799,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0075",
+      "version": "review-v2",
+      "score": 0.724,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0076",
+      "version": "review-v2",
+      "score": 0.464,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0077",
+      "version": "review-v2",
+      "score": 0.521,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0078",
+      "version": "review-v2",
+      "score": 0.863,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0079",
+      "version": "review-v2",
+      "score": 0.503,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0080",
+      "version": "review-v2",
+      "score": 0.195,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0081",
+      "version": "review-v2",
+      "score": 0.439,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0082",
+      "version": "review-v2",
+      "score": 0.663,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0083",
+      "version": "review-v2",
+      "score": 0.69,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0084",
+      "version": "review-v2",
+      "score": 0.21,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0085",
+      "version": "review-v2",
+      "score": 0.665,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0086",
+      "version": "review-v2",
+      "score": 0.127,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0087",
+      "version": "review-v2",
+      "score": 0.474,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0088",
+      "version": "review-v2",
+      "score": 0.749,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0089",
+      "version": "review-v2",
+      "score": 0.472,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0090",
+      "version": "review-v2",
+      "score": 0.668,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0091",
+      "version": "review-v2",
+      "score": 0.751,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0092",
+      "version": "review-v2",
+      "score": 0.442,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0093",
+      "version": "review-v2",
+      "score": 0.663,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0094",
+      "version": "review-v2",
+      "score": 0.959,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0095",
+      "version": "review-v2",
+      "score": 0.585,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0096",
+      "version": "review-v2",
+      "score": 0.594,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0097",
+      "version": "review-v2",
+      "score": 0.52,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0098",
+      "version": "review-v2",
+      "score": 0.401,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0099",
+      "version": "review-v2",
+      "score": 0.293,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0100",
+      "version": "review-v2",
+      "score": 0.47,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0101",
+      "version": "review-v2",
+      "score": 0.559,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0102",
+      "version": "review-v2",
+      "score": 0.396,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0103",
+      "version": "review-v2",
+      "score": 0.627,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0104",
+      "version": "review-v2",
+      "score": 0.741,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0105",
+      "version": "review-v2",
+      "score": 0.627,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0106",
+      "version": "review-v2",
+      "score": 0.289,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0107",
+      "version": "review-v2",
+      "score": 0.326,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0108",
+      "version": "review-v2",
+      "score": 0.195,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0109",
+      "version": "review-v2",
+      "score": 0.554,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0110",
+      "version": "review-v2",
+      "score": 0.675,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0111",
+      "version": "review-v2",
+      "score": 0.104,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0112",
+      "version": "review-v2",
+      "score": 0.646,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0113",
+      "version": "review-v2",
+      "score": 0.154,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0114",
+      "version": "review-v2",
+      "score": 0.917,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0115",
+      "version": "review-v2",
+      "score": 0.522,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0116",
+      "version": "review-v2",
+      "score": 0.982,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0117",
+      "version": "review-v2",
+      "score": 0.331,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0118",
+      "version": "review-v2",
+      "score": 0.392,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0119",
+      "version": "review-v2",
+      "score": 0.544,
+      "threshold": 0.5,
+      "decision": "approve",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    },
+    {
+      "sample_id": "mock-0120",
+      "version": "review-v2",
+      "score": 0.318,
+      "threshold": 0.5,
+      "decision": "reject",
+      "at": "2026-12-05T16:45:26.218576346Z"
+    }
+  ]
+}

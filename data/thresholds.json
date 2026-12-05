@@ -1,0 +1,17 @@
+{
+  "active": {
+    "review-v1": 0.5,
+    "review-v2": 0.6
+  },
+  "history": [
+    {
+      "version": "review-v2",
+      "old_threshold": 0.5,
+      "new_threshold": 0.6,
+      "at": "2026-12-05T16:45:26.218576263Z",
+      "sample_size": 120,
+      "preserved_judgments": 120,
+      "observe_only": false
+    }
+  ]
+}

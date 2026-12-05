@@ -1,0 +1,54 @@
+{
+  "labels": [
+    {
+      "sample_id": "mock-0001",
+      "label": "approve",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0013",
+      "label": "reject",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0025",
+      "label": "approve",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0037",
+      "label": "reject",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0049",
+      "label": "approve",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0061",
+      "label": "reject",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0073",
+      "label": "approve",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0085",
+      "label": "approve",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0097",
+      "label": "reject",
+      "by": "human-audit"
+    },
+    {
+      "sample_id": "mock-0109",
+      "label": "approve",
+      "by": "human-audit"
+    }
+  ]
+}

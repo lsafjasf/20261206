@@ -1,0 +1,16 @@
+{
+  "versions": [
+    {
+      "id": "review-v1",
+      "name": "Review Model v1",
+      "released": "2026-09-01T00:00:00Z",
+      "threshold": 0.5
+    },
+    {
+      "id": "review-v2",
+      "name": "Review Model v2",
+      "released": "2026-12-01T00:00:00Z",
+      "threshold": 0.5
+    }
+  ]
+}
