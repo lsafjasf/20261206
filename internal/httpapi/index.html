@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>检索计划控制台</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10151c; --panel:#18202b; --line:#2a3544; --text:#e8edf4; --muted:#92a0b3; --ok:#5ee0a0; --warn:#ffc266; --bad:#ff7d8a; --accent:#77a7ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 ui-sans-serif,system-ui,sans-serif; }
+    header { padding:22px 28px 18px; border-bottom:1px solid var(--line); background:linear-gradient(120deg,#172131,#111820); }
+    h1 { margin:0 0 4px; font-size:22px; letter-spacing:.01em; }
+    .muted { color:var(--muted); }
+    main { max-width:1180px; margin:0 auto; padding:22px; display:grid; gap:18px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .grow { flex:1; }
+    input, textarea, button { font:inherit; color:var(--text); background:#111821; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+    textarea { width:100%; min-height:118px; resize:vertical; font-family:ui-monospace,SFMono-Regular,monospace; font-size:12px; }
+    button { cursor:pointer; background:#223249; }
+    button:hover { border-color:var(--accent); }
+    button.primary { background:#2d5186; border-color:#4b78bd; }
+    .grid { display:grid; grid-template-columns:minmax(280px,1fr) minmax(320px,1.4fr); gap:18px; }
+    .plans button { display:block; width:100%; text-align:left; margin:0 0 8px; }
+    .plans button.active { border-color:var(--accent); background:#20314a; }
+    .cards { display:grid; gap:12px; }
+    .version { background:#131a23; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .version h3 { margin:0 0 5px; font-size:16px; }
+    .badges { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+    .badge { border:1px solid var(--line); border-radius:99px; padding:2px 8px; font-size:12px; color:var(--muted); }
+    .badge.ok { color:var(--ok); border-color:#285d45; }
+    .badge.warn { color:var(--warn); border-color:#66502a; }
+    .badge.bad { color:var(--bad); border-color:#63313a; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+    .metric { background:#101720; border:1px solid #202b39; border-radius:8px; padding:7px 9px; }
+    .metric b { display:block; font-size:17px; }
+    pre { margin:8px 0 0; padding:10px; background:#0c1219; border:1px solid #202a36; border-radius:8px; overflow:auto; max-height:240px; font-size:12px; }
+    .error { color:var(--bad); white-space:pre-wrap; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .actions button { padding:6px 10px; font-size:12px; }
+    @media (max-width:880px) { .grid { grid-template-columns:1fr; } .metrics { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>检索计划控制台</h1>
+  <div class="muted">候选计划估算 · 宽松条件确认 · 版本缓存 · mock 召回核验</div>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <label>Plan ID <input id="planId" value="case-review" size="14"></label>
+      <label>名称 <input id="planName" value="案件复核检索" size="18"></label>
+      <button class="primary" onclick="createPlan()">创建初始计划</button>
+      <button onclick="refreshAll()">刷新</button>
+      <span id="mockStats" class="muted grow"></span>
+    </div>
+    <div style="margin-top:10px"><textarea id="filters">[
+  {"id":"tenant-scope","field":"tenant","operator":"eq","values":["acme"]},
+  {"id":"status-open","field":"status","operator":"eq","values":["open"]},
+  {"id":"recent","field":"created_at","operator":"gte","values":["2025-09-01"]}
+]</textarea></div>
+    <div id="globalError" class="error"></div>
+  </section>
+  <div class="grid">
+    <section class="panel">
+      <h2 style="margin-top:0">计划</h2>
+      <div id="plans" class="plans"></div>
+    </section>
+    <section class="panel">
+      <h2 id="detailTitle" style="margin-top:0">版本</h2>
+      <div id="versions" class="cards muted">选择左侧计划查看版本。</div>
+      <pre id="detail" hidden></pre>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let selectedPlan = "";
+async function api(path, options={}) {
+  const response = await fetch(path, {headers:{"Content-Type":"application/json"}, ...options});
+  const data = await response.json().catch(()=>({error:{message:"invalid response"}}));
+  if (!response.ok) throw new Error(JSON.stringify(data.error || data, null, 2));
+  return data;
+}
+function escape(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function showError(error) { $("globalError").textContent = error ? String(error.message || error) : ""; }
+async function refreshAll() {
+  showError("");
+  try {
+    const stats = await api("/api/v1/mock/stats");
+    $("mockStats").textContent = `${stats.total_records} 条 mock 记录 · ${stats.defects} 条缺陷记录 · ${stats.dataset_version}`;
+    const payload = await api("/api/v1/plans");
+    $("plans").innerHTML = "";
+    for (const plan of payload.plans) {
+      const button = document.createElement("button");
+      button.innerHTML = `<strong>${escape(plan.name)}</strong><br><span class="muted">${escape(plan.id)} · v${plan.latest_version}${plan.selected_version ? " · selected v"+plan.selected_version : ""}</span>`;
+      button.onclick = () => openPlan(plan.id, button);
+      if (plan.id === selectedPlan) button.classList.add("active");
+      $("plans").append(button);
+    }
+    if (!payload.plans.length) $("plans").innerHTML = '<span class="muted">尚无计划</span>';
+  } catch (error) { showError(error); }
+}
+async function createPlan() {
+  showError("");
+  try {
+    const filters = JSON.parse($("filters").value);
+    await api("/api/v1/plans", {method:"POST", body:JSON.stringify({
+      id:$("planId").value.trim(), name:$("planName").value.trim(),
+      domain:"investigations", created_by:"analyst", filters
+    })});
+    selectedPlan = $("planId").value.trim();
+    await refreshAll();
+    await openPlan(selectedPlan);
+  } catch (error) { showError(error); }
+}
+async function openPlan(id, button) {
+  selectedPlan = id;
+  for (const item of $("plans").children) item.classList.remove("active");
+  if (button) button.classList.add("active");
+  $("detailTitle").textContent = `版本 · ${id}`;
+  $("detail").hidden = true;
+  try {
+    const payload = await api(`/api/v1/plans/${encodeURIComponent(id)}/versions`);
+    $("versions").className = "cards";
+    $("versions").innerHTML = "";
+    for (const version of payload.versions) addVersionCard(version);
+    if (!payload.versions.length) $("versions").textContent = "尚无版本";
+  } catch (error) { showError(error); }
+}
+function addVersionCard(version) {
+  const card = document.createElement("article");
+  card.className = "version";
+  const broad = version.broad_conditions || [];
+  const risk = version.estimate.permissions.maximum_risk;
+  const riskClass = risk === "high" ? "bad" : risk === "medium" ? "warn" : "ok";
+  const confirmation = version.executable ? '<span class="badge ok">可执行</span>' : `<span class="badge bad">待确认 ${version.missing_confirmations.length}</span>`;
+  card.innerHTML = `
+    <h3>v${version.version} · ${escape(version.title)}</h3>
+    <div class="muted">${escape(version.strategy)} · parent ${version.parent_version || "—"} · by ${escape(version.created_by)}</div>
+    <div class="badges">${confirmation}<span class="badge ${riskClass}">权限 ${risk}</span>${version.estimate.permissions.cross_tenant ? '<span class="badge warn">跨租户</span>' : ""}<span class="badge">${broad.length} 宽松条件</span></div>
+    <div class="metrics">
+      <div class="metric"><span class="muted">预计召回</span><b>${version.estimate.estimated_recall}</b></div>
+      <div class="metric"><span class="muted">预计成本</span><b>${version.estimate.cost.total}</b></div>
+      <div class="metric"><span class="muted">召回占比</span><b>${(version.estimate.recall_ratio*100).toFixed(1)}%</b></div>
+    </div>
+    <div class="actions"></div>`;
+  const actions = card.querySelector(".actions");
+  if (broad.length && !version.executable) actions.append(action("确认全部宽松条件", () => confirmVersion(version)));
+  actions.append(action("选择并记录理由", () => selectVersion(version)));
+  actions.append(action("执行 / mock 召回", () => executeVersion(version)));
+  if (version.parent_version) actions.append(action(`对比 v${version.parent_version}`, () => compareVersion(version)));
+  if (version.version > 1) actions.append(action("回退到此版本", () => rollback(version.version)));
+  $("versions").append(card);
+}
+function action(label, handler) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = async () => {
+    showError("");
+    try { await handler(); } catch (error) { showError(error); }
+  };
+  return button;
+}
+async function confirmVersion(version) {
+  await api(`/api/v1/plans/${selectedPlan}/versions/${version.version}/confirm`, {method:"POST", body:JSON.stringify({
+    actor:"analyst", note:"reviewed recall, cost, and permission impact"
+  })});
+  await openPlan(selectedPlan);
+}
+async function selectVersion(version) {
+  const rationale = prompt("选择理由", "预计召回、成本与权限影响在可接受范围内");
+  if (!rationale) return;
+  await api(`/api/v1/plans/${selectedPlan}/versions/${version.version}/select`, {method:"POST", body:JSON.stringify({
+    actor:"analyst", rationale, compared_versions: version.parent_version ? [version.parent_version] : []
+  })});
+  await refreshAll();
+  await openPlan(selectedPlan);
+}
+async function executeVersion(version) {
+  const result = await api(`/api/v1/plans/${selectedPlan}/versions/${version.version}/recall`, {method:"POST", body:JSON.stringify({limit:1000})});
+  $("detailTitle").textContent = `执行结果 · v${version.version}`;
+  $("detail").hidden = false;
+  $("detail").textContent = JSON.stringify(result, null, 2);
+}
+async function compareVersion(version) {
+  const result = await api(`/api/v1/plans/${selectedPlan}/versions/${version.version}/compare/${version.parent_version}`);
+  $("detailTitle").textContent = `对比 v${version.parent_version} → v${version.version}`;
+  $("detail").hidden = false;
+  $("detail").textContent = JSON.stringify(result, null, 2);
+}
+async function rollback(version) {
+  const rationale = prompt("回退理由", `恢复 v${version} 的过滤条件`);
+  if (!rationale) return;
+  await api(`/api/v1/plans/${selectedPlan}/rollback`, {method:"POST", body:JSON.stringify({
+    target_version:version, actor:"analyst", rationale
+  })});
+  await refreshAll();
+  await openPlan(selectedPlan);
+}
+refreshAll();
+</script>
+</body>
+</html>
