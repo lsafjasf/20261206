@@ -1,0 +1,92 @@
+[
+  {
+    "snapshot_id": "SNAP-button-1.4.0",
+    "component_id": "button",
+    "version": "1.4.0",
+    "released_at": "2025-09-01",
+    "created_at": "2025-09-01T10:00:00+08:00",
+    "evidence_ids": [
+      "EV-BTN-1401",
+      "EV-BTN-1402",
+      "EV-BTN-1403",
+      "EV-BTN-1404",
+      "EV-BTN-1405"
+    ],
+    "rule_digest": "a8c17395cade83c097bcd0b43b41734095c06bdbcdbe549e3bbdf3e6cd9190c3",
+    "snapshot_digest": "70bc63f1f09442d56f046c42872affff3207c85b53d4bcaace7ffd396cfed1e7"
+  },
+  {
+    "snapshot_id": "SNAP-button-2.0.0",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "created_at": "2026-01-15T09:30:00+08:00",
+    "evidence_ids": [
+      "EV-BTN-2001",
+      "EV-BTN-2002",
+      "EV-BTN-2003",
+      "EV-BTN-2004",
+      "EV-BTN-2005",
+      "EV-BTN-2006",
+      "EV-BTN-2007"
+    ],
+    "rule_digest": "b05edfb8c0fc201e71e5a54a00b6a4496ac4e8f09f1ad6593b794ecf3f274c5e",
+    "snapshot_digest": "b7716d3267439eb92e1240e2ae1f10367cb7e07c933efce22f2c907c0fb5dc5b"
+  },
+  {
+    "snapshot_id": "SNAP-icon-button-1.2.0",
+    "component_id": "icon-button",
+    "version": "1.2.0",
+    "released_at": "2025-11-20",
+    "created_at": "2025-11-20T14:00:00+08:00",
+    "evidence_ids": [
+      "EV-IB-1201",
+      "EV-IB-1202",
+      "EV-IB-1203"
+    ],
+    "rule_digest": "eb66cd58810e391c89992a8358cf08b0b6099353a7ffdd21e90c129de3fd747c",
+    "snapshot_digest": "2a00001cee4ae300a39c4fd9185b46e58204f8bad4a8eee26902b2ea8e53b005"
+  },
+  {
+    "snapshot_id": "SNAP-switch-3.1.0",
+    "component_id": "switch",
+    "version": "3.1.0",
+    "released_at": "2026-03-01",
+    "created_at": "2026-03-01T11:00:00+08:00",
+    "evidence_ids": [
+      "EV-SW-3101",
+      "EV-SW-3102",
+      "EV-SW-3103"
+    ],
+    "rule_digest": "137dc9c3b337282382a6b90f49d8d97f6588d4eece3b0723f87c427d4c422a60",
+    "snapshot_digest": "0a6ff71c0c1f51d079efb17028f91824fc0f6d494243604836801ee3e5107e42"
+  },
+  {
+    "snapshot_id": "SNAP-tabs-2.3.0",
+    "component_id": "tabs",
+    "version": "2.3.0",
+    "released_at": "2026-02-10",
+    "created_at": "2026-02-10T16:00:00+08:00",
+    "evidence_ids": [
+      "EV-TAB-2301",
+      "EV-TAB-2302",
+      "EV-TAB-2303"
+    ],
+    "rule_digest": "e81f81122b97cea7eb3ef490b875e16ba9e0957e40f7e7e88051621b7dad1e62",
+    "snapshot_digest": "dbe16242b9a076a2168c279c985e86d2781ae65b2f2309adc8ec5bc8c34f4995"
+  },
+  {
+    "snapshot_id": "SNAP-tabs-2.3.0-tampered",
+    "component_id": "tabs",
+    "version": "2.3.0",
+    "released_at": "2026-02-10",
+    "created_at": "2026-02-11T09:00:00+08:00",
+    "evidence_ids": [
+      "EV-TAB-2301",
+      "EV-TAB-2302",
+      "EV-TAB-2303"
+    ],
+    "rule_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "snapshot_digest": "292fe2cfbd25f1936b61e479fce94ad265c81a4a586ad0ca209ebe96d616629a"
+  }
+]

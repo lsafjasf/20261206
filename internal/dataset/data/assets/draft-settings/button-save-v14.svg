@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+  <rect x="16" y="24" width="96" height="32" rx="6" fill="#2563eb"/>
+  <text x="64" y="45" text-anchor="middle" font-size="14" fill="#ffffff">保存 · 1.4.0</text>
+  <text x="16" y="72" font-size="10" fill="#b91c1c">旧版：desktop height 32 / radius 6（已过期）</text>
+</svg>

@@ -1,0 +1,956 @@
+[
+  {
+    "evidence_id": "EV-BTN-1001",
+    "component_id": "button",
+    "version": "1.0.0",
+    "released_at": "2024-03-01",
+    "effective_from": "2024-03-01",
+    "expires_at": "2025-09-01",
+    "superseded_by": "EV-BTN-1401",
+    "status": "superseded",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "touch-target-size",
+    "rule_name": "触控区域尺寸",
+    "category": "interaction",
+    "excerpt": "Button 1.0.0：移动端按钮最小触控区域为 40×40dp。该尺寸低于无障碍推荐的 44dp，仅适用于 2025-09 之前归档的旧设计稿。",
+    "values": {
+      "min_tap_target_dp": 40
+    },
+    "change_note": "1.4.0 将最小触控区域提升至 44dp。",
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "尺寸 / 触控（1.0 归档）",
+      "url": "https://design.example.com/docs/components/button.md#touch-target-1",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-1401",
+    "component_id": "button",
+    "version": "1.4.0",
+    "released_at": "2025-09-01",
+    "effective_from": "2025-09-01",
+    "expires_at": "2026-01-15",
+    "superseded_by": "EV-BTN-2001",
+    "status": "superseded",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "touch-target-size",
+    "rule_name": "触控区域尺寸",
+    "category": "interaction",
+    "excerpt": "Button 1.4.0：移动端主按钮最小触控区域 44×44dp，按钮高度 44dp，水平内边距 16dp，字号 16sp。",
+    "values": {
+      "font_size_sp": 16,
+      "height_dp": 44,
+      "min_tap_target_dp": 44,
+      "padding_h_dp": 16
+    },
+    "change_note": "2.0.0 将触控区域提升到 48dp，并调整主按钮通栏策略。",
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "尺寸 / 触控（1.4）",
+      "url": "https://design.example.com/docs/components/button.md#touch-target-14",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-1402",
+    "component_id": "button",
+    "version": "1.4.0",
+    "released_at": "2025-09-01",
+    "effective_from": "2025-09-01",
+    "expires_at": "2026-01-15",
+    "superseded_by": "EV-BTN-2002",
+    "status": "superseded",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "control-height",
+    "rule_name": "桌面控件高度",
+    "category": "layout",
+    "excerpt": "Button 1.4.0：桌面端按钮高度 32px，水平内边距 12px，字号 14px，最小宽度 72px。",
+    "values": {
+      "font_size_px": 14,
+      "height_px": 32,
+      "min_width_px": 72,
+      "padding_h_px": 12
+    },
+    "change_note": "2.0.0 桌面高度上调至 36px，最小宽度 88px。",
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "尺寸 / 桌面（1.4）",
+      "url": "https://design.example.com/docs/components/button.md#desktop-size-14",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-1403",
+    "component_id": "button",
+    "version": "1.4.0",
+    "released_at": "2025-09-01",
+    "effective_from": "2025-09-01",
+    "expires_at": "2026-01-15",
+    "superseded_by": "EV-BTN-2004",
+    "status": "superseded",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "corner-radius",
+    "rule_name": "圆角",
+    "category": "visual",
+    "excerpt": "Button 1.4.0：移动端按钮圆角 8dp。",
+    "values": {
+      "radius_dp": 8
+    },
+    "change_note": "2.0.0 移动端圆角调整为 12dp。",
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "圆角（1.4）",
+      "url": "https://design.example.com/docs/components/button.md#radius-14-mobile",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-1404",
+    "component_id": "button",
+    "version": "1.4.0",
+    "released_at": "2025-09-01",
+    "effective_from": "2025-09-01",
+    "expires_at": "2026-01-15",
+    "superseded_by": "EV-BTN-2005",
+    "status": "superseded",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "corner-radius",
+    "rule_name": "圆角",
+    "category": "visual",
+    "excerpt": "Button 1.4.0：桌面端按钮圆角 6px。",
+    "values": {
+      "radius_px": 6
+    },
+    "change_note": "2.0.0 桌面圆角调整为 8px。",
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "圆角（1.4）",
+      "url": "https://design.example.com/docs/components/button.md#radius-14-desktop",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-1405",
+    "component_id": "button",
+    "version": "1.4.0",
+    "released_at": "2025-09-01",
+    "effective_from": "2025-09-01",
+    "expires_at": "2026-01-15",
+    "superseded_by": "EV-BTN-2003",
+    "status": "superseded",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "contrast-ratio",
+    "rule_name": "文字对比度",
+    "category": "accessibility",
+    "excerpt": "按钮文字与背景对比度不低于 4.5:1（WCAG AA）。",
+    "values": {
+      "min_contrast_ratio": 4.5
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "无障碍 / 对比度",
+      "url": "https://design.example.com/docs/components/button.md#contrast",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2001",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "touch-target-size",
+    "rule_name": "触控区域尺寸",
+    "category": "interaction",
+    "excerpt": "Button 2.0.0：移动端按钮最小触控区域 48×48dp，高度 48dp，水平内边距 24dp，字号 16sp、字重 600。",
+    "values": {
+      "font_size_sp": 16,
+      "font_weight": 600,
+      "height_dp": 48,
+      "min_tap_target_dp": 48,
+      "padding_h_dp": 24
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "尺寸 / 触控（2.0）",
+      "url": "https://design.example.com/docs/components/button.md#touch-target-2",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2002",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "control-height",
+    "rule_name": "桌面控件高度",
+    "category": "layout",
+    "excerpt": "Button 2.0.0：桌面端按钮高度 36px，水平内边距 16px，字号 14px，最小宽度 88px。",
+    "values": {
+      "font_size_px": 14,
+      "height_px": 36,
+      "min_width_px": 88,
+      "padding_h_px": 16
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "尺寸 / 桌面（2.0）",
+      "url": "https://design.example.com/docs/components/button.md#desktop-size-2",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2003",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "contrast-ratio",
+    "rule_name": "文字对比度",
+    "category": "accessibility",
+    "excerpt": "按钮文字与背景对比度不低于 4.5:1（WCAG AA）。",
+    "values": {
+      "min_contrast_ratio": 4.5
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "无障碍 / 对比度",
+      "url": "https://design.example.com/docs/components/button.md#contrast",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2004",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "corner-radius",
+    "rule_name": "圆角",
+    "category": "visual",
+    "excerpt": "Button 2.0.0：移动端按钮圆角 12dp；主按钮在窄屏可使用全宽通栏形态。",
+    "values": {
+      "radius_dp": 12
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "圆角（2.0）移动",
+      "url": "https://design.example.com/docs/components/button.md#radius-2-mobile",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2005",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "corner-radius",
+    "rule_name": "圆角",
+    "category": "visual",
+    "excerpt": "Button 2.0.0：桌面端按钮圆角 8px。",
+    "values": {
+      "radius_px": 8
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "圆角（2.0）桌面",
+      "url": "https://design.example.com/docs/components/button.md#radius-2-desktop",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2006",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "page-checkout-mobile"
+    ],
+    "rule_key": "checkout-cta-layout",
+    "rule_name": "结算主按钮布局",
+    "category": "layout",
+    "excerpt": "Button 2.0.0 适用页面 page-checkout-mobile：结算主 CTA 在移动端吸底通栏，高度 56dp，底部安全区留白不小于 16dp。",
+    "values": {
+      "full_width": true,
+      "height_dp": 56,
+      "safe_bottom_dp": 16,
+      "sticky_bottom": true
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "场景 / 结算页 CTA",
+      "url": "https://design.example.com/docs/components/button.md#checkout-cta",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2007",
+    "component_id": "button",
+    "version": "2.0.0",
+    "released_at": "2026-01-15",
+    "effective_from": "2026-01-15",
+    "status": "active",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "disabled-state",
+    "rule_name": "禁用态",
+    "category": "interaction",
+    "excerpt": "Button 2.0.0：禁用态透明度 0.4，鼠标光标为 not-allowed，且不响应任何点击与键盘激活。",
+    "values": {
+      "disabled_cursor": "not-allowed",
+      "disabled_opacity": 0.4
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "状态 / 禁用",
+      "url": "https://design.example.com/docs/components/button.md#disabled",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-BTN-2101",
+    "component_id": "button",
+    "version": "2.1.0",
+    "released_at": "2027-06-01",
+    "effective_from": "2027-06-01",
+    "status": "draft",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "loading-state",
+    "rule_name": "加载态",
+    "category": "interaction",
+    "excerpt": "Button 2.1.0（预览）：加载态按钮内置 20dp 指示器并保留文案，请求进行中禁止重复触发。",
+    "values": {
+      "show_label": true,
+      "spinner_size_dp": 20
+    },
+    "source": {
+      "doc_id": "ds-button-v4",
+      "path": "docs/components/button.md",
+      "section": "预览 / 加载态",
+      "url": "https://design.example.com/docs/components/button.md#loading-preview",
+      "sha256": "c6809e347f745e09d7ae359accfe29fa89a391ce6d340dbd5f26b0fd12666708"
+    }
+  },
+  {
+    "evidence_id": "EV-IB-1101",
+    "component_id": "icon-button",
+    "version": "1.1.0",
+    "released_at": "2025-05-10",
+    "effective_from": "2025-05-10",
+    "expires_at": "2025-11-20",
+    "superseded_by": "EV-IB-1201",
+    "status": "superseded",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "hit-area",
+    "rule_name": "命中区域",
+    "category": "interaction",
+    "excerpt": "IconButton 1.1.0：移动端图标按钮命中区域 40×40dp，图标尺寸 20dp。",
+    "values": {
+      "hit_size_dp": 40,
+      "icon_size_dp": 20
+    },
+    "change_note": "1.2.0 命中区域扩大到 48dp。",
+    "source": {
+      "doc_id": "ds-icon-button-v2",
+      "path": "docs/components/icon-button.md",
+      "section": "尺寸 / 移动（1.1）",
+      "url": "https://design.example.com/docs/components/icon-button.md#hit-11-mobile",
+      "sha256": "bfaf84dd3404cc3f4d3a99697a3e75adb5a7c36fbb72d9a4e7a2585c352122d2"
+    }
+  },
+  {
+    "evidence_id": "EV-IB-1102",
+    "component_id": "icon-button",
+    "version": "1.1.0",
+    "released_at": "2025-05-10",
+    "effective_from": "2025-05-10",
+    "expires_at": "2025-11-20",
+    "superseded_by": "EV-IB-1202",
+    "status": "superseded",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "icon-size",
+    "rule_name": "图标尺寸",
+    "category": "visual",
+    "excerpt": "IconButton 1.1.0：桌面端图标按钮盒子 28×28px，图标 14px。",
+    "values": {
+      "box_px": 28,
+      "icon_px": 14
+    },
+    "change_note": "1.2.0 桌面盒子调整为 32px、图标 16px。",
+    "source": {
+      "doc_id": "ds-icon-button-v2",
+      "path": "docs/components/icon-button.md",
+      "section": "尺寸 / 桌面（1.1）",
+      "url": "https://design.example.com/docs/components/icon-button.md#icon-11-desktop",
+      "sha256": "bfaf84dd3404cc3f4d3a99697a3e75adb5a7c36fbb72d9a4e7a2585c352122d2"
+    }
+  },
+  {
+    "evidence_id": "EV-IB-1201",
+    "component_id": "icon-button",
+    "version": "1.2.0",
+    "released_at": "2025-11-20",
+    "effective_from": "2025-11-20",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "hit-area",
+    "rule_name": "命中区域",
+    "category": "interaction",
+    "excerpt": "IconButton 1.2.0：移动端图标按钮命中区域 48×48dp，图标 24dp 并居中，视觉图标不得小于 24dp。",
+    "values": {
+      "hit_size_dp": 48,
+      "icon_size_dp": 24
+    },
+    "source": {
+      "doc_id": "ds-icon-button-v2",
+      "path": "docs/components/icon-button.md",
+      "section": "尺寸 / 移动（1.2）",
+      "url": "https://design.example.com/docs/components/icon-button.md#hit-12-mobile",
+      "sha256": "bfaf84dd3404cc3f4d3a99697a3e75adb5a7c36fbb72d9a4e7a2585c352122d2"
+    }
+  },
+  {
+    "evidence_id": "EV-IB-1202",
+    "component_id": "icon-button",
+    "version": "1.2.0",
+    "released_at": "2025-11-20",
+    "effective_from": "2025-11-20",
+    "status": "active",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "icon-size",
+    "rule_name": "图标尺寸",
+    "category": "visual",
+    "excerpt": "IconButton 1.2.0：桌面端图标按钮盒子 32×32px，图标 16px。",
+    "values": {
+      "box_px": 32,
+      "icon_px": 16
+    },
+    "source": {
+      "doc_id": "ds-icon-button-v2",
+      "path": "docs/components/icon-button.md",
+      "section": "尺寸 / 桌面（1.2）",
+      "url": "https://design.example.com/docs/components/icon-button.md#icon-12-desktop",
+      "sha256": "bfaf84dd3404cc3f4d3a99697a3e75adb5a7c36fbb72d9a4e7a2585c352122d2"
+    }
+  },
+  {
+    "evidence_id": "EV-IB-1203",
+    "component_id": "icon-button",
+    "version": "1.2.0",
+    "released_at": "2025-11-20",
+    "effective_from": "2025-11-20",
+    "status": "active",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "accessibility-label",
+    "rule_name": "无障碍名称",
+    "category": "accessibility",
+    "excerpt": "IconButton 1.2.0：纯图标按钮必须提供无障碍名称（Web 为 aria-label，移动端为 contentDescription），图标与背景对比度不低于 4.5:1。",
+    "values": {
+      "min_contrast_ratio": 4.5,
+      "require_aria_label": true
+    },
+    "source": {
+      "doc_id": "ds-icon-button-v2",
+      "path": "docs/components/icon-button.md",
+      "section": "无障碍 / 命名",
+      "url": "https://design.example.com/docs/components/icon-button.md#a11y-label",
+      "sha256": "bfaf84dd3404cc3f4d3a99697a3e75adb5a7c36fbb72d9a4e7a2585c352122d2"
+    }
+  },
+  {
+    "evidence_id": "EV-SW-3001",
+    "component_id": "switch",
+    "version": "3.0.0",
+    "released_at": "2025-08-01",
+    "effective_from": "2025-08-01",
+    "expires_at": "2026-03-01",
+    "superseded_by": "EV-SW-3101",
+    "status": "superseded",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "track-metrics",
+    "rule_name": "轨道与滑块尺寸",
+    "category": "layout",
+    "excerpt": "Switch 3.0.0：移动端开关轨道 52×32dp，滑块直径 28dp。",
+    "values": {
+      "thumb_dp": 28,
+      "track_height_dp": 32,
+      "track_width_dp": 52
+    },
+    "change_note": "3.1.0 轨道宽度调整为 56dp。",
+    "source": {
+      "doc_id": "ds-switch-v3",
+      "path": "docs/components/switch.md",
+      "section": "尺寸 / 移动（3.0）",
+      "url": "https://design.example.com/docs/components/switch.md#track-30-mobile",
+      "sha256": "596d6137629ff0cf62097f33ec1aaba35261fef53ecbdb0d6df55f74c23105e8"
+    }
+  },
+  {
+    "evidence_id": "EV-SW-3002",
+    "component_id": "switch",
+    "version": "3.0.0",
+    "released_at": "2025-08-01",
+    "effective_from": "2025-08-01",
+    "expires_at": "2026-03-01",
+    "superseded_by": "EV-SW-3102",
+    "status": "superseded",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "track-metrics",
+    "rule_name": "轨道与滑块尺寸",
+    "category": "layout",
+    "excerpt": "Switch 3.0.0：桌面端开关轨道 40×22px，滑块直径 18px。",
+    "values": {
+      "thumb_px": 18,
+      "track_height_px": 22,
+      "track_width_px": 40
+    },
+    "change_note": "3.1.0 轨道调整为 44×24px，滑块 20px。",
+    "source": {
+      "doc_id": "ds-switch-v3",
+      "path": "docs/components/switch.md",
+      "section": "尺寸 / 桌面（3.0）",
+      "url": "https://design.example.com/docs/components/switch.md#track-30-desktop",
+      "sha256": "596d6137629ff0cf62097f33ec1aaba35261fef53ecbdb0d6df55f74c23105e8"
+    }
+  },
+  {
+    "evidence_id": "EV-SW-3101",
+    "component_id": "switch",
+    "version": "3.1.0",
+    "released_at": "2026-03-01",
+    "effective_from": "2026-03-01",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "track-metrics",
+    "rule_name": "轨道与滑块尺寸",
+    "category": "layout",
+    "excerpt": "Switch 3.1.0：移动端开关轨道 56×32dp，滑块直径 28dp，文字标签位于控件右侧。",
+    "values": {
+      "label_position": "end",
+      "thumb_dp": 28,
+      "track_height_dp": 32,
+      "track_width_dp": 56
+    },
+    "source": {
+      "doc_id": "ds-switch-v3",
+      "path": "docs/components/switch.md",
+      "section": "尺寸 / 移动（3.1）",
+      "url": "https://design.example.com/docs/components/switch.md#track-31-mobile",
+      "sha256": "596d6137629ff0cf62097f33ec1aaba35261fef53ecbdb0d6df55f74c23105e8"
+    }
+  },
+  {
+    "evidence_id": "EV-SW-3102",
+    "component_id": "switch",
+    "version": "3.1.0",
+    "released_at": "2026-03-01",
+    "effective_from": "2026-03-01",
+    "status": "active",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "track-metrics",
+    "rule_name": "轨道与滑块尺寸",
+    "category": "layout",
+    "excerpt": "Switch 3.1.0：桌面端开关轨道 44×24px，滑块直径 20px。",
+    "values": {
+      "thumb_px": 20,
+      "track_height_px": 24,
+      "track_width_px": 44
+    },
+    "source": {
+      "doc_id": "ds-switch-v3",
+      "path": "docs/components/switch.md",
+      "section": "尺寸 / 桌面（3.1）",
+      "url": "https://design.example.com/docs/components/switch.md#track-31-desktop",
+      "sha256": "596d6137629ff0cf62097f33ec1aaba35261fef53ecbdb0d6df55f74c23105e8"
+    }
+  },
+  {
+    "evidence_id": "EV-SW-3103",
+    "component_id": "switch",
+    "version": "3.1.0",
+    "released_at": "2026-03-01",
+    "effective_from": "2026-03-01",
+    "status": "active",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "interaction",
+    "rule_name": "交互与键盘",
+    "category": "interaction",
+    "excerpt": "Switch 3.1.0：切换动画时长 150ms；支持键盘 Space/Enter 切换，焦点态可见。",
+    "values": {
+      "keyboard_support": true,
+      "toggle_animation_ms": 150
+    },
+    "source": {
+      "doc_id": "ds-switch-v3",
+      "path": "docs/components/switch.md",
+      "section": "交互 / 键盘",
+      "url": "https://design.example.com/docs/components/switch.md#interaction",
+      "sha256": "596d6137629ff0cf62097f33ec1aaba35261fef53ecbdb0d6df55f74c23105e8"
+    }
+  },
+  {
+    "evidence_id": "EV-TAB-2301",
+    "component_id": "tabs",
+    "version": "2.3.0",
+    "released_at": "2026-02-10",
+    "effective_from": "2026-02-10",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "tab-sizing",
+    "rule_name": "标签尺寸",
+    "category": "layout",
+    "excerpt": "Tabs 2.3.0：移动端标签最小宽度 72dp、高度 44dp，标签超出容器时可横向滚动，激活指示器高度 2dp。",
+    "values": {
+      "indicator_height_dp": 2,
+      "min_tab_width_dp": 72,
+      "scrollable": true,
+      "tab_height_dp": 44
+    },
+    "source": {
+      "doc_id": "ds-tabs-v2",
+      "path": "docs/components/tabs.md",
+      "section": "尺寸 / 移动",
+      "url": "https://design.example.com/docs/components/tabs.md#size-mobile",
+      "sha256": "f024ee67cdb5a5a8c14c992117a1f47da63a8f7e1df79d2ea2fbd1390bcad4c1"
+    }
+  },
+  {
+    "evidence_id": "EV-TAB-2302",
+    "component_id": "tabs",
+    "version": "2.3.0",
+    "released_at": "2026-02-10",
+    "effective_from": "2026-02-10",
+    "status": "active",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "tab-sizing",
+    "rule_name": "标签尺寸",
+    "category": "layout",
+    "excerpt": "Tabs 2.3.0：桌面端标签水平内边距 16px、高度 40px，激活指示器高度 2px。",
+    "values": {
+      "indicator_height_px": 2,
+      "tab_height_px": 40,
+      "tab_padding_h_px": 16
+    },
+    "source": {
+      "doc_id": "ds-tabs-v2",
+      "path": "docs/components/tabs.md",
+      "section": "尺寸 / 桌面",
+      "url": "https://design.example.com/docs/components/tabs.md#size-desktop",
+      "sha256": "f024ee67cdb5a5a8c14c992117a1f47da63a8f7e1df79d2ea2fbd1390bcad4c1"
+    }
+  },
+  {
+    "evidence_id": "EV-TAB-2303",
+    "component_id": "tabs",
+    "version": "2.3.0",
+    "released_at": "2026-02-10",
+    "effective_from": "2026-02-10",
+    "status": "active",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "a11y-semantics",
+    "rule_name": "语义与方向键",
+    "category": "accessibility",
+    "excerpt": "Tabs 2.3.0：使用 tablist/tab/tabpanel 语义，支持左右方向键在标签间移动焦点。",
+    "values": {
+      "arrow_navigation": true,
+      "role": "tablist"
+    },
+    "source": {
+      "doc_id": "ds-tabs-v2",
+      "path": "docs/components/tabs.md",
+      "section": "无障碍 / 语义",
+      "url": "https://design.example.com/docs/components/tabs.md#a11y",
+      "sha256": "f024ee67cdb5a5a8c14c992117a1f47da63a8f7e1df79d2ea2fbd1390bcad4c1"
+    }
+  },
+  {
+    "evidence_id": "EV-SC-1001",
+    "component_id": "segmented-control",
+    "version": "1.0.0",
+    "released_at": "2025-11-01",
+    "effective_from": "2025-11-01",
+    "expires_at": "2026-04-01",
+    "superseded_by": "EV-SC-1041",
+    "status": "superseded",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "segment-metrics",
+    "rule_name": "分段尺寸",
+    "category": "layout",
+    "excerpt": "SegmentedControl 1.0.0：移动端分段高度 36dp、圆角 6dp。",
+    "values": {
+      "radius_dp": 6,
+      "segment_height_dp": 36
+    },
+    "change_note": "1.0.4 高度调整为 40dp、圆角 8dp。",
+    "source": {
+      "doc_id": "ds-navigation-v1",
+      "path": "docs/components/segmented-control.md",
+      "section": "尺寸 / 移动（1.0）",
+      "url": "https://design.example.com/docs/components/segmented-control.md#seg-10-mobile",
+      "sha256": "d54f3415644031d5094451468755df30102baec320aa8dcf6c2b7a70a4c93617"
+    }
+  },
+  {
+    "evidence_id": "EV-SC-1041",
+    "component_id": "segmented-control",
+    "version": "1.0.4",
+    "released_at": "2026-04-01",
+    "effective_from": "2026-04-01",
+    "status": "active",
+    "platforms": [
+      "mobile"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "segment-metrics",
+    "rule_name": "分段尺寸",
+    "category": "layout",
+    "excerpt": "SegmentedControl 1.0.4：移动端分段高度 40dp、圆角 8dp，单段最小宽度 64dp。",
+    "values": {
+      "min_segment_width_dp": 64,
+      "radius_dp": 8,
+      "segment_height_dp": 40
+    },
+    "source": {
+      "doc_id": "ds-navigation-v1",
+      "path": "docs/components/segmented-control.md",
+      "section": "尺寸 / 移动（1.0.4）",
+      "url": "https://design.example.com/docs/components/segmented-control.md#seg-104-mobile",
+      "sha256": "d54f3415644031d5094451468755df30102baec320aa8dcf6c2b7a70a4c93617"
+    }
+  },
+  {
+    "evidence_id": "EV-SC-1042",
+    "component_id": "segmented-control",
+    "version": "1.0.4",
+    "released_at": "2026-04-01",
+    "effective_from": "2026-04-01",
+    "status": "active",
+    "platforms": [
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "segment-metrics",
+    "rule_name": "分段尺寸",
+    "category": "layout",
+    "excerpt": "SegmentedControl 1.0.4：桌面端分段高度 32px、圆角 6px，单段最小宽度 56px。",
+    "values": {
+      "min_segment_width_px": 56,
+      "radius_px": 6,
+      "segment_height_px": 32
+    },
+    "source": {
+      "doc_id": "ds-navigation-v1",
+      "path": "docs/components/segmented-control.md",
+      "section": "尺寸 / 桌面（1.0.4）",
+      "url": "https://design.example.com/docs/components/segmented-control.md#seg-104-desktop",
+      "sha256": "d54f3415644031d5094451468755df30102baec320aa8dcf6c2b7a70a4c93617"
+    }
+  },
+  {
+    "evidence_id": "EV-SC-1043",
+    "component_id": "segmented-control",
+    "version": "1.0.4",
+    "released_at": "2026-04-01",
+    "effective_from": "2026-04-01",
+    "status": "active",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "pages": [
+      "*"
+    ],
+    "rule_key": "selection-token",
+    "rule_name": "选中态配色",
+    "category": "visual",
+    "excerpt": "SegmentedControl 1.0.4：选中段使用主色背景与白色文字，未选中段透明背景；选中文字对比度不低于 4.5:1。",
+    "values": {
+      "min_contrast_ratio": 4.5,
+      "selected_bg_token": "color-primary",
+      "unselected_bg": "transparent"
+    },
+    "source": {
+      "doc_id": "ds-navigation-v1",
+      "path": "docs/components/segmented-control.md",
+      "section": "状态 / 选中",
+      "url": "https://design.example.com/docs/components/segmented-control.md#selection",
+      "sha256": "d54f3415644031d5094451468755df30102baec320aa8dcf6c2b7a70a4c93617"
+    }
+  }
+]

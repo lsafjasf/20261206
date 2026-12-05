@@ -1,0 +1,66 @@
+[
+  {
+    "component_id": "button",
+    "name": "按钮",
+    "category": "actions",
+    "current_version": "2.0.0",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "similar_to": [
+      "icon-button"
+    ],
+    "description": "用于触发即时操作的按钮；2.0.0 起区分移动端 48dp 触控与桌面 36px 控件规格。"
+  },
+  {
+    "component_id": "icon-button",
+    "name": "图标按钮",
+    "category": "actions",
+    "current_version": "1.2.0",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "similar_to": [
+      "button"
+    ],
+    "description": "纯图标操作按钮，命中区域与无障碍命名独立成规，不沿用按钮规则。"
+  },
+  {
+    "component_id": "switch",
+    "name": "开关",
+    "category": "forms",
+    "current_version": "3.1.0",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "description": "二元状态切换控件，3.1.0 更新轨道尺寸与键盘交互。"
+  },
+  {
+    "component_id": "tabs",
+    "name": "标签页",
+    "category": "navigation",
+    "current_version": "2.3.0",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "description": "同层级内容分组切换，具备完整 tablist 语义。"
+  },
+  {
+    "component_id": "segmented-control",
+    "name": "分段控制器",
+    "category": "navigation",
+    "current_version": "1.0.4",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "similar_to": [
+      "tabs"
+    ],
+    "description": "分段式视图切换；与 Tabs 外观相似但标识、版本与规则独立。"
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "page_id": "page-checkout-mobile",
+    "name": "结算页（移动端）",
+    "platforms": [
+      "mobile"
+    ],
+    "path": "/checkout",
+    "bindings": [
+      {
+        "component_id": "button",
+        "version": "1.4.0",
+        "role": "primary-cta"
+      },
+      {
+        "component_id": "icon-button",
+        "version": "1.2.0",
+        "role": "close"
+      }
+    ]
+  },
+  {
+    "page_id": "page-checkout-desktop",
+    "name": "结算页（桌面端）",
+    "platforms": [
+      "desktop"
+    ],
+    "path": "/checkout",
+    "bindings": [
+      {
+        "component_id": "button",
+        "version": "1.4.0",
+        "role": "primary-cta"
+      }
+    ]
+  },
+  {
+    "page_id": "page-settings",
+    "name": "设置页",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "path": "/settings",
+    "bindings": [
+      {
+        "component_id": "button",
+        "version": "2.0.0",
+        "role": "save"
+      },
+      {
+        "component_id": "switch",
+        "version": "3.1.0",
+        "role": "notification"
+      }
+    ]
+  },
+  {
+    "page_id": "page-profile",
+    "name": "个人资料页",
+    "platforms": [
+      "mobile"
+    ],
+    "path": "/profile",
+    "bindings": [
+      {
+        "component_id": "icon-button",
+        "version": "1.2.0",
+        "role": "edit"
+      }
+    ]
+  },
+  {
+    "page_id": "page-notifications",
+    "name": "通知中心",
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "path": "/notifications",
+    "bindings": [
+      {
+        "component_id": "tabs",
+        "version": "2.3.0",
+        "role": "category-filter"
+      },
+      {
+        "component_id": "segmented-control",
+        "version": "1.0.4",
+        "role": "view-switch"
+      }
+    ]
+  }
+]

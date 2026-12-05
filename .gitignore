@@ -1,0 +1,11 @@
+# Build outputs
+/bin/
+/designspec-server
+*.test
+
+# Go coverage
+coverage.out
+
+# Editor
+.idea/
+.vscode/
