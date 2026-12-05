@@ -1,0 +1,130 @@
+{
+  "deckId": "q3-review",
+  "version": "v1",
+  "templateName": "standard-2024",
+  "pages": [
+    {
+      "pageId": "p1-overview",
+      "number": 1,
+      "title": "季度概览",
+      "body": "Q3 营收 1200 万元，同比增长 18%。",
+      "bodyFacts": [
+        {"subject": "营收", "verb": "为", "object": "1200万元", "text": "Q3 营收为 1200 万元"},
+        {"subject": "营收同比", "verb": "增长", "object": "18%", "text": "营收同比增长 18%"}
+      ],
+      "notes": "开场强调 Q3 营收 1200 万元，增长主要来自企业客户。",
+      "notesFacts": [
+        {"subject": "增长来源", "verb": "为", "object": "企业客户", "text": "增长主要来自企业客户"}
+      ],
+      "shapes": [
+        {
+          "shapeId": "fig-1",
+          "kind": "chart",
+          "label": "季度营收柱状图",
+          "region": {"x": 72, "y": 120, "width": 320, "height": 200},
+          "caption": "柱状图显示 Q3 营收 1200 万元，高于 Q2 的 1050 万元。",
+          "facts": [
+            {"subject": "Q2营收", "verb": "为", "object": "1050万元", "text": "Q2 营收为 1050 万元"}
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "p2-users",
+      "number": 2,
+      "title": "用户增长",
+      "body": "月活用户达到 86 万，留存率 72%。",
+      "bodyFacts": [
+        {"subject": "月活用户", "verb": "为", "object": "86万", "text": "月活用户达到 86 万"},
+        {"subject": "留存率", "verb": "为", "object": "72%", "text": "留存率为 72%"}
+      ],
+      "notes": "讲稿备注：月活 86 万，本季度新增 9 万。",
+      "notesFacts": [
+        {"subject": "季度新增用户", "verb": "为", "object": "9万", "text": "本季度新增用户 9 万"}
+      ],
+      "shapes": [
+        {
+          "shapeId": "fig-2",
+          "kind": "line",
+          "label": "月活趋势线",
+          "region": {"x": 80, "y": 140, "width": 360, "height": 220},
+          "caption": "趋势线显示月活从 77 万升至 86 万。",
+          "facts": [
+            {"subject": "月初月活", "verb": "为", "object": "77万", "text": "月初月活为 77 万"}
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "p3-nps",
+      "number": 3,
+      "title": "满意度与冲突",
+      "body": "本季度 NPS 为 41。",
+      "bodyFacts": [
+        {"subject": "NPS", "verb": "为", "object": "41", "text": "正文记录 NPS 为 41"}
+      ],
+      "notes": "讲稿口径：NPS 实际为 38，正文数字待修正。",
+      "notesFacts": [
+        {"subject": "NPS", "verb": "为", "object": "38", "text": "讲稿记录 NPS 为 38"}
+      ],
+      "shapes": [
+        {
+          "shapeId": "fig-3",
+          "kind": "chart",
+          "label": "NPS 仪表盘",
+          "region": {"x": 96, "y": 160, "width": 260, "height": 260},
+          "caption": "仪表盘说明：NPS 为 45，数据截至季末。",
+          "facts": [
+            {"subject": "NPS", "verb": "为", "object": "45", "text": "图表说明记录 NPS 为 45"}
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "p4-compliance",
+      "number": 4,
+      "title": "合规风险",
+      "body": "合规审计发现 3 项待整改问题。",
+      "bodyFacts": [
+        {"subject": "待整改问题", "verb": "为", "object": "3项", "text": "合规审计发现 3 项待整改问题"}
+      ],
+      "notes": null,
+      "shapes": [
+        {
+          "shapeId": "fig-4",
+          "kind": "diagram",
+          "label": "审计流程图",
+          "region": {"x": 64, "y": 100, "width": 400, "height": 240},
+          "caption": "",
+          "facts": null
+        },
+        {
+          "shapeId": "fig-5",
+          "kind": "chart",
+          "label": "整改状态分布",
+          "region": {"x": 64, "y": 360, "width": 400, "height": 160},
+          "caption": "3 项问题中 1 项已整改、2 项整改中。",
+          "facts": [
+            {"subject": "已整改问题", "verb": "为", "object": "1项", "text": "已整改问题 1 项"},
+            {"subject": "整改中问题", "verb": "为", "object": "2项", "text": "整改中问题 2 项"}
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "p5-roadmap",
+      "number": 5,
+      "title": "下季度路线图",
+      "body": "Q4 计划发布移动端 2.0 与开放 API。",
+      "bodyFacts": [
+        {"subject": "Q4计划", "verb": "包含", "object": "移动端2.0", "text": "Q4 发布移动端 2.0"},
+        {"subject": "Q4计划", "verb": "包含", "object": "开放API", "text": "Q4 发布开放 API"}
+      ],
+      "notes": "收尾：强调移动端 2.0 提前到 10 月。",
+      "notesFacts": [
+        {"subject": "移动端2.0发布时间", "verb": "为", "object": "10月", "text": "移动端 2.0 提前到 10 月发布"}
+      ],
+      "shapes": []
+    }
+  ]
+}
