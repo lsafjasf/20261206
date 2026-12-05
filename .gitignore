@@ -1,0 +1,7 @@
+/.tmp-*
+/data/
+*.log
+/regionpolicy-server
+/rp-server
+__pycache__/
+*.pyc

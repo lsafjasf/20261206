@@ -1,0 +1,1313 @@
+{
+  "id": "housing-fund-base",
+  "name": "住房公积金缴存基数与比例制度",
+  "category": "住房保障",
+  "jurisdiction": "CN",
+  "description": "同一住房公积金制度在上海、北京、深圳、广州等地使用不同年度版本：各地按本地文件确定缴存基数上下限与比例，版本沿替代链演进。本文件全部为本地模拟数据，供服务离线检索与冲突演示。",
+  "regions": [
+    {
+      "code": "CN-SH",
+      "name": "上海市"
+    },
+    {
+      "code": "CN-BJ",
+      "name": "北京市"
+    },
+    {
+      "code": "CN-SZ",
+      "name": "深圳市"
+    },
+    {
+      "code": "CN-GZ",
+      "name": "广州市"
+    }
+  ],
+  "versions": [
+    {
+      "id": "sh-hpf-2024",
+      "policyId": "housing-fund-base",
+      "version": "2024.1",
+      "region": "CN-SH",
+      "regionName": "上海市",
+      "title": "上海市2024年度住房公积金缴存调整通知",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2025-06-30",
+      "recordStatus": "active",
+      "supersededBy": "sh-hpf-2025",
+      "processingStatus": "verified",
+      "source": {
+        "name": "上海市2024年度住房公积金缴存调整通知",
+        "issuer": "上海市住房公积金管理委员会",
+        "docNo": "沪公积金管委会〔2024〕12号",
+        "url": "mock://sh/hpf-2024",
+        "publishedAt": "2024-06-28",
+        "retrievedAt": "2026-11-20T09:00:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "sh-2024-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2024年度职工住房公积金缴存基数下限按本市最低工资标准执行，为每月2690元。",
+          "tags": [
+            "缴存基数",
+            "下限",
+            "最低工资"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2690",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "上海市2024年度住房公积金缴存调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2024〕12号",
+            "article": "第一条",
+            "url": "mock://sh/hpf-2024"
+          }
+        },
+        {
+          "id": "sh-2024-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2024年度住房公积金缴存基数上限为每月36549元，缴存基数按职工本人上一年度月平均工资核定。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "36549",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "上海市2024年度住房公积金缴存调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2024〕12号",
+            "article": "第二条",
+            "url": "mock://sh/hpf-2024"
+          }
+        },
+        {
+          "id": "sh-2024-art3",
+          "key": "rate.min",
+          "article": "第三条",
+          "title": "最低缴存比例",
+          "text": "职工本人和单位住房公积金缴存比例各为5%，补充住房公积金缴存比例各为1%至5%。",
+          "tags": [
+            "缴存比例",
+            "下限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.min",
+            "label": "基本公积金最低缴存比例",
+            "value": "5",
+            "unit": "%"
+          },
+          "source": {
+            "name": "上海市2024年度住房公积金缴存调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2024〕12号",
+            "article": "第三条",
+            "url": "mock://sh/hpf-2024"
+          }
+        },
+        {
+          "id": "sh-2024-art4",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "最高缴存比例",
+          "text": "2024年度基本住房公积金缴存比例上限为7%，单位与职工一致。",
+          "tags": [
+            "缴存比例",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "基本公积金最高缴存比例",
+            "value": "7",
+            "unit": "%"
+          },
+          "source": {
+            "name": "上海市2024年度住房公积金缴存调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2024〕12号",
+            "article": "第三条",
+            "url": "mock://sh/hpf-2024"
+          }
+        },
+        {
+          "id": "sh-2024-art5",
+          "key": "rule.period",
+          "article": "第五条",
+          "title": "执行期间",
+          "text": "本通知自2024年7月1日起执行，2024汇缴年度为2024年7月1日至2025年6月30日。",
+          "tags": [
+            "生效期",
+            "汇缴年度",
+            "执行"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "上海市2024年度住房公积金缴存调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2024〕12号",
+            "article": "第五条",
+            "url": "mock://sh/hpf-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-hpf-2025",
+      "policyId": "housing-fund-base",
+      "version": "2025.1",
+      "region": "CN-SH",
+      "regionName": "上海市",
+      "title": "上海市2025年度住房公积金缴存基数调整通知",
+      "effectiveFrom": "2025-07-01",
+      "effectiveTo": "2026-06-30",
+      "recordStatus": "active",
+      "supersedes": "sh-hpf-2024",
+      "supersededBy": "sh-hpf-2026",
+      "processingStatus": "verified",
+      "source": {
+        "name": "上海市2025年度住房公积金缴存基数调整通知",
+        "issuer": "上海市住房公积金管理委员会",
+        "docNo": "沪公积金管委会〔2025〕9号",
+        "url": "mock://sh/hpf-2025",
+        "publishedAt": "2025-06-26",
+        "retrievedAt": "2026-11-20T09:05:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "sh-2025-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2025年度住房公积金缴存基数下限调整为每月2790元，适用于2025年7月至2026年6月汇缴年度。",
+          "tags": [
+            "缴存基数",
+            "下限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2790",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "上海市2025年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2025〕9号",
+            "article": "第一条",
+            "url": "mock://sh/hpf-2025"
+          }
+        },
+        {
+          "id": "sh-2025-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2025年度住房公积金缴存基数上限调整为每月38488元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "38488",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "上海市2025年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2025〕9号",
+            "article": "第二条",
+            "url": "mock://sh/hpf-2025"
+          }
+        },
+        {
+          "id": "sh-2025-art3",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例",
+          "text": "2025年度基本住房公积金职工与单位缴存比例各为5%至7%，补充住房公积金比例各为1%至5%。",
+          "tags": [
+            "缴存比例"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "基本公积金最高缴存比例",
+            "value": "7",
+            "unit": "%"
+          },
+          "source": {
+            "name": "上海市2025年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2025〕9号",
+            "article": "第三条",
+            "url": "mock://sh/hpf-2025"
+          }
+        },
+        {
+          "id": "sh-2025-art4",
+          "key": "rule.average-wage",
+          "article": "第四条",
+          "title": "基数核定口径",
+          "text": "缴存基数按职工本人上一年度月平均工资确定，工资口径按国家统计局关于工资总额组成的规定执行。",
+          "tags": [
+            "缴存基数",
+            "工资口径",
+            "核定"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "上海市2025年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2025〕9号",
+            "article": "第四条",
+            "url": "mock://sh/hpf-2025"
+          }
+        },
+        {
+          "id": "sh-2025-art5",
+          "key": "rule.period",
+          "article": "第六条",
+          "title": "执行期间",
+          "text": "本通知自2025年7月1日起执行，2025汇缴年度为2025年7月1日至2026年6月30日，原2024年度通知同步停止执行。",
+          "tags": [
+            "生效期",
+            "替代",
+            "执行"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "上海市2025年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2025〕9号",
+            "article": "第六条",
+            "url": "mock://sh/hpf-2025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-hpf-2026",
+      "policyId": "housing-fund-base",
+      "version": "2026.1",
+      "region": "CN-SH",
+      "regionName": "上海市",
+      "title": "上海市2026年度住房公积金缴存基数调整通知",
+      "effectiveFrom": "2026-07-01",
+      "recordStatus": "active",
+      "supersedes": "sh-hpf-2025",
+      "processingStatus": "verified",
+      "source": {
+        "name": "上海市2026年度住房公积金缴存基数调整通知",
+        "issuer": "上海市住房公积金管理委员会",
+        "docNo": "沪公积金管委会〔2026〕11号",
+        "url": "mock://sh/hpf-2026",
+        "publishedAt": "2026-06-24",
+        "retrievedAt": "2026-11-20T09:10:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "sh-2026-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2026年度住房公积金缴存基数下限为每月2890元，自2026年7月1日起执行。",
+          "tags": [
+            "缴存基数",
+            "下限",
+            "最低工资"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2890",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "上海市2026年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2026〕11号",
+            "article": "第一条",
+            "url": "mock://sh/hpf-2026"
+          }
+        },
+        {
+          "id": "sh-2026-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2026年度住房公积金缴存基数上限为每月40120元；职工月平均工资超过上限的，按上限核定缴存基数。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "40120",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "上海市2026年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2026〕11号",
+            "article": "第二条",
+            "url": "mock://sh/hpf-2026"
+          }
+        },
+        {
+          "id": "sh-2026-art3",
+          "key": "rate.min",
+          "article": "第三条",
+          "title": "缴存比例下限",
+          "text": "2026年度基本住房公积金职工与单位缴存比例不得低于各5%。",
+          "tags": [
+            "缴存比例",
+            "下限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.min",
+            "label": "基本公积金最低缴存比例",
+            "value": "5",
+            "unit": "%"
+          },
+          "source": {
+            "name": "上海市2026年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2026〕11号",
+            "article": "第三条",
+            "url": "mock://sh/hpf-2026"
+          }
+        },
+        {
+          "id": "sh-2026-art4",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例上限",
+          "text": "2026年度基本住房公积金缴存比例上限为各7%；补充住房公积金缴存比例上限为各5%。",
+          "tags": [
+            "缴存比例",
+            "上限",
+            "补充公积金"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "基本公积金最高缴存比例",
+            "value": "7",
+            "unit": "%"
+          },
+          "source": {
+            "name": "上海市2026年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2026〕11号",
+            "article": "第三条",
+            "url": "mock://sh/hpf-2026"
+          }
+        },
+        {
+          "id": "sh-2026-art5",
+          "key": "rule.period",
+          "article": "第七条",
+          "title": "执行期间与替代",
+          "text": "本通知自2026年7月1日起执行，有效期至2027年6月30日或下一调整通知发布之日；沪公积金管委会〔2025〕9号同时废止。",
+          "tags": [
+            "生效期",
+            "替代",
+            "废止"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "上海市2026年度住房公积金缴存基数调整通知",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2026〕11号",
+            "article": "第七条",
+            "url": "mock://sh/hpf-2026"
+          }
+        },
+        {
+          "id": "sh-2026-art6",
+          "key": "rule.phased-reduction",
+          "article": "附件二",
+          "title": "阶段性降低比例（已撤回）",
+          "text": "2026年继续执行阶段性降低缴存比例政策，困难企业可申请将缴存比例降至3%。",
+          "tags": [
+            "阶段性降比",
+            "困难企业",
+            "已废止"
+          ],
+          "processingStatus": "retracted",
+          "source": {
+            "name": "上海市阶段性降低住房公积金缴存比例实施办法",
+            "issuer": "上海市住房公积金管理委员会",
+            "docNo": "沪公积金管委会〔2026〕17号",
+            "article": "附件二",
+            "url": "mock://sh/hpf-2026-repeal",
+            "note": "该阶段性文件已于2026-08-01被新通知废止，条款处理状态标记为 retracted，不得作为有效证据。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bj-hpf-2024",
+      "policyId": "housing-fund-base",
+      "version": "2024.1",
+      "region": "CN-BJ",
+      "regionName": "北京市",
+      "title": "北京住房公积金2024年度缴存基数调整通告",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2025-06-30",
+      "recordStatus": "active",
+      "supersededBy": "bj-hpf-2025",
+      "processingStatus": "verified",
+      "source": {
+        "name": "北京住房公积金2024年度缴存基数调整通告",
+        "issuer": "北京住房公积金管理中心",
+        "docNo": "京房公积金发〔2024〕18号",
+        "url": "mock://bj/hpf-2024",
+        "publishedAt": "2024-06-20",
+        "retrievedAt": "2026-11-20T09:20:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "bj-2024-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2024年度北京市住房公积金缴存基数下限为每月2420元，与本市最低工资标准挂钩。",
+          "tags": [
+            "缴存基数",
+            "下限",
+            "最低工资"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2420",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "北京住房公积金2024年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2024〕18号",
+            "article": "第一条",
+            "url": "mock://bj/hpf-2024"
+          }
+        },
+        {
+          "id": "bj-2024-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2024年度北京市住房公积金缴存基数上限为每月35283元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "35283",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "北京住房公积金2024年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2024〕18号",
+            "article": "第二条",
+            "url": "mock://bj/hpf-2024"
+          }
+        },
+        {
+          "id": "bj-2024-art3",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例区间",
+          "text": "2024年度北京住房公积金缴存比例为5%至12%，单位与个人缴存比例应一致。",
+          "tags": [
+            "缴存比例",
+            "上限",
+            "12%"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "北京住房公积金2024年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2024〕18号",
+            "article": "第三条",
+            "url": "mock://bj/hpf-2024"
+          }
+        },
+        {
+          "id": "bj-2024-art4",
+          "key": "rule.period",
+          "article": "第五条",
+          "title": "执行期间",
+          "text": "本通告自2024年7月1日起执行，缴存年度为2024年7月至2025年6月。",
+          "tags": [
+            "生效期",
+            "执行"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "北京住房公积金2024年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2024〕18号",
+            "article": "第五条",
+            "url": "mock://bj/hpf-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bj-hpf-2025",
+      "policyId": "housing-fund-base",
+      "version": "2025.1",
+      "region": "CN-BJ",
+      "regionName": "北京市",
+      "title": "北京住房公积金2025年度缴存基数调整通告",
+      "effectiveFrom": "2025-07-01",
+      "effectiveTo": "2026-06-30",
+      "recordStatus": "active",
+      "supersedes": "bj-hpf-2024",
+      "supersededBy": "bj-hpf-2026",
+      "processingStatus": "verified",
+      "source": {
+        "name": "北京住房公积金2025年度缴存基数调整通告",
+        "issuer": "北京住房公积金管理中心",
+        "docNo": "京房公积金发〔2025〕14号",
+        "url": "mock://bj/hpf-2025",
+        "publishedAt": "2025-06-18",
+        "retrievedAt": "2026-11-20T09:25:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "bj-2025-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2025年度北京市住房公积金缴存基数下限为每月2420元；按最低工资标准调整情况另行公布。",
+          "tags": [
+            "缴存基数",
+            "下限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2420",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "北京住房公积金2025年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2025〕14号",
+            "article": "第一条",
+            "url": "mock://bj/hpf-2025"
+          }
+        },
+        {
+          "id": "bj-2025-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2025年度北京市住房公积金缴存基数上限为每月36888元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "36888",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "北京住房公积金2025年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2025〕14号",
+            "article": "第二条",
+            "url": "mock://bj/hpf-2025"
+          }
+        },
+        {
+          "id": "bj-2025-art3",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例区间",
+          "text": "2025年度北京住房公积金缴存比例为5%至12%；申请超过12%缴存的，须经北京住房公积金管理中心审批。",
+          "tags": [
+            "缴存比例",
+            "上限",
+            "审批"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "北京住房公积金2025年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2025〕14号",
+            "article": "第三条",
+            "url": "mock://bj/hpf-2025"
+          }
+        },
+        {
+          "id": "bj-2025-art4",
+          "key": "rule.period",
+          "article": "第六条",
+          "title": "执行期间",
+          "text": "本通告自2025年7月1日起执行至2026年6月30日，京房公积金发〔2024〕18号同时废止。",
+          "tags": [
+            "生效期",
+            "替代",
+            "废止"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "北京住房公积金2025年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2025〕14号",
+            "article": "第六条",
+            "url": "mock://bj/hpf-2025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bj-hpf-2026",
+      "policyId": "housing-fund-base",
+      "version": "2026.1",
+      "region": "CN-BJ",
+      "regionName": "北京市",
+      "title": "北京住房公积金2026年度缴存基数调整通告",
+      "effectiveFrom": "2026-07-01",
+      "recordStatus": "active",
+      "supersedes": "bj-hpf-2025",
+      "processingStatus": "verified",
+      "source": {
+        "name": "北京住房公积金2026年度缴存基数调整通告",
+        "issuer": "北京住房公积金管理中心",
+        "docNo": "京房公积金发〔2026〕15号",
+        "url": "mock://bj/hpf-2026",
+        "publishedAt": "2026-06-16",
+        "retrievedAt": "2026-11-20T09:30:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "bj-2026-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2026年度北京市住房公积金缴存基数下限为每月2540元。",
+          "tags": [
+            "缴存基数",
+            "下限",
+            "最低工资"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2540",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "北京住房公积金2026年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2026〕15号",
+            "article": "第一条",
+            "url": "mock://bj/hpf-2026"
+          }
+        },
+        {
+          "id": "bj-2026-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2026年度北京市住房公积金缴存基数上限为每月37662元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "37662",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "北京住房公积金2026年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2026〕15号",
+            "article": "第二条",
+            "url": "mock://bj/hpf-2026"
+          }
+        },
+        {
+          "id": "bj-2026-art3",
+          "key": "rate.min",
+          "article": "第三条",
+          "title": "缴存比例下限",
+          "text": "2026年度北京住房公积金缴存比例下限为5%，单位与个人比例一致。",
+          "tags": [
+            "缴存比例",
+            "下限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.min",
+            "label": "最低缴存比例",
+            "value": "5",
+            "unit": "%"
+          },
+          "source": {
+            "name": "北京住房公积金2026年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2026〕15号",
+            "article": "第三条",
+            "url": "mock://bj/hpf-2026"
+          }
+        },
+        {
+          "id": "bj-2026-art4",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例上限",
+          "text": "2026年度北京住房公积金缴存比例上限为12%；北京地区上限显著高于上海基本公积金7%的上限，跨区比较时不得套用上海比例。",
+          "tags": [
+            "缴存比例",
+            "上限",
+            "地区差异"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "北京住房公积金2026年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2026〕15号",
+            "article": "第三条",
+            "url": "mock://bj/hpf-2026"
+          }
+        },
+        {
+          "id": "bj-2026-art5",
+          "key": "rule.period",
+          "article": "第七条",
+          "title": "执行期间",
+          "text": "本通告自2026年7月1日起执行，京房公积金发〔2025〕14号同时废止。",
+          "tags": [
+            "生效期",
+            "替代",
+            "废止"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "北京住房公积金2026年度缴存基数调整通告",
+            "issuer": "北京住房公积金管理中心",
+            "docNo": "京房公积金发〔2026〕15号",
+            "article": "第七条",
+            "url": "mock://bj/hpf-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sz-hpf-2024",
+      "policyId": "housing-fund-base",
+      "version": "2024.1",
+      "region": "CN-SZ",
+      "regionName": "深圳市",
+      "title": "深圳市2024年度住房公积金缴存基数调整通知",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2025-06-30",
+      "recordStatus": "active",
+      "processingStatus": "verified",
+      "source": {
+        "name": "深圳市2024年度住房公积金缴存基数调整通知",
+        "issuer": "深圳市住房公积金管理中心",
+        "docNo": "深房规〔2024〕6号",
+        "url": "mock://sz/hpf-2024",
+        "publishedAt": "2024-06-15",
+        "retrievedAt": "2026-11-20T09:35:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "sz-2024-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2024年度深圳市住房公积金缴存基数下限为每月2360元（本市最低工资标准）。",
+          "tags": [
+            "缴存基数",
+            "下限",
+            "最低工资"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2360",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "深圳市2024年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2024〕6号",
+            "article": "第一条",
+            "url": "mock://sz/hpf-2024"
+          }
+        },
+        {
+          "id": "sz-2024-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2024年度深圳市住房公积金缴存基数上限为每月36120元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "36120",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "深圳市2024年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2024〕6号",
+            "article": "第二条",
+            "url": "mock://sz/hpf-2024"
+          }
+        },
+        {
+          "id": "sz-2024-art3",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例",
+          "text": "2024年度深圳住房公积金缴存比例为单位和职工各5%至12%。",
+          "tags": [
+            "缴存比例",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "深圳市2024年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2024〕6号",
+            "article": "第三条",
+            "url": "mock://sz/hpf-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sz-hpf-2025",
+      "policyId": "housing-fund-base",
+      "version": "2025.1",
+      "region": "CN-SZ",
+      "regionName": "深圳市",
+      "title": "深圳市2025年度住房公积金缴存基数调整通知",
+      "effectiveFrom": "2025-07-01",
+      "recordStatus": "active",
+      "processingStatus": "verified",
+      "source": {
+        "name": "深圳市2025年度住房公积金缴存基数调整通知",
+        "issuer": "深圳市住房公积金管理中心",
+        "docNo": "深房规〔2025〕8号",
+        "url": "mock://sz/hpf-2025",
+        "publishedAt": "2025-06-12",
+        "retrievedAt": "2026-11-20T09:40:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "sz-2025-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限",
+          "text": "2025年度深圳市住房公积金缴存基数下限调整为每月2520元。",
+          "tags": [
+            "缴存基数",
+            "下限",
+            "最低工资"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2520",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "深圳市2025年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2025〕8号",
+            "article": "第一条",
+            "url": "mock://sz/hpf-2025"
+          }
+        },
+        {
+          "id": "sz-2025-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限",
+          "text": "2025年度深圳市住房公积金缴存基数上限调整为每月38796元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "38796",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "深圳市2025年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2025〕8号",
+            "article": "第二条",
+            "url": "mock://sz/hpf-2025"
+          }
+        },
+        {
+          "id": "sz-2025-art3",
+          "key": "rate.min",
+          "article": "第三条",
+          "title": "缴存比例下限",
+          "text": "2025年度深圳住房公积金单位与职工缴存比例下限各为5%。",
+          "tags": [
+            "缴存比例",
+            "下限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.min",
+            "label": "最低缴存比例",
+            "value": "5",
+            "unit": "%"
+          },
+          "source": {
+            "name": "深圳市2025年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2025〕8号",
+            "article": "第三条",
+            "url": "mock://sz/hpf-2025"
+          }
+        },
+        {
+          "id": "sz-2025-art4",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例上限",
+          "text": "2025年度深圳住房公积金缴存比例上限各为12%。",
+          "tags": [
+            "缴存比例",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "深圳市2025年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2025〕8号",
+            "article": "第三条",
+            "url": "mock://sz/hpf-2025"
+          }
+        },
+        {
+          "id": "sz-2025-art5",
+          "key": "rule.flexible-employment",
+          "article": "第八条",
+          "title": "灵活就业人员自愿缴存（待复核）",
+          "text": "灵活就业人员可自愿缴存住房公积金，缴存比例可在规定区间内自主选择；本条依据征求意见稿转入，正式细则待主管部门复核。",
+          "tags": [
+            "灵活就业",
+            "自愿缴存",
+            "待复核"
+          ],
+          "processingStatus": "pending_review",
+          "source": {
+            "name": "深圳市灵活就业人员住房公积金缴存管理办法（征求意见稿）",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深公积金征〔2025〕3号",
+            "article": "第八条",
+            "url": "mock://sz/hpf-2025-flex-draft",
+            "note": "处理状态 pending_review：可引用但回答必须标注待复核。"
+          }
+        },
+        {
+          "id": "sz-2025-art6",
+          "key": "rule.period",
+          "article": "第九条",
+          "title": "执行期间",
+          "text": "本通知自2025年7月1日起执行，有效期至下一调整年度文件发布之日。",
+          "tags": [
+            "生效期",
+            "执行"
+          ],
+          "processingStatus": "verified",
+          "source": {
+            "name": "深圳市2025年度住房公积金缴存基数调整通知",
+            "issuer": "深圳市住房公积金管理中心",
+            "docNo": "深房规〔2025〕8号",
+            "article": "第九条",
+            "url": "mock://sz/hpf-2025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gz-hpf-2026-a",
+      "policyId": "housing-fund-base",
+      "version": "2026.1-A",
+      "region": "CN-GZ",
+      "regionName": "广州市",
+      "title": "广州市2026年度住房公积金缴存调整通知（年初版）",
+      "effectiveFrom": "2026-01-01",
+      "recordStatus": "active",
+      "processingStatus": "verified",
+      "source": {
+        "name": "广州市2026年度住房公积金缴存调整通知（年初版）",
+        "issuer": "广州住房公积金管理中心",
+        "docNo": "穗公积金规〔2025〕18号",
+        "url": "mock://gz/hpf-2026-a",
+        "publishedAt": "2025-12-20",
+        "retrievedAt": "2026-11-20T09:45:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "gz-2026a-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限（A版）",
+          "text": "A版规定：2026年1月起广州市住房公积金缴存基数下限为每月2300元。",
+          "tags": [
+            "缴存基数",
+            "下限"
+          ],
+          "processingStatus": "conflicted",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2300",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "广州市2026年度住房公积金缴存调整通知（年初版）",
+            "issuer": "广州住房公积金管理中心",
+            "docNo": "穗公积金规〔2025〕18号",
+            "article": "第一条",
+            "url": "mock://gz/hpf-2026-a",
+            "note": "与同年7月B版下限不一致，待裁决。"
+          }
+        },
+        {
+          "id": "gz-2026a-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限（A版）",
+          "text": "A版规定：广州市住房公积金缴存基数上限为每月36288元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "conflicted",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "36288",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "广州市2026年度住房公积金缴存调整通知（年初版）",
+            "issuer": "广州住房公积金管理中心",
+            "docNo": "穗公积金规〔2025〕18号",
+            "article": "第二条",
+            "url": "mock://gz/hpf-2026-a",
+            "note": "与B版上限不一致。"
+          }
+        },
+        {
+          "id": "gz-2026a-art3",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例（A版）",
+          "text": "A版规定：广州住房公积金缴存比例区间为5%至12%。",
+          "tags": [
+            "缴存比例",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "广州市2026年度住房公积金缴存调整通知（年初版）",
+            "issuer": "广州住房公积金管理中心",
+            "docNo": "穗公积金规〔2025〕18号",
+            "article": "第三条",
+            "url": "mock://gz/hpf-2026-a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gz-hpf-2026-b",
+      "policyId": "housing-fund-base",
+      "version": "2026.2-B",
+      "region": "CN-GZ",
+      "regionName": "广州市",
+      "title": "广州市2026年度住房公积金缴存基数调整通知（年中修订版）",
+      "effectiveFrom": "2026-07-01",
+      "recordStatus": "active",
+      "processingStatus": "verified",
+      "source": {
+        "name": "广州市2026年度住房公积金缴存基数调整通知（年中修订版）",
+        "issuer": "广州住房公积金管理中心",
+        "docNo": "穗公积金规〔2026〕9号",
+        "url": "mock://gz/hpf-2026-b",
+        "publishedAt": "2026-06-28",
+        "retrievedAt": "2026-11-20T09:50:00+08:00"
+      },
+      "clauses": [
+        {
+          "id": "gz-2026b-art1",
+          "key": "base.lower",
+          "article": "第一条",
+          "title": "缴存基数下限（B版）",
+          "text": "B版规定：自2026年7月1日起广州市住房公积金缴存基数下限调整为每月2500元。",
+          "tags": [
+            "缴存基数",
+            "下限"
+          ],
+          "processingStatus": "conflicted",
+          "metric": {
+            "key": "base.lower",
+            "label": "缴存基数下限",
+            "value": "2500",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "广州市2026年度住房公积金缴存基数调整通知（年中修订版）",
+            "issuer": "广州住房公积金管理中心",
+            "docNo": "穗公积金规〔2026〕9号",
+            "article": "第一条",
+            "url": "mock://gz/hpf-2026-b",
+            "note": "与年初A版下限冲突，且两版未建立替代链接。"
+          }
+        },
+        {
+          "id": "gz-2026b-art2",
+          "key": "base.upper",
+          "article": "第二条",
+          "title": "缴存基数上限（B版）",
+          "text": "B版规定：自2026年7月1日起广州市住房公积金缴存基数上限调整为每月38920元。",
+          "tags": [
+            "缴存基数",
+            "上限"
+          ],
+          "processingStatus": "conflicted",
+          "metric": {
+            "key": "base.upper",
+            "label": "缴存基数上限",
+            "value": "38920",
+            "unit": "元/月"
+          },
+          "source": {
+            "name": "广州市2026年度住房公积金缴存基数调整通知（年中修订版）",
+            "issuer": "广州住房公积金管理中心",
+            "docNo": "穗公积金规〔2026〕9号",
+            "article": "第二条",
+            "url": "mock://gz/hpf-2026-b",
+            "note": "与A版上限冲突。"
+          }
+        },
+        {
+          "id": "gz-2026b-art3",
+          "key": "rate.max",
+          "article": "第三条",
+          "title": "缴存比例（B版）",
+          "text": "B版维持广州住房公积金缴存比例区间5%至12%不变。",
+          "tags": [
+            "缴存比例",
+            "上限"
+          ],
+          "processingStatus": "verified",
+          "metric": {
+            "key": "rate.max",
+            "label": "最高缴存比例",
+            "value": "12",
+            "unit": "%"
+          },
+          "source": {
+            "name": "广州市2026年度住房公积金缴存基数调整通知（年中修订版）",
+            "issuer": "广州住房公积金管理中心",
+            "docNo": "穗公积金规〔2026〕9号",
+            "article": "第三条",
+            "url": "mock://gz/hpf-2026-b"
+          }
+        }
+      ]
+    }
+  ]
+}

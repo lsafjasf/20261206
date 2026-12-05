@@ -1,0 +1,87 @@
+{
+  "id": "sz-hpf-2026-adjust",
+  "version": "2026.2",
+  "region": "CN-SZ",
+  "regionName": "深圳市",
+  "title": "深圳市2026年度住房公积金缴存基数调整补充通知",
+  "effectiveFrom": "2026-12-01",
+  "supersedes": "sz-hpf-2025",
+  "processingStatus": "verified",
+  "source": {
+    "name": "深圳市2026年度住房公积金缴存基数调整补充通知",
+    "issuer": "深圳市住房公积金管理中心",
+    "docNo": "深房规〔2026〕11号",
+    "url": "mock://sz/hpf-2026-adjust"
+  },
+  "clauses": [
+    {
+      "id": "sz-2026adj-art1",
+      "key": "base.lower",
+      "article": "第一条",
+      "title": "缴存基数下限",
+      "text": "自2026年12月1日起，深圳市住房公积金缴存基数下限调整为每月2680元。",
+      "tags": [
+        "缴存基数",
+        "下限"
+      ],
+      "processingStatus": "verified",
+      "metric": {
+        "key": "base.lower",
+        "label": "缴存基数下限",
+        "value": "2680",
+        "unit": "元/月"
+      },
+      "source": {
+        "name": "补充通知",
+        "docNo": "深房规〔2026〕11号",
+        "article": "第一条"
+      }
+    },
+    {
+      "id": "sz-2026adj-art2",
+      "key": "base.upper",
+      "article": "第二条",
+      "title": "缴存基数上限",
+      "text": "自2026年12月1日起，深圳市住房公积金缴存基数上限调整为每月41200元。",
+      "tags": [
+        "缴存基数",
+        "上限"
+      ],
+      "processingStatus": "verified",
+      "metric": {
+        "key": "base.upper",
+        "label": "缴存基数上限",
+        "value": "41200",
+        "unit": "元/月"
+      },
+      "source": {
+        "name": "补充通知",
+        "docNo": "深房规〔2026〕11号",
+        "article": "第二条"
+      }
+    },
+    {
+      "id": "sz-2026adj-art3",
+      "key": "rate.max",
+      "article": "第三条",
+      "title": "缴存比例上限",
+      "text": "补充通知维持缴存比例上限各12%。",
+      "tags": [
+        "缴存比例",
+        "上限"
+      ],
+      "processingStatus": "verified",
+      "metric": {
+        "key": "rate.max",
+        "label": "最高缴存比例",
+        "value": "12",
+        "unit": "%"
+      },
+      "source": {
+        "name": "补充通知",
+        "docNo": "深房规〔2026〕11号",
+        "article": "第三条"
+      }
+    }
+  ]
+}
