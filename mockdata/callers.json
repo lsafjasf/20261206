@@ -1,0 +1,39 @@
+{
+  "callers": [
+    {
+      "id": "payments-service",
+      "name": "Payments service",
+      "currentVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "releaseBatch": "2026-11-A",
+          "snapshotId": "cs-payments-1.0.0",
+          "snapshotFile": "call-snapshots/payments-1.0.0.json",
+          "sha256": "6d95dc79b0cbd80ab6afce33a110d01861171633c250435dfa1ee93d45a69d1d"
+        },
+        {
+          "version": "1.1.0",
+          "releaseBatch": "2026-11-A",
+          "snapshotId": "cs-payments-1.1.0",
+          "snapshotFile": "call-snapshots/payments-1.1.0.json",
+          "sha256": "1778bb943357a7f6dd34ce8075b106f47c26352cff3417624be6a2bf61127dfc"
+        }
+      ]
+    },
+    {
+      "id": "analytics-service",
+      "name": "Analytics service",
+      "currentVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "releaseBatch": "2026-11-A",
+          "snapshotId": "cs-analytics-1.0.0",
+          "snapshotFile": "call-snapshots/analytics-1.0.0.json",
+          "sha256": "be961d3a8f65d96b1de9001ea40d212fe2c4249c824d88c6d05493a4c588d6d0"
+        }
+      ]
+    }
+  ]
+}

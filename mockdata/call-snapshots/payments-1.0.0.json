@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "cs-payments-1.0.0",
+  "callerId": "payments-service",
+  "callerVersion": "1.0.0",
+  "releaseBatch": "2026-11-A",
+  "capturedAt": "2026-11-20T09:00:00Z",
+  "calls": [
+    {
+      "id": "payments-go-lookup",
+      "language": "go",
+      "package": "example.com/acme/sdk",
+      "packageVersion": "v1.5.0",
+      "symbolId": "go-legacy-lookup",
+      "symbolQualifiedName": "sdk.LegacyLookup",
+      "file": "internal/client/client.go",
+      "line": 42,
+      "column": 19,
+      "definition": {
+        "file": "legacy/lookup.go",
+        "line": 31,
+        "column": 6
+      },
+      "arguments": [
+        {
+          "name": "key",
+          "value": "invoice:2026-11"
+        },
+        {
+          "name": "timeout_ms",
+          "value": 2500
+        }
+      ]
+    },
+    {
+      "id": "payments-py-fetch",
+      "language": "python",
+      "package": "acme-sdk",
+      "packageVersion": "1.9.0",
+      "symbolId": "py-legacy-fetch",
+      "symbolQualifiedName": "acme.legacy_fetch",
+      "file": "jobs/report.py",
+      "line": 88,
+      "column": 9,
+      "definition": {
+        "file": "acme/legacy.py",
+        "line": 22,
+        "column": 5
+      },
+      "arguments": [
+        {
+          "name": "url",
+          "value": "https://reports.internal/invoices"
+        },
+        {
+          "name": "retries",
+          "value": 3
+        },
+        {
+          "name": "legacy_hook",
+          "value": "normalize_payload"
+        }
+      ]
+    },
+    {
+      "id": "payments-java-query",
+      "language": "java",
+      "package": "com.acme:legacy-sdk",
+      "packageVersion": "2.3.0",
+      "symbolId": "java-legacy-query",
+      "symbolQualifiedName": "com.acme.LegacyClient.query",
+      "file": "src/main/java/com/acme/payments/InvoiceQuery.java",
+      "line": 61,
+      "column": 17,
+      "definition": {
+        "file": "src/main/java/com/acme/LegacyClient.java",
+        "line": 57,
+        "column": 21
+      },
+      "arguments": [
+        {
+          "name": "query",
+          "value": "invoice.status:open"
+        },
+        {
+          "name": "pageToken",
+          "value": "cursor-11"
+        }
+      ]
+    },
+    {
+      "id": "payments-js-request",
+      "language": "typescript",
+      "package": "@acme/sdk",
+      "packageVersion": "3.2.0",
+      "symbolId": "js-legacy-request",
+      "symbolQualifiedName": "legacyRequest",
+      "file": "src/api/invoices.ts",
+      "line": 24,
+      "column": 18,
+      "definition": {
+        "file": "src/legacy.ts",
+        "line": 15,
+        "column": 7
+      },
+      "arguments": [
+        {
+          "name": "url",
+          "value": "/v1/invoices"
+        },
+        {
+          "name": "options",
+          "value": "{\"method\":\"GET\"}"
+        }
+      ]
+    }
+  ]
+}

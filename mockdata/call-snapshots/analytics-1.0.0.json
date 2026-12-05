@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "cs-analytics-1.0.0",
+  "callerId": "analytics-service",
+  "callerVersion": "1.0.0",
+  "releaseBatch": "2026-11-A",
+  "capturedAt": "2026-11-21T15:10:00Z",
+  "calls": [
+    {
+      "id": "analytics-go-lookup",
+      "language": "go",
+      "package": "example.com/acme/sdk",
+      "packageVersion": "v1.4.0",
+      "symbolId": "go-legacy-lookup",
+      "symbolQualifiedName": "sdk.LegacyLookup",
+      "file": "internal/reporting/lookup.go",
+      "line": 37,
+      "column": 17,
+      "definition": {
+        "file": "legacy/lookup.go",
+        "line": 31,
+        "column": 6
+      },
+      "arguments": [
+        {
+          "name": "key",
+          "value": "tenant:acme"
+        }
+      ]
+    },
+    {
+      "id": "analytics-py-fetch",
+      "language": "python",
+      "package": "acme-sdk",
+      "packageVersion": "1.9.0",
+      "symbolId": "py-legacy-fetch",
+      "symbolQualifiedName": "acme.legacy_fetch",
+      "file": "analytics/exporter.py",
+      "line": 104,
+      "column": 13,
+      "definition": {
+        "file": "acme/legacy.py",
+        "line": 22,
+        "column": 5
+      },
+      "arguments": [
+        {
+          "name": "url",
+          "value": "https://warehouse.internal/export"
+        }
+      ]
+    }
+  ]
+}

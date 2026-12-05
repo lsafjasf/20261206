@@ -1,0 +1,766 @@
+{
+  "repositories": [
+    {
+      "id": "go-sdk",
+      "language": "go",
+      "package": "example.com/acme/sdk",
+      "versions": [
+        {
+          "id": "go-sdk-v1.4.0",
+          "version": "v1.4.0",
+          "releaseBatch": "2026-Q3",
+          "commit": "7f3d9c1",
+          "symbols": [
+            {
+              "id": "go-legacy-lookup",
+              "qualifiedName": "sdk.LegacyLookup",
+              "kind": "function",
+              "definition": {
+                "file": "legacy/lookup.go",
+                "line": 31,
+                "column": 6
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "v1.4.0",
+                "releaseBatch": "2026-Q3",
+                "message": "LegacyLookup is deprecated; use Lookup with a context",
+                "removalVersion": "v2.0.0"
+              },
+              "replacementSymbolId": "go-lookup",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "timeout_ms",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-lookup",
+              "qualifiedName": "sdk.Lookup",
+              "kind": "function",
+              "definition": {
+                "file": "lookup.go",
+                "line": 18,
+                "column": 6
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "timeout",
+                    "type": "time.Duration"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-legacy-config",
+              "qualifiedName": "sdk.LegacyConfig",
+              "kind": "type",
+              "definition": {
+                "file": "config/legacy.go",
+                "line": 12,
+                "column": 6
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "v1.4.0",
+                "releaseBatch": "2026-Q3",
+                "message": "LegacyConfig is deprecated; use Config",
+                "removalVersion": "v2.0.0"
+              },
+              "replacementSymbolId": "go-config",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "strict",
+                    "type": "bool"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-config",
+              "qualifiedName": "sdk.Config",
+              "kind": "type",
+              "definition": {
+                "file": "config/config.go",
+                "line": 9,
+                "column": 6
+              },
+              "status": "active",
+              "signature": {
+                "parameters": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "go-sdk-v1.5.0",
+          "version": "v1.5.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "b1a94e2",
+          "symbols": [
+            {
+              "id": "go-legacy-lookup",
+              "qualifiedName": "sdk.LegacyLookup",
+              "kind": "function",
+              "definition": {
+                "file": "lookup/legacy.go",
+                "line": 74,
+                "column": 6
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "v1.4.0",
+                "releaseBatch": "2026-Q3",
+                "message": "LegacyLookup is deprecated; use Lookup with a context",
+                "removalVersion": "v2.0.0"
+              },
+              "replacementSymbolId": "go-lookup",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "timeout_ms",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-lookup",
+              "qualifiedName": "sdk.Lookup",
+              "kind": "function",
+              "definition": {
+                "file": "lookup/lookup.go",
+                "line": 22,
+                "column": 6
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "timeout",
+                    "type": "time.Duration"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-legacy-config",
+              "qualifiedName": "sdk.LegacyConfig",
+              "kind": "type",
+              "definition": {
+                "file": "config/legacy/config.go",
+                "line": 40,
+                "column": 6
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "v1.4.0",
+                "releaseBatch": "2026-Q3",
+                "message": "LegacyConfig is deprecated; use Config",
+                "removalVersion": "v2.0.0"
+              },
+              "replacementSymbolId": "go-config",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "strict",
+                    "type": "bool"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-config",
+              "qualifiedName": "sdk.Config",
+              "kind": "type",
+              "definition": {
+                "file": "config/config.go",
+                "line": 9,
+                "column": 6
+              },
+              "status": "active",
+              "signature": {
+                "parameters": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "go-sdk-v2.0.0",
+          "version": "v2.0.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "43ce8a5",
+          "symbols": [
+            {
+              "id": "go-lookup",
+              "qualifiedName": "sdk.Lookup",
+              "kind": "function",
+              "definition": {
+                "file": "lookup/lookup.go",
+                "line": 30,
+                "column": 6
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "timeout",
+                    "type": "time.Duration"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "go-config",
+              "qualifiedName": "sdk.Config",
+              "kind": "type",
+              "definition": {
+                "file": "config/config.go",
+                "line": 17,
+                "column": 6
+              },
+              "status": "active",
+              "signature": {
+                "parameters": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-sdk",
+      "language": "python",
+      "package": "acme-sdk",
+      "versions": [
+        {
+          "id": "python-sdk-1.9.0",
+          "version": "1.9.0",
+          "releaseBatch": "2026-Q3",
+          "commit": "2dd4e1a",
+          "symbols": [
+            {
+              "id": "py-legacy-fetch",
+              "qualifiedName": "acme.legacy_fetch",
+              "kind": "function",
+              "definition": {
+                "file": "acme/legacy.py",
+                "line": 22,
+                "column": 5
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "1.9.0",
+                "releaseBatch": "2026-Q3",
+                "message": "acme.legacy_fetch is deprecated; use acme.fetch",
+                "removalVersion": "3.0.0"
+              },
+              "replacementSymbolId": "py-fetch",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "str",
+                    "required": true
+                  },
+                  {
+                    "name": "retries",
+                    "type": "int"
+                  },
+                  {
+                    "name": "legacy_hook",
+                    "type": "Callable"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "py-fetch",
+              "qualifiedName": "acme.fetch",
+              "kind": "function",
+              "definition": {
+                "file": "acme/api.py",
+                "line": 41,
+                "column": 5
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "str",
+                    "required": true
+                  },
+                  {
+                    "name": "retries",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-sdk-2.0.0",
+          "version": "2.0.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "91ea3bc",
+          "symbols": [
+            {
+              "id": "py-legacy-fetch",
+              "qualifiedName": "acme.legacy_fetch",
+              "kind": "function",
+              "definition": {
+                "file": "acme/_legacy.py",
+                "line": 55,
+                "column": 5
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "1.9.0",
+                "releaseBatch": "2026-Q3",
+                "message": "acme.legacy_fetch is deprecated; use acme.fetch",
+                "removalVersion": "3.0.0"
+              },
+              "replacementSymbolId": "py-fetch",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "str",
+                    "required": true
+                  },
+                  {
+                    "name": "retries",
+                    "type": "int"
+                  },
+                  {
+                    "name": "legacy_hook",
+                    "type": "Callable"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "py-fetch",
+              "qualifiedName": "acme.fetch",
+              "kind": "function",
+              "definition": {
+                "file": "acme/_api.py",
+                "line": 18,
+                "column": 5
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "str",
+                    "required": true
+                  },
+                  {
+                    "name": "retries",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-sdk-3.0.0",
+          "version": "3.0.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "55f0d2e",
+          "symbols": [
+            {
+              "id": "py-fetch",
+              "qualifiedName": "acme.fetch",
+              "kind": "function",
+              "definition": {
+                "file": "acme/api.py",
+                "line": 12,
+                "column": 5
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "str",
+                    "required": true
+                  },
+                  {
+                    "name": "retries",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-sdk",
+      "language": "java",
+      "package": "com.acme:legacy-sdk",
+      "versions": [
+        {
+          "id": "java-sdk-2.3.0",
+          "version": "2.3.0",
+          "releaseBatch": "2026-Q3",
+          "commit": "e8a13dc",
+          "symbols": [
+            {
+              "id": "java-legacy-query",
+              "qualifiedName": "com.acme.LegacyClient.query",
+              "kind": "method",
+              "definition": {
+                "file": "src/main/java/com/acme/LegacyClient.java",
+                "line": 57,
+                "column": 21
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "2.3.0",
+                "releaseBatch": "2026-Q3",
+                "message": "LegacyClient.query is deprecated; use QueryClient.query",
+                "removalVersion": "3.0.0"
+              },
+              "replacementSymbolId": "java-query",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "query",
+                    "type": "String",
+                    "required": true
+                  },
+                  {
+                    "name": "pageToken",
+                    "type": "String"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "java-query",
+              "qualifiedName": "com.acme.QueryClient.query",
+              "kind": "method",
+              "definition": {
+                "file": "src/main/java/com/acme/QueryClient.java",
+                "line": 61,
+                "column": 18
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "query",
+                    "type": "String",
+                    "required": true
+                  },
+                  {
+                    "name": "cursor",
+                    "type": "String"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "java-sdk-2.4.0",
+          "version": "2.4.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "b5fe0a1",
+          "symbols": [
+            {
+              "id": "java-legacy-query",
+              "qualifiedName": "com.acme.LegacyClient.query",
+              "kind": "method",
+              "definition": {
+                "file": "src/main/java/com/acme/legacy/QueryClient.java",
+                "line": 88,
+                "column": 21
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "2.3.0",
+                "releaseBatch": "2026-Q3",
+                "message": "LegacyClient.query is deprecated; use QueryClient.query",
+                "removalVersion": "3.0.0"
+              },
+              "replacementSymbolId": "java-query",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "query",
+                    "type": "String",
+                    "required": true
+                  },
+                  {
+                    "name": "pageToken",
+                    "type": "String"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "java-query",
+              "qualifiedName": "com.acme.QueryClient.query",
+              "kind": "method",
+              "definition": {
+                "file": "src/main/java/com/acme/query/QueryClient.java",
+                "line": 44,
+                "column": 18
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "query",
+                    "type": "String",
+                    "required": true
+                  },
+                  {
+                    "name": "cursor",
+                    "type": "String"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "java-sdk-3.0.0",
+          "version": "3.0.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "c6e9f00",
+          "symbols": [
+            {
+              "id": "java-query",
+              "qualifiedName": "com.acme.QueryClient.query",
+              "kind": "method",
+              "definition": {
+                "file": "src/main/java/com/acme/query/QueryClient.java",
+                "line": 37,
+                "column": 18
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "query",
+                    "type": "String",
+                    "required": true
+                  },
+                  {
+                    "name": "cursor",
+                    "type": "String"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "js-sdk",
+      "language": "typescript",
+      "package": "@acme/sdk",
+      "versions": [
+        {
+          "id": "js-sdk-3.2.0",
+          "version": "3.2.0",
+          "releaseBatch": "2026-Q3",
+          "commit": "19bca72",
+          "symbols": [
+            {
+              "id": "js-legacy-request",
+              "qualifiedName": "legacyRequest",
+              "kind": "function",
+              "definition": {
+                "file": "src/legacy.ts",
+                "line": 15,
+                "column": 7
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "3.2.0",
+                "releaseBatch": "2026-Q3",
+                "message": "legacyRequest is deprecated; use request",
+                "removalVersion": "4.0.0"
+              },
+              "replacementSymbolId": "js-request",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "options",
+                    "type": "RequestOptions"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "js-request",
+              "qualifiedName": "request",
+              "kind": "function",
+              "definition": {
+                "file": "src/api.ts",
+                "line": 10,
+                "column": 7
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "options",
+                    "type": "RequestOptions"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "js-sdk-3.3.0",
+          "version": "3.3.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "842b65b",
+          "symbols": [
+            {
+              "id": "js-legacy-request",
+              "qualifiedName": "legacyRequest",
+              "kind": "function",
+              "definition": {
+                "file": "src/legacy/request.ts",
+                "line": 62,
+                "column": 7
+              },
+              "status": "deprecated",
+              "deprecation": {
+                "since": "3.2.0",
+                "releaseBatch": "2026-Q3",
+                "message": "legacyRequest is deprecated; use request",
+                "removalVersion": "4.0.0"
+              },
+              "replacementSymbolId": "js-request",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "options",
+                    "type": "RequestOptions"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "js-request",
+              "qualifiedName": "request",
+              "kind": "function",
+              "definition": {
+                "file": "src/api/request.ts",
+                "line": 21,
+                "column": 7
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "options",
+                    "type": "RequestOptions"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "js-sdk-4.0.0",
+          "version": "4.0.0",
+          "releaseBatch": "2026-Q4",
+          "commit": "ef873b6",
+          "symbols": [
+            {
+              "id": "js-request",
+              "qualifiedName": "request",
+              "kind": "function",
+              "definition": {
+                "file": "src/api/request.ts",
+                "line": 14,
+                "column": 7
+              },
+              "status": "active",
+              "signature": {
+                "parameters": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "options",
+                    "type": "RequestOptions"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
