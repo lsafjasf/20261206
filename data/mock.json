@@ -1,0 +1,152 @@
+{
+  "sources": [
+    {
+      "id": "SRC-001",
+      "name": "国家卫生研究院公报",
+      "version": "2025-03",
+      "published": "2025-03-01T09:00:00+08:00",
+      "region": "CN",
+      "url": "https://mock.local/src-001/2025-03"
+    },
+    {
+      "id": "SRC-001",
+      "name": "国家卫生研究院公报",
+      "version": "2026-06",
+      "published": "2026-06-15T09:00:00+08:00",
+      "region": "CN",
+      "url": "https://mock.local/src-001/2026-06"
+    },
+    {
+      "id": "SRC-002",
+      "name": "国际医学会共识声明",
+      "version": "2026.1",
+      "published": "2026-02-10T12:00:00Z",
+      "region": "GLOBAL",
+      "url": "https://mock.local/src-002/2026.1"
+    },
+    {
+      "id": "SRC-003",
+      "name": "某大学生物医学预印本",
+      "version": "v3",
+      "published": "2026-01-20T18:00:00Z",
+      "region": "GLOBAL",
+      "url": "https://mock.local/src-003/v3"
+    },
+    {
+      "id": "SRC-004",
+      "name": "欧盟药品监管机构通告",
+      "version": "v1",
+      "published": "2026-05-01T10:00:00+02:00",
+      "region": "EU",
+      "url": "https://mock.local/src-004/v1"
+    }
+  ],
+  "retractions": [
+    {
+      "id": "RT-001",
+      "sourceId": "SRC-003",
+      "sourceVersion": "v3",
+      "retractedAt": "2026-04-02T09:30:00Z",
+      "reason": "原始试验数据完整性调查未通过，期刊撤稿"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL-001",
+      "text": "XX药可预防普通感冒；每日服用可将住院率降低40%。",
+      "sentenceIds": ["S-001", "S-002"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "S-001",
+      "text": "XX药可预防普通感冒。"
+    },
+    {
+      "id": "S-002",
+      "text": "每日服用可将住院率降低40%。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "sentenceId": "S-001",
+      "sourceId": "SRC-001",
+      "version": "2025-03",
+      "stance": "support",
+      "quote": "现有观察数据提示该药物或对普通感冒有预防作用。",
+      "recordedAt": "2025-03-02T10:00:00+08:00",
+      "regions": ["CN"]
+    },
+    {
+      "id": "EV-002",
+      "sentenceId": "S-001",
+      "sourceId": "SRC-001",
+      "version": "2026-06",
+      "stance": "refute",
+      "quote": "更新版指南撤回预防用途建议，随机对照试验未显示预防效果。",
+      "recordedAt": "2026-06-16T10:00:00+08:00",
+      "regions": ["CN"]
+    },
+    {
+      "id": "EV-003",
+      "sentenceId": "S-001",
+      "sourceId": "SRC-002",
+      "version": "2026.1",
+      "stance": "refute",
+      "quote": "没有充分证据支持将该药物用于普通感冒预防。",
+      "recordedAt": "2026-02-11T09:00:00Z",
+      "regions": ["GLOBAL", "CN", "EU"]
+    },
+    {
+      "id": "EV-004",
+      "sentenceId": "S-001",
+      "sourceId": "SRC-003",
+      "version": "v3",
+      "stance": "support",
+      "quote": "预印本声称预防有效率达62%（后被撤稿）。",
+      "recordedAt": "2026-01-21T09:00:00Z",
+      "regions": ["GLOBAL", "CN"]
+    },
+    {
+      "id": "EV-005",
+      "sentenceId": "S-001",
+      "sourceId": "SRC-004",
+      "version": "v1",
+      "stance": "refute",
+      "quote": "欧盟范围数据不支持预防适应症，结论仅适用于欧盟成员国。",
+      "recordedAt": "2026-05-02T09:00:00+02:00",
+      "regions": ["EU"]
+    },
+    {
+      "id": "EV-006",
+      "sentenceId": "S-002",
+      "sourceId": "SRC-003",
+      "version": "v3",
+      "stance": "support",
+      "quote": "预印本声称住院率降低40%（后被撤稿）。",
+      "recordedAt": "2026-01-21T09:05:00Z",
+      "regions": ["GLOBAL", "CN"]
+    },
+    {
+      "id": "EV-007",
+      "sentenceId": "S-002",
+      "sourceId": "SRC-002",
+      "version": "2026.1",
+      "stance": "refute",
+      "quote": "汇总试验未复现40%住院率下降，差异无统计学意义。",
+      "recordedAt": "2026-02-11T09:05:00Z",
+      "regions": ["GLOBAL", "CN", "EU"]
+    }
+  ],
+  "archivedConclusions": [
+    {
+      "id": "AC-001",
+      "sentenceId": "S-001",
+      "verdict": "support",
+      "rationale": "2025年仅有观察性证据与旧版公报，当时判定为部分支持；新指南与撤稿后该结论仅留档。",
+      "decidedAt": "2025-04-01T15:00:00+08:00",
+      "supersededAt": "2026-07-01T10:00:00+08:00"
+    }
+  ]
+}
