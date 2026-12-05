@@ -1,0 +1,146 @@
+{
+  "datasets": [
+    {
+      "dataset": "orders",
+      "display_name": "订单事实表",
+      "active_version": "v1",
+      "versions": [
+        {
+          "dataset": "orders",
+          "version": "v1",
+          "parent_version": "",
+          "status": "historical",
+          "published_at": "2026-11-20T10:00:00+08:00",
+          "change_summary": "订单事实表首版字段对照",
+          "change_source": {
+            "type": "schema",
+            "id": "orders-schema-v1",
+            "uri": "file:data/schemas.json#orders/v1",
+            "version": "v1",
+            "note": "订单域初始治理版本"
+          },
+          "fields": [
+            {
+              "name": "order_id",
+              "meaning": "订单唯一标识，由交易系统生成",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "internal",
+              "owner": "交易平台-林岚",
+              "required": true
+            },
+            {
+              "name": "user_id",
+              "meaning": "下单用户的稳定标识，文档和导出中必须脱敏",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "pii",
+              "owner": "用户域-周明",
+              "required": true
+            },
+            {
+              "name": "order_amount",
+              "meaning": "订单应付金额，单位为分",
+              "data_type": "integer",
+              "unit": "fen",
+              "sensitivity": "financial",
+              "owner": "交易域-陈默",
+              "required": true
+            },
+            {
+              "name": "delivery_duration",
+              "meaning": "从下单到签收的耗时，单位为毫秒",
+              "data_type": "integer",
+              "unit": "ms",
+              "sensitivity": "internal",
+              "owner": "履约域-赵一",
+              "required": false
+            },
+            {
+              "name": "coupon_code",
+              "meaning": "订单使用的优惠券码，未使用优惠券时允许为空",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "public",
+              "owner": "营销域-孙珂",
+              "required": false
+            },
+            {
+              "name": "legacy_channel",
+              "meaning": "旧渠道来源编码，仅为历史兼容保留",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "internal",
+              "owner": "数据平台-吴迪",
+              "required": false,
+              "deprecated": true
+            }
+          ]
+        },
+        {
+          "dataset": "orders",
+          "version": "v2",
+          "parent_version": "v1",
+          "status": "historical",
+          "published_at": "2026-12-04T16:30:00+08:00",
+          "change_summary": "删除废弃渠道字段；金额单位由分改为元；耗时单位由毫秒改为秒",
+          "change_source": {
+            "type": "schema_change",
+            "id": "DEC-2026-1204-orders",
+            "uri": "internal://governance/decisions/DEC-2026-1204-orders",
+            "version": "v2",
+            "hash": "sha256:seed-orders-v2",
+            "note": "数据治理评审通过的破坏性结构变更"
+          },
+          "fields": [
+            {
+              "name": "order_id",
+              "meaning": "订单唯一标识，由交易系统生成",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "internal",
+              "owner": "交易平台-林岚",
+              "required": true
+            },
+            {
+              "name": "user_id",
+              "meaning": "下单用户的稳定标识，文档和导出中必须脱敏",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "pii",
+              "owner": "用户域-周明",
+              "required": true
+            },
+            {
+              "name": "order_amount",
+              "meaning": "订单应付金额，单位为元，保留两位小数",
+              "data_type": "decimal",
+              "unit": "yuan",
+              "sensitivity": "financial",
+              "owner": "交易域-陈默",
+              "required": true
+            },
+            {
+              "name": "delivery_duration",
+              "meaning": "从下单到签收的耗时，单位为秒",
+              "data_type": "integer",
+              "unit": "s",
+              "sensitivity": "internal",
+              "owner": "履约域-赵一",
+              "required": false
+            },
+            {
+              "name": "coupon_code",
+              "meaning": "订单使用的优惠券码，未使用优惠券时允许为空",
+              "data_type": "string",
+              "unit": "",
+              "sensitivity": "public",
+              "owner": "营销域-孙珂",
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

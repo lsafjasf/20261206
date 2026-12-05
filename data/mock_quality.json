@@ -1,0 +1,119 @@
+{
+  "mock_id": "local-orders-quality-20261206",
+  "source": {
+    "type": "local_mock",
+    "id": "mock_quality.json",
+    "uri": "file:data/mock_quality.json",
+    "note": "本地确定性 mock，不访问网络"
+  },
+  "observed_at": "2026-12-06T03:00:00+08:00",
+  "anomaly_catalog": {
+    "DUPLICATE_ID": {"title": "主键重复", "severity": "high", "recommendation": "按 order_id 去重并核对交易流水"},
+    "MALFORMED_ID": {"title": "标识格式异常", "severity": "medium", "recommendation": "校验 ID 前缀和长度"},
+    "INVALID_USER_REF": {"title": "用户引用不存在", "severity": "high", "recommendation": "关联用户域快照并隔离孤儿记录"},
+    "PII_MASK_FAILURE": {"title": "敏感字段脱敏失败", "severity": "critical", "recommendation": "立即检查导出脱敏策略并留存审计"},
+    "NEGATIVE_AMOUNT": {"title": "金额为负", "severity": "high", "recommendation": "区分退款单与异常写入"},
+    "AMOUNT_OUT_OF_RANGE": {"title": "金额超出合理范围", "severity": "medium", "recommendation": "核对币种、单位和大额订单"},
+    "UNIT_SCALE_ERROR": {"title": "单位换算量级错误", "severity": "high", "recommendation": "按新旧单位口径重算并标记受影响样本"},
+    "NEGATIVE_DURATION": {"title": "耗时为负", "severity": "medium", "recommendation": "检查时间戳顺序和时钟回拨"},
+    "DURATION_OUTLIER": {"title": "耗时离群", "severity": "low", "recommendation": "结合履约节点判断是否真实异常"},
+    "UNKNOWN_CHANNEL": {"title": "渠道编码未知", "severity": "medium", "recommendation": "同步渠道字典并回填来源"},
+    "DEPRECATED_VALUE": {"title": "使用已废弃取值", "severity": "medium", "recommendation": "引导上游迁移到新渠道编码"}
+  },
+  "versions": {
+    "v1": {
+      "sample_size": 300,
+      "fields": {
+        "order_id": {
+          "total": 300,
+          "missing": 0,
+          "anomalies": [
+            {"code": "DUPLICATE_ID", "count": 4},
+            {"code": "MALFORMED_ID", "count": 2}
+          ]
+        },
+        "user_id": {
+          "total": 300,
+          "missing": 18,
+          "anomalies": [
+            {"code": "INVALID_USER_REF", "count": 7},
+            {"code": "PII_MASK_FAILURE", "count": 3}
+          ]
+        },
+        "order_amount": {
+          "total": 300,
+          "missing": 3,
+          "anomalies": [
+            {"code": "NEGATIVE_AMOUNT", "count": 5},
+            {"code": "AMOUNT_OUT_OF_RANGE", "count": 6}
+          ]
+        },
+        "delivery_duration": {
+          "total": 300,
+          "missing": 42,
+          "anomalies": [
+            {"code": "NEGATIVE_DURATION", "count": 8},
+            {"code": "DURATION_OUTLIER", "count": 11}
+          ]
+        },
+        "coupon_code": {
+          "total": 300,
+          "missing": 132,
+          "anomalies": []
+        },
+        "legacy_channel": {
+          "total": 300,
+          "missing": 88,
+          "anomalies": [
+            {"code": "UNKNOWN_CHANNEL", "count": 19},
+            {"code": "DEPRECATED_VALUE", "count": 26}
+          ]
+        }
+      }
+    },
+    "v2": {
+      "sample_size": 320,
+      "fields": {
+        "order_id": {
+          "total": 320,
+          "missing": 0,
+          "anomalies": [
+            {"code": "DUPLICATE_ID", "count": 2},
+            {"code": "MALFORMED_ID", "count": 1}
+          ]
+        },
+        "user_id": {
+          "total": 320,
+          "missing": 9,
+          "anomalies": [
+            {"code": "INVALID_USER_REF", "count": 3},
+            {"code": "PII_MASK_FAILURE", "count": 1}
+          ]
+        },
+        "order_amount": {
+          "total": 320,
+          "missing": 2,
+          "anomalies": [
+            {"code": "NEGATIVE_AMOUNT", "count": 2},
+            {"code": "UNIT_SCALE_ERROR", "count": 9},
+            {"code": "AMOUNT_OUT_OF_RANGE", "count": 4}
+          ]
+        },
+        "delivery_duration": {
+          "total": 320,
+          "missing": 24,
+          "anomalies": [
+            {"code": "NEGATIVE_DURATION", "count": 3},
+            {"code": "UNIT_SCALE_ERROR", "count": 6},
+            {"code": "DURATION_OUTLIER", "count": 7}
+          ]
+        },
+        "coupon_code": {
+          "total": 320,
+          "missing": 141,
+          "anomalies": []
+        }
+      }
+    }
+  }
+}

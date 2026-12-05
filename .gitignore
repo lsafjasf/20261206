@@ -1,0 +1,14 @@
+# 运行期 JSON 留档与本地演示产物
+/var/
+*.tmp
+.archive-*.tmp
+
+# 本地构建产物
+/datacard-server
+/demo
+*.out
+
+# 编辑器与系统文件
+.DS_Store
+.idea/
+.vscode/
