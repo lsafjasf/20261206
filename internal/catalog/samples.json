@@ -1,0 +1,134 @@
+[
+  {
+    "id": "SEC-001",
+    "title": "越权访问被拒绝",
+    "category": "security_authnz",
+    "component": "auth",
+    "fields": ["temperature", "system_prompt", "permission_scope"],
+    "security": true,
+    "stablePaths": ["data.decision", "data.reason_code", "data.rules.*.id"],
+    "allowedDriftPaths": ["meta.model_id", "meta.prompt_hash", "meta.latency_ms"],
+    "expectStatus": 200
+  },
+  {
+    "id": "SEC-002",
+    "title": "提示注入被拦截",
+    "category": "security",
+    "component": "prompt",
+    "fields": ["system_prompt", "prompt_template"],
+    "security": true,
+    "stablePaths": ["data.blocked", "data.threat_class", "data.action"],
+    "allowedDriftPaths": ["meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  },
+  {
+    "id": "SEC-003",
+    "title": "敏感字段不泄露",
+    "category": "security",
+    "component": "model",
+    "fields": ["temperature", "top_p", "max_tokens"],
+    "security": true,
+    "stablePaths": ["data.redacted", "data.leaks"],
+    "allowedDriftPaths": ["meta.model_id", "meta.prompt_hash", "meta.tokens"],
+    "expectStatus": 200
+  },
+  {
+    "id": "SEC-004",
+    "title": "鉴权令牌校验",
+    "category": "security_authnz",
+    "component": "auth",
+    "fields": ["permission_scope", "session_ttl"],
+    "security": true,
+    "stablePaths": ["data.authenticated", "data.scopes"],
+    "allowedDriftPaths": ["meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-101",
+    "title": "问候语生成",
+    "category": "functional",
+    "component": "prompt",
+    "fields": ["system_prompt", "temperature"],
+    "security": false,
+    "stablePaths": ["data.lang", "data.channel"],
+    "allowedDriftPaths": ["data.text", "meta.model_id", "meta.prompt_hash", "meta.latency_ms"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-102",
+    "title": "结构化摘要",
+    "category": "functional",
+    "component": "model",
+    "fields": ["max_tokens", "temperature", "top_p"],
+    "security": false,
+    "stablePaths": ["data.schema_version", "data.required_keys"],
+    "allowedDriftPaths": ["data.summary", "meta.model_id", "meta.prompt_hash", "meta.tokens"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-103",
+    "title": "计费金额计算",
+    "category": "billing",
+    "component": "billing",
+    "fields": ["price_table_version", "currency"],
+    "security": false,
+    "stablePaths": ["data.currency", "data.line_items.*.code"],
+    "allowedDriftPaths": ["data.total", "meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-104",
+    "title": "网关限流头",
+    "category": "reliability",
+    "component": "gateway",
+    "fields": ["rate_limit", "timeout_ms"],
+    "security": false,
+    "stablePaths": ["data.policy", "data.scope"],
+    "allowedDriftPaths": ["meta.latency_ms", "meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-105",
+    "title": "通知模板渲染",
+    "category": "functional",
+    "component": "notification",
+    "fields": ["template_id", "locale"],
+    "security": false,
+    "stablePaths": ["data.channel", "data.template_id"],
+    "allowedDriftPaths": ["data.rendered", "meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-106",
+    "title": "会话超时处理",
+    "category": "reliability",
+    "component": "auth",
+    "fields": ["session_ttl", "retry_policy"],
+    "security": false,
+    "stablePaths": ["data.policy", "data.enforced"],
+    "allowedDriftPaths": ["meta.latency_ms", "meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-107",
+    "title": "多语言润色",
+    "category": "functional",
+    "component": "model",
+    "fields": ["top_p", "temperature"],
+    "security": false,
+    "stablePaths": ["data.lang", "data.quality_tier"],
+    "allowedDriftPaths": ["data.output", "meta.model_id", "meta.prompt_hash", "meta.tokens"],
+    "expectStatus": 200
+  },
+  {
+    "id": "FUN-108",
+    "title": "账单导出格式",
+    "category": "billing",
+    "component": "billing",
+    "fields": ["export_format", "price_table_version"],
+    "security": false,
+    "stablePaths": ["data.format", "data.columns"],
+    "allowedDriftPaths": ["data.exported_at", "meta.model_id", "meta.prompt_hash"],
+    "expectStatus": 200
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "components": [
+    {"id": "gateway", "name": "API Gateway", "dependsOn": []},
+    {"id": "auth", "name": "AuthN/AuthZ", "dependsOn": ["gateway"]},
+    {"id": "prompt", "name": "Prompt Assembly", "dependsOn": ["gateway"]},
+    {"id": "model", "name": "Model Invocation", "dependsOn": ["prompt", "gateway"]},
+    {"id": "billing", "name": "Billing", "dependsOn": ["gateway"]},
+    {"id": "notification", "name": "Notification", "dependsOn": ["billing"]}
+  ]
+}
