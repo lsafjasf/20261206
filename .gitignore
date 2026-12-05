@@ -1,0 +1,6 @@
+# 运行期落盘数据（回执、误匹配标记），不提交
+data/receipts/
+data/*.tmp
+# 本地构建产物
+*.out
+ikb-server
