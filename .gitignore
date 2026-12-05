@@ -1,0 +1,4 @@
+/citationrepair
+/cmd/repair/repair
+/cmd/mock/mock
+*.out
