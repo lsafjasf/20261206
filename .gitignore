@@ -1,0 +1,6 @@
+# 运行期数据与本地构建产物
+/data/
+/.gotmp/
+*.tmp
+*.test
+/server
