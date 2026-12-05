@@ -1,0 +1,5 @@
+id,name,note,amount
+1,Alice,"she said ""hi, friend"" today",120
+2,Bob,"quoted, field with ""nested"" quotes",85
+3,Carol,plain note,42
+4,Dave,"unterminated quote row,7
